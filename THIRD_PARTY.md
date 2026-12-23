@@ -12,7 +12,7 @@ Sweetspot MIDI itself is under the [GNU General Public License, version 3 or lat
 | Space Grotesk | `web/fonts/space-grotesk-*.woff2`, `src/sweetspot/web/static/fonts/space-grotesk-*.woff2` | [floriankarsten/space-grotesk](https://github.com/floriankarsten/space-grotesk) | The Space Grotesk Project Authors | OFL-1.1 | `web/fonts/space-grotesk-LICENSE.txt` |
 | Pictures of pedals | `web/img/hx/` | each in `web/img/hx/SOURCES.json`, also shown on the website under Settings, Image credits | each | public domain, CC0, CC BY or CC BY-SA | linked from each entry |
 
-The pictures stand beside the program as separate works. Those under CC BY-SA keep that licence, resized or not. The drawings named `cat-*.svg` are Sweetspot's own.
+The pictures stand beside the program as separate works. Those under CC BY-SA keep that licence, resized or not. The drawings named `cat-*.svg` are Sweetspot's own, and so are the screenshots in `web/img/welcome/`, taken with a simulated pedal.
 
 The program also uses, without copying them here: [mido](https://github.com/mido/mido) (MIT), [python-rtmidi](https://github.com/SpotlightKid/python-rtmidi) (MIT) and [websockets](https://github.com/python-websockets/websockets) (BSD-3-Clause).
 

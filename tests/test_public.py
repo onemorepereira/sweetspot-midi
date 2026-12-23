@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ROOT / "docs" / "open-source" / "private-files.txt"  # only in the maintainer's own copy
 OPEN = {"MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "OFL-1.1"}
 FOREIGN = (".woff2", ".woff", ".ttf", ".webp", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".syx", ".wav", ".mp3")
+OWN = ("web/img/welcome/",)  # Sweetspot's own pictures: screenshots of itself (THIRD_PARTY.md)
 PRIVATE_NET = re.compile(r"(?<![\d.])(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}\.\d{1,3}(?![\d.])")
 HOME = re.compile(r"(?:/home/|/Users/|C:\\Users\\)(?!you\b|user\b|me\b|x\b)[A-Za-z][\w.-]*")
 MAIL = re.compile(r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){0,3}\.(?:com|net|org|io|co|dev|me)\b")
@@ -52,7 +53,7 @@ def test_everything_from_others_is_listed_with_an_open_licence_and_its_text():
 
     def listed(f: str) -> bool:
         return any(f.startswith(w) if w.endswith("/") else fnmatch.fnmatch(f, w) for w in where)
-    assert [f for f in files() if f.lower().endswith(FOREIGN) and not listed(f) and not f.startswith("tests/")] == []
+    assert [f for f in files() if f.lower().endswith(FOREIGN) and not listed(f) and not f.startswith(("tests/", *OWN))] == []
     assert [f for f in files() if f.startswith("third_party/") and not listed(f)] == []
 
 

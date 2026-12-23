@@ -7,9 +7,11 @@ import { justSlid } from "./knob.js";
 import { PHONE, buzz, byThumb, canBuzz, isFinger, isPhone, wantBuzz } from "./touch.js";
 
 const shown = (b) => b && !b.classList.contains("hidden");
-$("btn-menu").addEventListener("click", () => openMenu(() => $("btn-menu"), () => ["btn-stage", "btn-tuner", "btn-backups", "btn-settings", "btn-log", "btn-device"].map($).filter(shown)
+// the bar has no room for it here: "HX One · firmware 3.83"
+const firmware = () => { const v = $("status").dataset.firmware; return v ? [{ hint: `${$("dev-name").textContent} · firmware ${v}` }] : []; };
+$("btn-menu").addEventListener("click", () => openMenu(() => $("btn-menu"), () => [...firmware(), ...["btn-stage", "btn-tuner", "btn-backups", "btn-settings", "btn-log", "btn-help", "btn-device"].map($).filter(shown)
   .map((b) => ({ text: b.id === "btn-device" ? `Switch to ${b.textContent}` : b.textContent, disabled: b.disabled, run: () => $(b.id)?.click(),
-    ...(b.id === "btn-tuner" ? { checked: b.getAttribute("aria-pressed") === "true" } : {}) }))));
+    ...(b.id === "btn-tuner" ? { checked: b.getAttribute("aria-pressed") === "true" } : {}) }))]));
 
 // buttons of the title row a phone has no room for, as items of its More menu
 export function folded() {

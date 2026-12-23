@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Sweetspot MIDI · MS-50G+</title>
+<title>Sweetspot MIDI</title>
+<meta name="description" content="Edit, back up and control a Zoom MS-50G+ or a Line 6 HX One from your browser, over USB. Free and open source.">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="hx-paints.css">
+<link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="app.css">
 <script type="module" src="ui/app.js"></script>
 </head>
@@ -14,7 +16,7 @@
 <div class="app">
   <header class="top">
     <button class="btn hidden" id="btn-list" type="button" aria-expanded="false" aria-controls="rail">List</button>
-    <div class="dev" id="dev"><span class="dev-now" id="dev-now"><span class="led pulse" id="status-led"></span><span id="dev-name">MS-50G+</span></span></div>
+    <div class="dev" id="dev"><span class="dev-now" id="dev-now"><span class="led pulse" id="status-led"></span><span id="dev-name">Sweetspot MIDI</span></span></div>
     <div class="status" id="status" role="status"><span class="sr-only" id="status-text">Starting…</span><span id="status-short" aria-hidden="true">Starting…</span></div>
     <div class="spacer"></div>
     <div class="tempo hidden" id="tempo" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="40" aria-valuemax="250">Tempo <span class="v" id="tempo-v">—</span></div>
@@ -25,6 +27,7 @@
     <button class="btn ghost hidden" id="btn-settings" type="button" aria-expanded="false" aria-controls="settings-drawer">Settings</button>
     <button class="btn" id="btn-menu" type="button" aria-haspopup="menu" aria-expanded="false">Menu</button>
     <button class="btn ghost" id="btn-log" type="button" aria-expanded="false" aria-controls="log-drawer">Log</button>
+    <a class="btn ghost" id="btn-help" href="help.html" target="_blank" rel="noopener">Help</a>
   </header>
   <div id="notice"></div>
   <div id="banners"></div>
@@ -34,10 +37,48 @@
       <div class="list-tabs" id="list-tabs" role="radiogroup" aria-label="Show"></div>
       <div class="rgroups" id="rows" role="group" aria-label="Patches"></div>
     </nav>
-    <main class="main" id="main"></main>
+    <main class="main" id="main"><noscript><div class="state-screen"><h2>JavaScript is off</h2><p>Sweetspot needs it to talk to your pedal. Turn it on for this site and reload.</p><a href="help.html">Help</a></div></noscript></main>
   </div>
   <footer class="bar hidden" id="bar" aria-label="Changes to this patch"></footer>
 </div>
+<!-- the first page, for a visitor who hasn't allowed MIDI yet: ui/connect.js puts a copy in #main -->
+<template id="welcome">
+<div class="page">
+  <div class="hero">
+    <div>
+      <h1>Edit your guitar pedal from your browser</h1>
+      <p>Plug in a Zoom MS-50G+ or a Line 6 HX One by USB. Then change its sounds on a big screen, organise them and back them up.</p>
+      <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="#fit">Will it work for me?</a></div>
+      <p class="small">Free and open source, no account. Your browser will ask to allow MIDI, which is how the page talks to the pedal.</p>
+    </div>
+    <figure><img src="img/welcome/zoom.webp" width="1200" height="706" alt="A patch on the MS-50G+ open in Sweetspot: six effects with their knobs"><figcaption>A patch from the MS-50G+. Turn a knob here and you hear it on the pedal.</figcaption></figure>
+  </div>
+  <section id="fit">
+    <h2>Will it work for me?</h2>
+    <div class="two">
+      <div><h3>Your pedal</h3><ul><li><b>Zoom MS-50G+</b>, firmware 1.10 or 1.40</li><li><b>Line 6 HX One</b>, firmware 3.83</li></ul><p>Other pedals can't be edited yet, not even close relatives.</p></div>
+      <div><h3>Your browser</h3><ul><li>Firefox or Chrome on a computer</li><li>Chrome on an Android phone</li></ul><p>Safari can't do this, and neither can the usual browsers on an iPhone or iPad. You also need a USB cable that carries data, not only power.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Is it safe for my pedal?</h2>
+    <div class="two">
+      <div><h3>What protects your sounds</h3><p>Before Sweetspot saves over a sound, it backs up the old one. Then it reads the pedal again to check the result. It never touches firmware.</p></div>
+      <div><h3>Where your data goes</h3><p>Nowhere. Your sounds and backups stay in this browser. A full backup also downloads as a file, so you have a copy if the browser's data is cleared.</p></div>
+    </div>
+    <p class="risk">Use it at your own risk. Zoom and Line 6 don't publish how these pedals talk, so this was worked out by testing one of each. On the MS-50G+, turning a knob can also change the stored patch by itself, because the pedal's AUTO SAVE is on by default. <a href="help.html#auto-save" target="_blank" rel="noopener">How to turn it off</a></p>
+  </section>
+  <section class="next">
+    <h2>What happens next</h2>
+    <div class="two">
+      <ol data-do="steps"><li>Plug the pedal into your computer and close other programs that use it.</li><li>Press <b>Connect my pedal</b> and allow MIDI. Firefox asks you to add a small permission add-on.</li><li>Take a full backup and keep the file it downloads.</li><li>Pick a sound and start turning knobs.</li></ol>
+      <figure><img src="img/welcome/hxone.webp" width="1200" height="706" alt="A preset on the HX One open in Sweetspot: one effect with its controls"><figcaption>The HX One gets its own page. You hear its edits after you save.</figcaption></figure>
+    </div>
+    <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="help.html" target="_blank" rel="noopener">Read the guide</a></div>
+  </section>
+  <footer class="foot"><nav aria-label="More about Sweetspot"><a href="help.html" target="_blank" rel="noopener">Help and common questions</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
+</div>
+</template>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
 </body>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Help · Sweetspot MIDI</title>
+<meta name="description" content="How to connect, edit and back up a Zoom MS-50G+ or a Line 6 HX One with Sweetspot MIDI, and what to do when it doesn't work.">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="help">
+<!-- The app links to these ids (helpLink in ui/hx/dom.js), and so may others: keep them. -->
+<div class="app">
+  <header class="top"><a class="brand" href="./">Sweetspot MIDI</a><div class="spacer"></div><a class="btn" href="./">Open Sweetspot</a></header>
+  <main class="page">
+    <h1>Help</h1>
+    <div class="cols">
+      <nav class="toc" aria-label="On this page"><ul><li><a href="#start">Getting started</a></li><li><a href="#browsers">Browsers and devices</a></li><li><a href="#zoom">MS-50G+ guide</a></li><li><a href="#auto-save">AUTO SAVE</a></li><li><a href="#hxone">HX One guide</a></li><li><a href="#backups">Backups</a></li><li><a href="#problems">Problems</a></li><li><a href="#questions">Common questions</a></li></ul></nav>
+      <div>
+      <section id="start">
+        <h2>Getting started</h2>
+        <ol>
+        <li>Connect the pedal with a USB cable that carries data. Many charging cables only carry power, and then nothing shows up.</li>
+        <li>Close other programs that use the pedal: the maker's own software, a recording program, another Sweetspot tab.</li>
+        <li>Open <a href="./">Sweetspot</a>, press <b>Connect my pedal</b> and allow MIDI. Firefox asks you to add a small permission add-on for this site. You only do this once.</li>
+        <li>With both pedals plugged in, pick one. The other pedal's name at the top switches to it later.</li>
+        <li>Open <b>Backups</b> and press <b>Take a full backup</b>. It also lands in your downloads folder. Keep that file.</li>
+        </ol>
+        <p>Not sure what a control does? Press <b>Explain</b> or <kbd>?</kbd>, or rest the mouse on it. On a phone, tap it.</p>
+      </section>
+      <section id="browsers">
+        <h2>Which browsers and devices work</h2>
+        <ul>
+        <li><b>Computer:</b> Firefox 108 or later, or Chrome.</li>
+        <li><b>Android:</b> Chrome. Firefox for Android can't.</li>
+        <li><b>iPhone and iPad:</b> Safari, Chrome and Firefox can't, because Apple's browser engine has no way to talk to MIDI devices. Use a computer or an Android phone.</li>
+        <li><b>Mac:</b> Safari can't, for the same reason. Use Firefox or Chrome.</li>
+        </ul>
+        <p>Sweetspot has been used with real pedals on Linux and on an Android phone. Windows and macOS should work but haven't been tried. If you try one, please <a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">say how it went</a>.</p>
+        <p>It has been tested with firmware 1.10 and 1.40 on the MS-50G+, and 3.83 on the HX One. With any other firmware, Sweetspot's own saving is off until you allow it, and that lasts until you reload the page.</p>
+        <p class="risk">On the MS-50G+, knobs, switches and the tempo work with any firmware, and <a href="#auto-save">AUTO SAVE</a> can store those changes without a backup. Turn it off on the pedal before you try things out.</p>
+      </section>
+      <section id="zoom">
+        <h2>MS-50G+ guide</h2>
+        <h3>Play and change a patch</h3>
+        <p>Click a patch in the list to play it. Knobs, switches and the tempo change the sound on the pedal straight away. <b>Undo</b> takes a change back, and <b>Compare</b> plays the saved version next to yours.</p>
+        <p>Press <b>Save</b> to store the patch. With AUTO SAVE on, the pedal may store your knob changes before you do: see <a href="#auto-save">AUTO SAVE</a>.</p>
+        <h3>Change the effects</h3>
+        <p>The ⋯ on an effect lets you change, add, move or remove effects. That makes a draft: you hear it once you save.</p>
+        <h3>Organise</h3>
+        <p>The ⋯ beside a patch in the list has Copy to…, Rename, Erase… and favourites. <b>Set lists</b> put patches in the order you play them, and <b>Stage view</b> shows them large enough to read from the floor.</p>
+      </section>
+      <section id="auto-save">
+        <h2>AUTO SAVE, and how to turn it off</h2>
+        <p>AUTO SAVE is a setting of the MS-50G+, on by default. With it on, the pedal stores a change to a knob, a switch or the tempo into the patch by itself within about 5 seconds, wherever you made the change. Sweetspot doesn't back up the patch first in that case, because it isn't the one saving.</p>
+        <p>To try things out without changing your patches, turn it off:</p>
+        <ul>
+        <li><b>On the pedal, any firmware:</b> MENU, then AUTO SAVE.</li>
+        <li><b>In Sweetspot, firmware 1.40:</b> Settings, then AUTO SAVE under SYSTEM.</li>
+        </ul>
+        <p>With it off, a change you don't save is gone from the pedal when you switch patches.</p>
+      </section>
+      <section id="hxone">
+        <h2>HX One guide</h2>
+        <h3>Change a preset</h3>
+        <p>Pick a preset, change its controls, name or model, and press <b>Save</b>. You hear your edits after you save, if the pedal is on that preset. Clicking a preset in the list only opens it here: <b>Select on pedal</b>, or a double-click, makes the pedal play it. <b>Expression and FLUX</b> has its own tab on the pedal's picture.</p>
+        <p>The <b>Play it now</b> buttons act on the pedal at once and store nothing: on and off, bypass, FLUX, tap tempo and expression.</p>
+        <h3>Changes made on the pedal</h3>
+        <p>The HX One doesn't tell Sweetspot when you turn its knobs. Unsaved changes made on the pedal never show here. Making it play another preset drops them without asking, and so does saving the preset it is on, once you confirm. Save them on the pedal first.</p>
+        <h3>Organise</h3>
+        <p><b>More</b> has Copy to…, Swap… and set lists. Backups are <code>.hx1b</code> files, the format Line 6's Librarian uses.</p>
+      </section>
+      <section id="backups">
+        <h2>Backups</h2>
+        <h3>What is backed up, and where</h3>
+        <p>Before Sweetspot saves over a sound, it keeps the old one. You find it in <b>Backups</b>, with a button to put it back. Backups, favourites and set lists live in this browser, on this computer. Nobody else has them, so if the browser's data is cleared, they are gone.</p>
+        <h3>Keep a copy</h3>
+        <p><b>Take a full backup</b> stores every patch or preset and sends the file to your downloads. <b>Download everything</b> puts all backups, favourites and set lists of both pedals in a zip, or in several if there is a lot.</p>
+        <p>A backup of the MS-50G+ has its 100 patches but not the pedal's settings. One of the HX One has both.</p>
+        <h3>Move to another computer or browser</h3>
+        <ol>
+        <li>Here: <b>Backups</b>, then <b>Download everything</b>.</li>
+        <li>There: open Sweetspot, then <b>Backups</b>, <b>Import…</b>, and pick the zip. With several, import each one. It only adds: nothing you already have is replaced.</li>
+        </ol>
+        <h3>Put sounds back on the pedal</h3>
+        <p>In <b>Backups</b>, press <b>Restore…</b> next to a full backup, or <b>Restore previous contents</b> next to a copy made before a save on the MS-50G+. You see what will be written, and confirm it first.</p>
+      </section>
+      <section id="problems">
+        <h2>When something goes wrong</h2>
+        <h3 id="refused">MIDI access was refused, or the question never appears</h3>
+        <p><b>Firefox:</b> reload the page and accept the add-on it offers. If it offers nothing, open Add-ons and Themes and look for this site's permission.</p>
+        <p><b>Chrome:</b> press the icon left of the address, allow MIDI devices, and reload.</p>
+        <h3 id="not-found">The pedal isn't found</h3>
+        <ul>
+        <li>Try another USB cable, one that you know carries data.</li>
+        <li>Plug it straight into the computer, without a hub.</li>
+        <li>Check that the pedal is on.</li>
+        </ul>
+        <p>The MS-50G+ shows up as <code>ZOOM MS Plus</code> and the HX One as <code>HX One</code>. Sweetspot connects by itself once the pedal appears.</p>
+        <h3 id="in-use">The pedal is in use</h3>
+        <p>Only one program can use it at a time. Close the maker's software, recording programs and other MIDI apps, then press <b>Retry</b>.</p>
+        <h3 id="second-tab">Sweetspot is open in another tab</h3>
+        <p>One tab has the pedal. Close it and reload the other. This help page doesn't count.</p>
+        <h3 id="stopped">The HX One disconnected or stopped answering</h3>
+        <p>Check the cable first: the plug at the pedal's end is easily knocked loose. Then press <b>Reconnect</b>. If that doesn't help, turn the pedal off and on.</p>
+        <h3 id="failed">A save failed or was interrupted</h3>
+        <p>Leave the pedal plugged in and follow what the page says. The old sound is in <b>Backups</b>.</p>
+        <h3 id="report">Still stuck?</h3>
+        <p><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report the problem</a> with your pedal, its firmware, your browser and what the page said. The issue is public, so leave out anything private.</p>
+      </section>
+      <section id="questions">
+        <h2>Common questions</h2>
+        <h3>Can this break my pedal?</h3>
+        <p>Sweetspot only sends messages from a fixed list, and none of them touches firmware. Still, Zoom and Line 6 don't publish how these pedals talk. It was worked out by testing one pedal of each kind, so you use it at your own risk. Take a full backup first.</p>
+        <h3>Where do I see my pedal's firmware version?</h3>
+        <p>At the top, next to the pedal's name. On a phone, open <b>Menu</b>.</p>
+        <h3>Can Sweetspot update the firmware?</h3>
+        <p>No. Use the maker's own updater.</p>
+        <h3>Will my other pedal work?</h3>
+        <p>Only the MS-50G+ and the HX One do. Other Zoom MS Plus pedals can be looked at, but not changed.</p>
+        <h3>Does it send my sounds anywhere?</h3>
+        <p>No. There is no account and no tracking, and the page only talks to your pedal and to the site it came from.</p>
+        <h3>Is there a version without a browser?</h3>
+        <p>Yes, a command line for both pedals and a small local app for the MS-50G+. See the <a href="https://github.com/onemorepereira/sweetspot-midi#readme" target="_blank" rel="noopener">project's page</a>.</p>
+      </section>
+      </div>
+    </div>
+    <footer class="foot"><nav aria-label="More about Sweetspot"><a href="./">Open Sweetspot</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
+  </main>
+</div>
+</body>
+</html>

@@ -51,7 +51,7 @@ test("AC17: Zoom favourites and a set list survive a reload and say where they a
   await button(dlg(page), "Done").click();
   await expect(dlg(page)).toBeHidden();  // closed means kept
   await page.reload();
-  await expect(page.locator("#status-short")).toHaveText("Connected", { timeout: 15000 });
+  await expect(page.locator("#status-short")).toHaveText("Connected · firmware 1.40", { timeout: 15000 });
   await page.getByRole("radio", { name: "Favourites" }).click();
   expect(await slots(page)).toEqual([0]);
   await page.locator("#btn-stage").click();

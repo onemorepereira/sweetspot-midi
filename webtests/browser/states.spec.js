@@ -7,18 +7,21 @@ const screenText = (page) => page.locator("#main .state-screen");
 
 test.describe("no Web MIDI", () => {
   test.use({ midi: { noMidi: true } });
-  test("says so, with no action", async ({ page }) => {
+  test("the first page says so, with no way to connect", async ({ page }) => {
     await page.goto("/");
-    await expect(screenText(page)).toContainText("This browser can't talk to MIDI devices. Use Firefox or Chrome.");
-    await expect(screenText(page).getByRole("button")).toHaveCount(0);
+    await expect(page.locator("#main .no-midi")).toContainText("This browser can't talk to MIDI devices. Use Firefox or Chrome on a computer, or Chrome on Android.");
+    await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");
+    await expect(page.locator("#main").getByRole("button")).toHaveCount(0);
+    await expect(page.locator("#main .help-link")).toHaveAttribute("href", "help.html#browsers");
+    await expect(page.locator("#main")).not.toContainText("Connect my pedal");
   });
 });
 
 test.describe("permission not yet given", () => {
   test.use({ midi: { permission: "prompt" } });
-  test("'Allow MIDI access' asks on the click (a user gesture), then connects", async ({ page }) => {
+  test("'Connect my pedal' asks on the click (a user gesture), then connects", async ({ page }) => {
     await page.goto("/");
-    const allow = button(page, "Allow MIDI access");
+    const allow = button(page, "Connect my pedal").first();
     await expect(allow).toBeVisible();
     expect(await inPage(page, () => window.__midi.requests)).toBe(0);  // nothing asked before the click
     await allow.click();
@@ -32,7 +35,7 @@ test.describe("permission refused", () => {
   test.use({ midi: { permission: "prompt", grant: "refuse" } });
   test("the browser's own steps, and Reload", async ({ page, browserName }) => {
     await page.goto("/");
-    await button(page, "Allow MIDI access").click();
+    await button(page, "Connect my pedal").last().click();
     await expect(screenText(page)).toContainText(isFirefox(browserName)
       ? "MIDI access was refused. Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on."
       : "MIDI access was refused. Reload and allow MIDI devices for this site in Chrome's site settings");
@@ -53,10 +56,14 @@ test.describe("no pedal", () => {
   test.use({ midi: { plugged: false } });
   test("the plug-in text and the ports seen; it connects by itself when the pedal appears", async ({ page }) => {
     await page.goto("/");
-    await expect(screenText(page)).toContainText("Plug in the MS-50G+ by USB. It appears as a MIDI device named like ZOOM MS Plus.");
+    await expect(screenText(page)).toContainText("Plug in your pedal by USB. The MS-50G+ shows up as ZOOM MS Plus, the HX One as HX One.");
+    await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");
+    await expect(page).toHaveTitle("Sweetspot MIDI");
     await expect(screenText(page).locator("code")).toHaveText(["Midi Through Port-0 14:0"]);
     await inPage(page, () => window.__midi.addPedal("ZOOM MS Plus Series MIDI 1 32:0"));
     await expect(page.locator("#status-text")).toHaveText(STATUS, { timeout: 5000 });
+    await expect(page.locator("#dev-name")).toHaveText("MS-50G+");
+    await expect(page).toHaveTitle("Sweetspot MIDI · MS-50G+");
   });
 });
 
@@ -90,6 +97,7 @@ test.describe("another Zoom model", () => {
   test.use({ midi: { model: "MS-60B+" } });
   test("view-only, with Python's banner; only read requests reach it", async ({ page }) => {
     await page.goto("/");
+    await expect(page.locator("#dev-name")).toHaveText("Zoom pedal");
     await expect(page.locator("#banners")).toContainText("This is a unknown Zoom 0x2E; Sweetspot only supports the MS-50G+. Viewing only.");  // Python names only the MS-50G+ (device.MODELS)
     const sent = await inPage(page, () => window.__midi.received);
     expect(sent.every((m) => /^f07e7f0601f7$|^f052006e33f7$|^f052006e6413f7$|^f052006e46/.test(m))).toBe(true);
@@ -143,6 +151,7 @@ test("AC12: a second tab says so, offers Reload and Backups (list and export onl
   const box = second.locator("#main .state-screen");
   await expect(box).toContainText("Sweetspot is open in another tab. Close it, then reload this one.");
   await expect(box.getByRole("button")).toHaveText(["Reload", "Backups"]);
+  await expect(box.locator(".help-link")).toHaveAttribute("href", "help.html#second-tab");
   await button(box, "Backups").click();
   const drawer = second.locator("#backups-drawer");
   await expect(drawer).toContainText("Import and delete work in the tab that has the pedal.");
