@@ -99,8 +99,9 @@ export function renderBackups(st) {
     parts.push(r);
   }
   box.append(...parts);
-  if (old) old.replaceWith(box); else $("body").append(box);
   placeDrawer(box);
+  if (old && old.isEqualNode(box)) return;  // nothing changed: replacing a button between press and release would lose the click
+  if (old) old.replaceWith(box); else $("body").append(box);
   if (keep) box.querySelector(`[data-key="${CSS.escape(keep)}"]`)?.focus();
 }
 
