@@ -21,6 +21,7 @@ First public version.
 ### Changed
 
 - **Website:** no pedal is named until one is found.
+- **Website:** someone who refused MIDI access still sees the first page, with how to allow it.
 
 ### Fixed
 

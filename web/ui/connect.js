@@ -15,8 +15,8 @@ const isFirefox = () => /\bFirefox\//.test(globalThis.navigator?.userAgent ?? ""
 
 export const TEXT = {
   no_midi: "This browser can't talk to MIDI devices. Use Firefox or Chrome on a computer, or Chrome on Android. Safari can't, and neither can the usual browsers on an iPhone or iPad.",
-  refused_firefox: "MIDI access was refused. Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on.",
-  refused_chrome: "MIDI access was refused. Reload and allow MIDI devices for this site in Chrome's site settings (the icon left of the address).",
+  refused_firefox: "Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on.",
+  refused_chrome: "Reload and allow MIDI devices for this site in Chrome's site settings (the icon left of the address).",
   addon_pending: "Firefox is asking to install a permission add-on for MIDI. Accept it to continue.",
   second_tab: "Sweetspot is open in another tab. Close it, then reload this one.",
   choose: "More than one MIDI port looks like the MS-50G+. Pick the pedal's port; this browser remembers it.",
@@ -61,13 +61,14 @@ async function go(device, remember = false) {
   ctx.call("connect").catch(() => {});  // its outcome arrives as state
 }
 
-// the first page (index.html's template): what this is, for someone who hasn't allowed MIDI yet or whose browser can't
+// the first page (index.html's template): what this is, for someone who hasn't allowed MIDI, or refused it, or whose browser can't
 function welcome() {
-  const { el } = ctx, page = document.getElementById("welcome").content.cloneNode(true), buttons = page.querySelectorAll('[data-do="connect"]');
+  const { el, button } = ctx, refused = phase === "refused", page = document.getElementById("welcome").content.cloneNode(true), buttons = page.querySelectorAll('[data-do="connect"]');
   if (phase === "ask") for (const b of buttons) b.addEventListener("click", () => request());
   else {
     const box = el("div", "no-midi");
-    box.append(el("h2", null, "No MIDI in this browser"), el("p", null, TEXT.no_midi), helpLink("browsers"));
+    if (refused) box.append(el("h2", null, "MIDI access was refused"), el("p", null, isFirefox() ? TEXT.refused_firefox : TEXT.refused_chrome), button("Reload", "btn primary", () => location.reload()), helpLink("refused"));
+    else box.append(el("h2", null, "No MIDI in this browser"), el("p", null, TEXT.no_midi), helpLink("browsers"));
     page.querySelector(".hero .cta").before(box);
     page.querySelector(".hero .small").remove();
     for (const n of [...buttons, page.querySelector('[data-do="steps"]')]) n.remove();
@@ -80,7 +81,7 @@ function welcome() {
 function show() {
   const { button, stateScreen } = ctx;
   shown = phase;
-  const first = phase === "ask" || phase === "no_midi";
+  const first = phase === "ask" || phase === "refused" || phase === "no_midi";
   document.body.classList.toggle("welcome", first);
   if (first) return welcome();
   if (phase === "second_tab") {
@@ -101,10 +102,6 @@ function show() {
       button("HX One", "btn primary", () => go("hxone", true)),
       button("ZOOM MS-50G+", "btn", () => go("ms50g", true)),
     ] });
-  }
-  if (phase === "refused") {
-    return stateScreen({ title: "MIDI access was refused", text: isFirefox() ? TEXT.refused_firefox : TEXT.refused_chrome, help: "refused",
-      actions: [button("Reload", "btn primary", () => location.reload())] });
   }
   return undefined;
 }
