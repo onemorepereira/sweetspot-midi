@@ -134,6 +134,21 @@ test("AC10: Stop pressed while the restore still waits behind the preset scan: n
   expect(await inPage(page, () => window.__hx.writes)).toEqual([]);
 });
 
+test("news from the pedal that changes nothing in the drawer doesn't replace it: a click on Restore… always lands", async ({ page }) => {
+  await connected(page);
+  await page.getByRole("button", { name: "Backups" }).click();
+  await drawer(page).getByRole("button", { name: "Take a full backup" }).click();
+  const restore = drawer(page).getByRole("button", { name: "Restore…" });
+  await expect(restore).toBeEnabled({ timeout: 10000 });
+  await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 10000 });
+  await restore.hover();
+  await page.mouse.down();
+  await inPage(page, () => window.__hx.ownerSelect(3));  // the pedal moves to another preset while the button is held down
+  await expect(page.locator("#status-text")).toHaveText(hxStatus("003"), { timeout: 10000 });
+  await page.mouse.up();
+  await expect(dlg(page).getByText("Choose presets…")).toBeVisible();
+});
+
 // ---- a job that fails partway (docs/hxone spec AC11; UI design R39) ------------------------------------------
 const names = (page, slots) => inPage(page, (ns) => ns.map((n) => String.fromCharCode(...window.__hx.presets[n].subarray(1412, 1428)).replace(/\0.*$/, "")), slots);
 const failedHead = (page) => dlg(page).locator(".result .head");
