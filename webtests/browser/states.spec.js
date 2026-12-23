@@ -36,18 +36,22 @@ test.describe("permission refused", () => {
   test("the browser's own steps, and Reload", async ({ page, browserName }) => {
     await page.goto("/");
     await button(page, "Connect my pedal").last().click();
-    await expect(screenText(page)).toContainText(isFirefox(browserName)
-      ? "MIDI access was refused. Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on."
-      : "MIDI access was refused. Reload and allow MIDI devices for this site in Chrome's site settings");
-    await expect(screenText(page).getByRole("button")).toHaveText(["Reload"]);
+    const box = page.locator("#main .no-midi");
+    await expect(box.locator("h2")).toHaveText("MIDI access was refused");
+    await expect(box).toContainText(isFirefox(browserName)
+      ? "Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on."
+      : "Reload and allow MIDI devices for this site in Chrome's site settings");
+    await expect(page.locator("#main").getByRole("button")).toHaveText(["Reload"]);
   });
 });
 
 test.describe("permission refused earlier", () => {
   test.use({ midi: { permission: "denied" } });
-  test("shows the refused state at once, without asking again", async ({ page }) => {
+  test("the first page says so at once, without asking again", async ({ page }) => {
     await page.goto("/");
-    await expect(screenText(page)).toContainText("MIDI access was refused.");
+    await expect(page.locator("#main .no-midi h2")).toHaveText("MIDI access was refused");
+    await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");  // still says what this is
+    await expect(page.locator("#fit")).toContainText("Line 6 HX One");
     expect(await inPage(page, () => window.__midi.requests)).toBe(0);
   });
 });

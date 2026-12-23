@@ -20,6 +20,7 @@
 .page .risk { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-bg); color: var(--amber-ink); }
 .page .no-midi { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-bg); }
 .page .no-midi h2 { margin: 0; font-size: 18px; }
+.page .no-midi .btn { margin: 12px 16px 0 0; }
 .page .no-midi p { margin-top: 6px; color: var(--amber-ink); font-size: 15px; }
 .page .foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; line-height: 1.6; }
 .page .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
