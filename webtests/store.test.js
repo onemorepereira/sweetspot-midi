@@ -23,7 +23,6 @@ test("AC10 empty store: a first visit creates the stores, lists nothing, and cre
   const list = await engine.submit("backups_list");
   assert.deepEqual(list.backups, []);
   assert.equal(list.empty, TEXT.empty);
-  assert.equal(list.note, TEXT.only_here);
   assert.equal(storage.trust.key_exists(), false, "the key is created on the first backup or write, not on load");
   assert.equal(await storage.store.get_meta("hmac_key"), undefined);
   await engine.submit("connect");
@@ -450,7 +449,7 @@ test("ADR-H6 backup records: device from the folder name; an hxone- folder's tak
   assert.equal(backupRecord("20261219-150203-000001-web", [["slot-05.bin", new Uint8Array(3)]], { now: 5 }).device, "ms50g");
 });
 
-test("ADR-H6: an hxone-x folder isn't listed, planned or exported by the Zoom engine, also after a reload", async () => {
+test("ADR-H6: an hxone-x folder isn't listed, planned or exported by itself by the Zoom engine, also after a reload", async () => {
   const idb = newIdb(), pedal = new FakePedal();
   const a = await makeEngine({ idb, pedal });
   await a.storage.fs.add_imported([backupRecord(HX, hxFiles(pedal), { created_in_this_browser: false })]);
@@ -467,34 +466,9 @@ test("ADR-H6: an hxone-x folder isn't listed, planned or exported by the Zoom en
     assert.ok(!scan.full.some((f) => f.dir === HX));
     await assert.rejects(engine.submit("backup_export", { id: HX }), (e) => e instanceof CommandError && e.message === "That backup is no longer there; refresh the list.");
     await assert.rejects(engine.submit("backup_delete", { id: HX, confirmed: true }), (e) => e instanceof CommandError && e.message === "That backup is no longer there; refresh the list.");
-    const zips = await engine.submit("backup_export_all");
-    const { entries } = await readZip(new Uint8Array(await zips[0].blob.arrayBuffer()));
-    assert.deepEqual([...new Set(entries.map((e) => e.folder))], [dir], "export all leaves it out");
     assert.equal(engine._state_msg().last_backup !== null, true);
     assert.ok(storage.fs.headers.has(HX), "kept in the store, untouched");
   }
-});
-
-test("ADR-H6: export all with only an hxone- folder stored has nothing to export", async () => {
-  const pedal = new FakePedal();
-  const { engine, storage } = await makeEngine({ pedal });
-  await storage.fs.add_imported([backupRecord(HX, hxFiles(pedal), { created_in_this_browser: false })]);
-  assert.deepEqual((await engine.submit("backups_list")).backups, []);
-  await assert.rejects(engine.submit("backup_export_all"), (e) => e instanceof CommandError && e.message === TEXT.empty);
-});
-
-test("ADR-H6: a zip holding an hxone-… folder is refused and nothing is stored", async () => {
-  const pedal = new FakePedal();
-  const { engine, storage } = await makeEngine({ pedal });
-  const only = writeZip([[`${HX}/HX One.hx1b`, new Uint8Array(64)], ...hxFiles(pedal).map(([n, b]) => [`${HX}/${n}`, b])]);
-  const mixed = writeZip([["20261219-150203-000001-web/slot-05.bin", pedal.slots[5]], ...hxFiles(pedal).map(([n, b]) => [`${HX}/${n}`, b])]);
-  for (const zip of [only, mixed]) {
-    await assert.rejects(engine.submit("backup_import", { file: zip, name: "x.zip" }),
-      (e) => e instanceof CommandError && e.kind === "usage" && e.message === "HX One backups are imported as .hx1b files.");
-  }
-  assert.equal(TEXT.hxone_import, "HX One backups are imported as .hx1b files.");
-  assert.deepEqual([...storage.fs.headers.keys()], []);
-  assert.deepEqual(await storage.store.all_backups(), []);
 });
 
 test("AC16: deleting an interrupted write's backup names the patch as the pedal numbers it", () => {

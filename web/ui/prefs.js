@@ -12,6 +12,30 @@ export function clean(doc, slots) {
   return { v: 1, favourites: [...new Set(list(d.favourites))], sets, active: sets.some((s) => s.id === d.active) ? d.active : null, explain: d.explain === true };
 }
 
+// mine, plus what theirs (another browser's, from a file) adds: every favourite, and each set list that isn't there yet with
+// the same name and items. Nothing of mine changes. -> {doc, favourites, sets: how many were added, left: set lists past the limit}
+export function mergeDocs(mine, theirs, slots) {
+  const doc = clean(mine, slots), more = clean(theirs, slots), empty = !doc.sets.length;
+  const favourites = more.favourites.filter((n) => !doc.favourites.includes(n));
+  doc.favourites.push(...favourites);
+  const same = (a, b) => a.name === b.name && a.items.join() === b.items.join();
+  let sets = 0, left = 0;
+  for (const s of more.sets) {
+    if (doc.sets.some((x) => same(x, s))) continue;
+    if (doc.sets.length >= LIMIT.sets) { left += 1; continue; }
+    const id = freeId(doc.sets);
+    doc.sets.push({ ...s, id });
+    if (empty && s.id === more.active) doc.active = id;
+    sets += 1;
+  }
+  return { doc, favourites: favourites.length, sets, left };
+}
+function freeId(sets) {
+  let i = 1;
+  while (sets.some((s) => s.id === `s${i}`)) i += 1;
+  return `s${i}`;
+}
+
 // onfail: told once if this browser can't keep them; they then last until the page closes
 export async function openPrefs(store, key, slots, { onfail = () => {}, onchange = () => {} } = {}) {
   let doc = clean(null, slots), failed = false, tail = Promise.resolve(), waiting = false;
@@ -39,10 +63,7 @@ export async function openPrefs(store, key, slots, { onfail = () => {}, onchange
     use(id) { doc.active = find(id) ? id : null; return save(); },
     addSet(name) {
       if (doc.sets.length >= LIMIT.sets) return null;
-      const used = new Set(doc.sets.map((s) => s.id));
-      let i = 1;
-      while (used.has(`s${i}`)) i += 1;
-      const s = { id: `s${i}`, name: name.trim().slice(0, LIMIT.name) || "Set list", items: [] };
+      const s = { id: freeId(doc.sets), name: name.trim().slice(0, LIMIT.name) || "Set list", items: [] };
       doc.sets.push(s);
       doc.active = s.id;
       save();
@@ -58,6 +79,17 @@ export async function openPrefs(store, key, slots, { onfail = () => {}, onchange
       [s.items[at], s.items[to]] = [s.items[to], s.items[at]];
       save();
       return true;
+    },
+    // mergeDocs into these, stored before it resolves; rejects if this browser couldn't store them. What counts is what is
+    // stored, not what this page shows: another tab, or a save that failed, can make the two differ. Always saved
+    async merge(theirs) {
+      await tail;
+      const stored = store ? await store.get(key) : null, r = mergeDocs(stored, theirs, slots);
+      const all = mergeDocs(mergeDocs(doc, stored, slots).doc, theirs, slots);
+      doc = all.doc;
+      await save();
+      if (failed) throw new Error("this browser couldn't store them");
+      return { doc, favourites: r.favourites, sets: Math.max(0, r.sets + r.left - all.left), left: all.left };
     },
     done: () => tail,
   };

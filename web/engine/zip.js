@@ -6,24 +6,29 @@
 //                                     headers; method 0, or method 8 through DecompressionStream
 //                                     ("deflate-raw"), inflated with a cap. Every name is checked against
 //                                     the whitelist before it is used; files are kept in a Map.
-//   exportFolders / exportAll         spec AC10's layouts: one folder per backup; "Export all" in zips of at
-//                                     most 40 MB and 4,000 entries, with unique folder names (-2, -3, ...)
-//   checkImport(bytes, name, fns)     content decides (AC10): each folder (or the files at the root) is a
+//   exportFolders / exportAll         spec AC10's layouts: one folder per backup; "Download everything" in zips
+//                                     of at most 40 MB and 4,000 entries, with unique folder names (-2, -3, ...)
+//   checkImport(bytes, fns)           content decides (AC10): each folder (or the files at the root) is a
 //                                     full backup, checked with ops._load_backup's rules and messages, or a
-//                                     pre-write backup (slot-NN.bin, each with an optional .origin.json)
+//                                     pre-write backup (slot-NN.bin, each with an optional .origin.json).
+//                                     An hxone-… folder is an HX One backup, checked by the caller's load_hx
+//                                     (safety.js); sweetspot-settings holds favourites, set lists and models
 //
 // Every refusal is ZipRefused. Its message is the spec's "This zip isn't a Sweetspot backup." unless Python
 // has its own text (a damaged full backup); `reason` says which rule refused it.
 
 import { crc32 } from "../core/codec.js";
 import { MemFS, join } from "./memfs.js";
-import { TEXT } from "./store.js";
+import { TEXT, deviceOf } from "./store.js";
 
 export const LIMITS = {
   one: { bytes: 4 * 1024 * 1024, entries: 400 },        // one backup
-  all: { bytes: 40 * 1024 * 1024, entries: 4000 },      // an "Export all" zip
+  all: { bytes: 40 * 1024 * 1024, entries: 4000, unpacked: 80 * 1024 * 1024 },      // a "Download everything" zip
 };
-export const CAP = { bin: 64 * 1024, json: 256 * 1024 };  // inflated size per entry
+export const CAP = { bin: 64 * 1024, body: 64 * 1024, json: 256 * 1024, hx1b: 256 * 1024 };  // inflated size per entry, by extension
+const capOf = (name) => CAP[name.split(".").pop()];
+// One-way door: people keep these zips, so later versions go on reading this folder's v1 file
+export const SETTINGS = Object.freeze({ folder: "sweetspot-settings", file: "settings.json" });
 
 export class ZipRefused extends Error {
   constructor(reason, message = TEXT.not_backup) { super(message); this.name = "ZipRefused"; this.reason = reason; }
@@ -32,6 +37,8 @@ const refuse = (reason, message) => { throw new ZipRefused(reason, message); };
 
 const enc = new TextEncoder();
 const NAME = /^(manifest\.json|slot-\d{2}\.bin|slot-\d{2}\.origin\.json)$/;
+const HX_NAME = /^(meta\.json|HX One\.hx1b|slot-\d{3}\.body|globals\.body)$/;
+const nameOk = (folder, name) => (folder === SETTINGS.folder ? name === SETTINGS.file : (deviceOf(folder) === "hxone" ? HX_NAME : NAME).test(name));
 const ignored = (path) => path.split("/")[0] === "__MACOSX" || path.split("/").pop() === ".DS_Store";
 
 // ---- writer ---------------------------------------------------------------------------------------------
@@ -82,7 +89,7 @@ export function writeZip(entries, { date = new Date() } = {}) {
 // spec AC10's export layout: one folder per backup, its files inside
 export const exportFolders = (backups) => backups.flatMap(({ folder, files }) => files.map(([n, b]) => [`${folder}/${n}`, b]));
 
-// unique folder names for "Export all": a repeated name gets -2, -3, ... (ADR-B8)
+// unique folder names for "Download everything": a repeated name gets -2, -3, ... (ADR-B8)
 export function uniqueFolders(names) {
   const used = new Set(), out = [];
   for (const n of names) {
@@ -93,7 +100,7 @@ export function uniqueFolders(names) {
   return out;
 }
 
-// "Export all": backups [{folder, files}] split into zips of at most LIMITS.all, each importable
+// "Download everything": backups [{folder, files}] split into zips of at most LIMITS.all, each importable
 export function exportAll(backups, { date = new Date(), limits = LIMITS.all } = {}) {
   const names = uniqueFolders(backups.map((b) => b.folder));
   const groups = [];
@@ -113,19 +120,17 @@ export function exportAll(backups, { date = new Date(), limits = LIMITS.all } = 
 
 // ---- reader ---------------------------------------------------------------------------------------------
 // path checks, before a name is used for anything (ADR-B8)
-function checkName(path, refuse_folder = null) {
+function checkName(path) {
   if (!path.length || path.includes("\\") || path.includes("\0") || path.startsWith("/") || /^[A-Za-z]:/.test(path)) refuse("bad-path");
   const isDir = path.endsWith("/");
   const parts = (isDir ? path.slice(0, -1) : path).split("/");
   if (parts.some((p) => p === "" || p === "." || p === "..")) refuse("bad-path");
   if (ignored(path)) return { ignored: true };
   if (parts.length > (isDir ? 1 : 2)) refuse("too-deep");
-  // the caller's veto on a folder name, before its files' names are judged (they may be another device's)
-  const why = refuse_folder && (isDir || parts.length === 2) ? refuse_folder(parts[0]) : null;
-  if (why) refuse("folder", why);
   if (isDir) return { dir: true };
-  if (!NAME.test(parts[parts.length - 1])) refuse("unknown-file");
-  return { folder: parts.length === 2 ? parts[0] : null, name: parts[parts.length - 1] };
+  const folder = parts.length === 2 ? parts[0] : null, name = parts[parts.length - 1];
+  if (!nameOk(folder, name)) refuse("unknown-file");
+  return { folder, name };
 }
 
 function findEocd(dv, n) {
@@ -162,7 +167,7 @@ async function inflate(comp, limit) {
 }
 
 // -> {entries: [{folder, name, data}], count}; limits: the most bytes and entries this zip may have
-export async function readZip(bytes, limits = LIMITS.all, { refuse_folder = null } = {}) {
+export async function readZip(bytes, limits = LIMITS.all) {
   if (!(bytes instanceof Uint8Array)) bytes = new Uint8Array(bytes);
   const n = bytes.length;
   if (n > limits.bytes) refuse("too-large");
@@ -178,7 +183,7 @@ export async function readZip(bytes, limits = LIMITS.all, { refuse_folder = null
   if (total > limits.entries) refuse("too-many-entries");
   if (cdOff + cdSize > e) refuse("bad-central-directory");
   const seen = new Set(), heads = [];
-  let o = cdOff;
+  let o = cdOff, unpacked = 0;
   const names = new TextDecoder("utf-8", { fatal: true });
   for (let i = 0; i < total; i++) {
     if (o + 46 > cdOff + cdSize || dv.getUint32(o, true) !== 0x02014b50) refuse("bad-central-directory");
@@ -198,14 +203,15 @@ export async function readZip(bytes, limits = LIMITS.all, { refuse_folder = null
     }
     if (csize === 0xffffffff || usize === 0xffffffff || local === 0xffffffff) refuse("zip64");
     o += 46 + nl + xl + cl;
-    const c = checkName(path, refuse_folder);
+    const c = checkName(path);
     if (seen.has(path)) refuse("duplicate");
     seen.add(path);
     if (c.ignored || c.dir) continue;
     if (flags & 0x0001) refuse("encrypted");
     if (method !== 0 && method !== 8) refuse("method");
-    const cap = c.name.endsWith(".bin") ? CAP.bin : CAP.json;
-    if (usize > cap) refuse("entry-too-large");
+    if (usize > capOf(c.name)) refuse("entry-too-large");
+    unpacked += usize;
+    if (unpacked > (limits.unpacked ?? LIMITS.all.unpacked)) refuse("too-large");
     heads.push({ ...c, path, method, crc, csize, usize, local });
   }
   const out = [];
@@ -220,7 +226,7 @@ export async function readZip(bytes, limits = LIMITS.all, { refuse_folder = null
       if (h.csize !== h.usize) refuse("size-mismatch");
       data = comp.slice();
     } else {
-      data = await inflate(comp, Math.min(h.usize, h.name.endsWith(".bin") ? CAP.bin : CAP.json));
+      data = await inflate(comp, Math.min(h.usize, capOf(h.name)));
     }
     if (data.length !== h.usize) refuse("size-mismatch");
     if (crc32(data) !== h.crc) refuse("crc");
@@ -232,11 +238,12 @@ export async function readZip(bytes, limits = LIMITS.all, { refuse_folder = null
 // ---- import: content decides (spec AC10) ------------------------------------------------------------------
 const sameBytes = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-// The zip's backups: [{folder, kind, files}], each checked. `load_backup(dir, fs)` is ops.F._load_backup;
-// `label` names the backup in Python's messages when its files are at the root of the zip.
-// refuse_folder(folder) -> a refusal message, or null: the caller's veto on a folder name (engine.js: HX One folders)
-export async function checkImport(bytes, { load_backup, label = "backup", refuse_folder = null }) {
-  const { entries, count } = await readZip(bytes, LIMITS.all, { refuse_folder });
+// What the zip holds: {found: [{folder, kind, files, presets}], settings, left_out: [{folder, reason}]}, each backup
+// checked. `load_backup(dir, fs)` is ops.F._load_backup; `load_hx(folder, files)` checks an HX One backup, gives its
+// number of presets and throws ZipRefused; `label` names the backup in Python's messages when its files are at the root.
+// A zip with one thing in it is refused if that is bad. From one with several, the bad ones are left out and named.
+export async function checkImport(bytes, { load_backup, load_hx, label = "backup" }) {
+  const { entries, count } = await readZip(bytes, LIMITS.all);
   const atRoot = entries.filter((x) => x.folder === null), inFolders = entries.filter((x) => x.folder !== null);
   if (atRoot.length && inFolders.length) refuse("mixed-layout");
   const groups = new Map();
@@ -247,12 +254,34 @@ export async function checkImport(bytes, { load_backup, label = "backup", refuse
   }
   if (!groups.size) refuse("empty");
   if (groups.size === 1 && ((bytes.length ?? bytes.byteLength) > LIMITS.one.bytes || count > LIMITS.one.entries)) refuse("too-large");
-  const out = [];
-  for (const [folder, files] of groups) {
-    const kind = await classify(folder || label, files, load_backup);
-    out.push({ folder: folder || null, kind, files: [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)) });
+  const found = [], left_out = [];
+  let settings = null, first = null;
+  for (const [folder, map] of groups) {
+    const files = [...map].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    try {
+      if (folder === SETTINGS.folder) settings = parseSettings(map.get(SETTINGS.file));
+      else if (deviceOf(folder) === "hxone") found.push({ folder, kind: null, files, presets: await load_hx(folder, files) });
+      else found.push({ folder: folder || null, kind: await classify(folder || label, map, load_backup), files });
+    } catch (e) {
+      if (!(e instanceof ZipRefused)) throw e;
+      first ??= e;
+      left_out.push({ folder, reason: e.message });
+    }
   }
-  return out;
+  if (first && !found.length && settings === null) throw first;
+  return { found, settings, left_out };
+}
+
+// what is in it is judged where it is used (prefs.js clean(), models.js): here only that it is a v1 file
+function parseSettings(bytes) {
+  let doc = null;
+  try {
+    doc = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch {
+    refuse("settings", TEXT.bad_settings);
+  }
+  if (doc === null || typeof doc !== "object" || doc.v !== 1) refuse("settings", TEXT.bad_settings);
+  return doc;
 }
 
 async function classify(name, files, load_backup) {

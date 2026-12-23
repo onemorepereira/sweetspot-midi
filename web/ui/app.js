@@ -8,6 +8,7 @@ import { autoSaveText, closeSettings, initSettings, renderSettings } from "./set
 import { loadMessages, render as renderText } from "./messages.js";
 import { initConnect, connectScreen, connectRender } from "./connect.js";
 import { initBackups, renderBackups, openBackups, closeBackups, exportBackup, ensurePersist, persistNote } from "./backups.js";
+import { initArchive, usePrefs } from "./archive.js";
 import { startEngine } from "../engine/browser.js";
 import { effect_catalog } from "../engine/state.js";
 import { takeLock, DEVICE_LABELS } from "../engine/midi.js";
@@ -107,11 +108,11 @@ window.addEventListener("beforeunload", (e) => {
 });
 
 // ---------------------------------------------------------------- toasts
-function toast(text, bad = false) {
+function toast(text, bad = false, ms = bad ? 8000 : 4000) {
   const t = el("div", "toast" + (bad ? " bad" : ""), text);
   $("toasts").append(t);
   if (bad) buzz("fail");
-  setTimeout(() => t.remove(), bad ? 8000 : 4000);
+  setTimeout(() => t.remove(), ms);
 }
 const errText = (e) => (e && e.error) || String(e);
 
@@ -611,7 +612,14 @@ function showTuner(on) {  // off again whenever the pedal goes away: the next cl
 }
 function doBackup() {
   toast("Backing up all 100 slots…");
-  call("backup").then((r) => toast(`Backed up 100 slots as backup ${r.dir}`)).catch((e) => toast(errText(e), true));
+  call("backup").then(async (r) => {  // it is stored: a file that can't be made is said beside that, not instead of it
+    try {
+      toast(`Backed up 100 slots. Sent ${await exportBackup(r.dir)} to your browser's downloads. Not there? Use Export in Backups.`, false, 8000);
+    } catch (e) {
+      toast(`Backed up 100 slots as backup ${r.dir}`);
+      toast(`Couldn't make the file: ${errText(e)} The backup is in this browser.`, true);
+    }
+  }).catch((e) => toast(errText(e), true));
 }
 // ---------------------------------------------------------------- dialogs
 const dlg = $("dlg");
@@ -910,7 +918,7 @@ function showResult(r) {
   const name = r.backup ? String(r.backup).split("/").filter(Boolean).slice(-2, -1)[0] : null;  // the backup's name, not its path
   if (name) {
     box.append(el("div", "body2", `Backup: ${name}`));
-    btns.push(button("Export", "btn", () => exportBackup(name)));
+    btns.push(button("Export", "btn", () => exportBackup(name).catch((e) => toast(errText(e), true))));
   }
   if (r.op === "write" && r.backup_file_id) {
     btns.push(button("Restore previous contents", bad ? "btn danger" : "btn", () => {
@@ -1023,6 +1031,8 @@ async function boot() {
   names = new Map(catalog.map((d) => [d.id, d.name]));
   prefs = await openPrefs(app.prefs, "ui:ms50g", 100, { onchange: () => { if (mounted !== "hxone") changed(); }, onfail: () => toast("This browser can't store favourites and set lists: they last until you close the page.", true) });
   await openBuzz(app.prefs);
+  initArchive({ app, call, models_data: hxModels });
+  usePrefs("ui:ms50g", prefs);
   initBackups({ ...ctx, app });
   app.onPorts(() => {
     deviceSwitch();

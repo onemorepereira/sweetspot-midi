@@ -11,6 +11,7 @@ import { $, el, button, openDialog, closeDialog, actions, n3 } from "./dom.js";
 import { displayName } from "../../hxone/record.js";
 import { plain, searchIcon } from "./art.js";
 import { showList } from "../drawer.js";
+import { persistNote } from "../backups.js";
 import { UNREAD, grouped, matching, slotCategory, step } from "./order.js";
 
 let ctx = null, api = null;
@@ -222,5 +223,5 @@ export function slotDialog(kind) {
   });
   const lab = el("label", null, kind === "copy" ? "To" : "With");
   lab.append(sel);
-  openDialog(el("h3", null, what), lab, preview, el("p", null, note), actions(button("Cancel", "btn", closeDialog), go));
+  openDialog(el("h3", null, what), lab, preview, el("p", null, note), persistNote(null), actions(button("Cancel", "btn", closeDialog), go));
 }

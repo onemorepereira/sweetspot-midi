@@ -3,7 +3,8 @@
 //   Learned models       a table of id pair → model, with [Name a model…] [Export…] [Import…] (spec AC16, ADR-H8)
 //   Image credits        the openly licensed photos and logos with their authors and licences, and how many others there
 //                        are (docs/hxone-ui design ADR-U3, R9), read from img/hx/SOURCES.json when opened
-import { $, el, button, toast, openDialog, closeDialog, actions, download, pickFile } from "./dom.js";
+import { $, el, button, toast, openDialog, closeDialog, actions, pickFile } from "./dom.js";
+import { download } from "../download.js";
 import { placeDrawer } from "./app.js";
 import { buzzRow } from "../phone.js";
 
@@ -123,7 +124,7 @@ async function showCredits() {
 
 async function exportModels() {
   const doc = await ctx.call("models_export");
-  download("hxone-models.json", new TextEncoder().encode(JSON.stringify(doc, null, 1)), "application/json");
+  download({ filename: "hxone-models.json", blob: new Blob([JSON.stringify(doc, null, 1)], { type: "application/json" }) });
 }
 
 async function importModels() {

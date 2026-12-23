@@ -109,7 +109,7 @@ test("zip: a deflate bomb stops at the cap; a declared size past the cap is refu
   await assert.rejects(readZip(craft([{ name: "manifest.json", data: json, method: 8 }])), refused("entry-too-large"));
 });
 
-test("zip: the limits: one backup 4 MB and 400 entries, an Export all zip 40 MB and 4,000 entries", async () => {
+test("zip: the limits: one backup 4 MB and 400 entries, a Download everything zip 40 MB, 4,000 entries and 80 MB unpacked", async () => {
   const big = new Uint8Array(64 * 1024);
   const heavy = craft(Array.from({ length: 70 }, (_, i) => ({ name: `slot-${String(i).padStart(2, "0")}.bin`, data: big })));
   assert.ok(heavy.length > LIMITS.one.bytes);
@@ -118,6 +118,11 @@ test("zip: the limits: one backup 4 MB and 400 entries, an Export all zip 40 MB 
   await assert.rejects(checkImport(many, { load_backup: loadBackup }), refused("too-large"));
   await assert.rejects(readZip(new Uint8Array(LIMITS.all.bytes + 1)), refused("too-large"));
   await assert.rejects(readZip(craft([{ name: "__MACOSX/x", data: new Uint8Array(0) }], { total: 4001 })), refused("too-many-entries"));
+  // deflated, it is small: what it unpacks to is limited too, before anything is unpacked
+  const flat = new Uint8Array(256 * 1024).fill(0x20), comp = new Uint8Array(deflateRawSync(flat)), crc = crc32(flat);
+  const bomb = craft(Array.from({ length: 321 }, (_, i) => ({ name: `f${i}/manifest.json`, data: flat, comp, crc, method: 8 })));
+  assert.ok(bomb.length < 1024 * 1024);
+  await assert.rejects(readZip(bomb), refused("too-large"));
 });
 
 // ---- content decides -----------------------------------------------------------------------------------
@@ -131,11 +136,11 @@ test("import: a full backup is checked with ops._load_backup's rules and refused
 
 test("import: files at the root or in one folder of any name; pre-write slots with optional origin records", async () => {
   const pre = await checkImport(writeZip([["anything/slot-04.bin", SLOTS[4]], ["anything/slot-04.origin.json", enc.encode("{}")], ["anything/slot-07.bin", SLOTS[7]]]), { load_backup: loadBackup });
-  assert.deepEqual(pre.map((b) => [b.folder, b.kind, b.files.map(([n]) => n)]), [["anything", "prewrite", ["slot-04.bin", "slot-04.origin.json", "slot-07.bin"]]]);
+  assert.deepEqual(pre.found.map((b) => [b.folder, b.kind, b.files.map(([n]) => n)]), [["anything", "prewrite", ["slot-04.bin", "slot-04.origin.json", "slot-07.bin"]]]);
   const root = await checkImport(writeZip([["slot-09.bin", SLOTS[9]]]), { load_backup: loadBackup });
-  assert.deepEqual(root.map((b) => [b.folder, b.kind]), [[null, "prewrite"]]);
+  assert.deepEqual(root.found.map((b) => [b.folder, b.kind]), [[null, "prewrite"]]);
   const sw = await checkImport(writeZip([["pre-switch-20261219-150203-000001-web/slot-09.bin", SLOTS[9]]]), { load_backup: loadBackup });
-  assert.equal(sw[0].kind, "preswitch");
+  assert.equal(sw.found[0].kind, "preswitch");
   await assert.rejects(checkImport(writeZip([["a/slot-04.origin.json", enc.encode("{}")]]), { load_backup: loadBackup }), refused("no-slots"));
   await assert.rejects(checkImport(writeZip([["a/slot-04.bin", SLOTS[4]], ["a/slot-05.origin.json", enc.encode("{}")]]), { load_backup: loadBackup }), refused("orphan-origin"));
   await assert.rejects(checkImport(writeZip([["slot-04.bin", SLOTS[4]], ["a/slot-05.bin", SLOTS[5]]]), { load_backup: loadBackup }), refused("mixed-layout"));
@@ -150,7 +155,7 @@ test("export all: unique folder names, split into zips under the limit, each imp
   const seen = [];
   for (const z of zips) {
     assert.ok(z.length <= 2500);
-    for (const b of await checkImport(z, { load_backup: loadBackup })) seen.push(b.folder);
+    for (const b of (await checkImport(z, { load_backup: loadBackup })).found) seen.push(b.folder);
   }
   assert.deepEqual(seen, ["same", "same-2", "f2", "f3", "f4"]);
 });
@@ -222,15 +227,16 @@ test("round trip: a pre-write backup exports as <ts>/slot-NN.bin + origin, and r
   assert.equal((await other.engine.submit("backups_list")).backups[0].kind, "prewrite");
 });
 
-test("export all: every backup in one zip per 40 MB, re-imported as 'Already stored'", async () => {
+test("download everything: every backup in one zip per 40 MB, re-imported as 'Already stored'", async () => {
   const pedal = new FakePedal();
   const { engine } = await makeEngine({ pedal });
   await engine.submit("connect");
   await engine.submit("backup");
   await writeSlot(engine, pedal, 5);
-  const zips = await engine.submit("backup_export_all");
+  const { zips, packed, settings } = await engine.submit("everything_export");
   assert.equal(zips.length, 1);
-  assert.match(zips[0].filename, /^sweetspot-backups-\d{8}-\d{6}-1\.zip$/);
+  assert.match(zips[0].filename, /^sweetspot-everything-\d{8}-\d{6}\.zip$/);
+  assert.deepEqual([packed.length, settings], [2, false]);
   const r = await engine.submit("backup_import", { file: zips[0].blob });
   assert.deepEqual(r.results.map((x) => x.status), ["already", "already"]);
   const fresh = await makeEngine({ idb: newIdb() });
@@ -245,4 +251,30 @@ test("import: a backup that only partly overlaps a stored one is stored as a new
   assert.deepEqual(r.results.map((x) => [x.status, x.id]), [["imported", "x-2"]]);
   const bad = engine.submit("backup_import", { file: writeZip([["x/notes.txt", SLOTS[1]]]) });
   await assert.rejects(bad, (e) => e.kind === "usage" && e.message === TEXT.not_backup);
+});
+
+test("import: one bad backup among several is left out and named; alone, it is refused and nothing is stored", async () => {
+  const { engine, storage } = await makeEngine();
+  const bad = [["bad/slot-04.bin", SLOTS[4]], ["bad/slot-05.origin.json", enc.encode("{}")]];
+  const r = await engine.submit("backup_import", { file: writeZip([...bad, ["good/slot-01.bin", SLOTS[1]]]) });
+  assert.deepEqual([r.results.map((x) => [x.id, x.status]), r.left_out], [[["good", "imported"]], [{ folder: "bad", reason: TEXT.not_backup }]]);
+  await assert.rejects(engine.submit("backup_import", { file: writeZip(bad) }), (e) => e.kind === "usage" && e.message === TEXT.not_backup);
+  assert.deepEqual((await storage.store.all_backups()).map((b) => b.id), ["good"]);
+});
+
+test("import: two backups in one zip that hold the same are both kept, and neither comes twice", async () => {
+  const { engine, storage } = await makeEngine();
+  const file = writeZip([["20261219-150203-000001-web/slot-01.bin", SLOTS[1]], ["20261220-150203-000001-web/slot-01.bin", SLOTS[1]]]);
+  for (let i = 0; i < 2; i++) await engine.submit("backup_import", { file });
+  assert.equal((await storage.store.all_backups()).length, 2);
+});
+
+test("zip: the settings folder holds settings.json only, v1; an HX One folder only its own files", async () => {
+  const opts = { load_backup: loadBackup, load_hx: async () => 1 };
+  const s = (doc) => writeZip([["sweetspot-settings/settings.json", enc.encode(doc)]]);
+  assert.deepEqual(await checkImport(s('{"v":1,"prefs":{}}'), opts), { found: [], settings: { v: 1, prefs: {} }, left_out: [] });
+  for (const doc of ["{", "null", "[]", '{"v":2}']) await assert.rejects(checkImport(s(doc), opts), refused("settings", TEXT.bad_settings));
+  await assert.rejects(checkImport(writeZip([["sweetspot-settings/slot-01.bin", SLOTS[1]]]), opts), refused("unknown-file"));
+  await assert.rejects(checkImport(writeZip([["hxone-20261220-101010/slot-01.bin", SLOTS[1]]]), opts), refused("unknown-file"));
+  await assert.rejects(checkImport(writeZip([["mine/meta.json", enc.encode("{}")]]), opts), refused("unknown-file"));
 });

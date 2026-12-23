@@ -10,6 +10,11 @@ First public version.
 - **Line 6 HX One** (firmware 3.83): browse, edit, copy, swap, back up and restore presets, change models, Expression and FLUX, and read and write `.hx1b` files.
 - A website that talks to the pedal from the browser, a command line, and a local app for the MS-50G+.
 
+### Added
+
+- **Website:** a full backup also goes to your downloads as a file. "Download everything" in Backups puts both pedals' backups, favourites, set lists and learned models in a zip, and Import… reads it back in any browser. The drawer says what isn't in a file yet.
+- **Website, HX One:** an exported pre-save backup can be imported again, and the browser is asked to keep the stored backups, as on the MS-50G+'s page.
+
 ### Fixed
 
 - **Line 6 HX One:** in the Backups drawer, a click was lost when the pedal reported something at that moment.

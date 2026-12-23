@@ -23,8 +23,9 @@
 import * as ops from "./ops.js";
 import { OSError, join, parent, relative_to } from "./memfs.js";
 import { strftime_ts } from "./py.js";
-import { TEXT, JobRecorder, jobUses, slotsOf, isoMinutes, strftimeLocal, backupRecord, deviceOf } from "./store.js";
-import { writeZip, exportFolders, exportAll, checkImport, alreadyStored, ZipRefused } from "./zip.js";
+import { TEXT, JobRecorder, jobUses, slotsOf, isoMinutes, strftimeLocal, backupRecord, deviceOf, sizeOf } from "./store.js";
+import { writeZip, exportFolders, exportAll, checkImport, alreadyStored, ZipRefused, SETTINGS } from "./zip.js";
+import * as hxSafety from "../hxone/safety.js";
 import { library_entry, patch_json } from "./state.js";
 import { EditorMixin, WriteRecord } from "./editor.js";
 import { DeviceNotFound, PedalBusy, ProtocolError, SettingMismatch } from "./transport.js";
@@ -150,7 +151,8 @@ export const SECOND_TAB_STORE = "Import and delete work in the tab that has the 
 
 // Store-only operations: they don't touch the pedal, so they don't use the pedal queue; a store lock
 // serializes them, and every pedal job that stores or reads backups holds it too (design ADR-B5).
-export const STORE_OPS = ["backups_list", "backup_export", "backup_export_all", "backup_import", "backup_delete", "job_dismiss"];
+export const STORE_OPS = ["backups_list", "backup_export", "everything_export", "backup_import", "backup_delete", "job_dismiss"];
+const PREF_KEYS = ["ui:ms50g", "ui:hxone"];  // web/ui/prefs.js's documents: favourites and set lists, one per pedal
 const HOLDER_ONLY = ["backup_import", "backup_delete", "job_dismiss"];
 // the jobs an AC16 job record covers
 const JOB_OPS = ["run_write", "run_restore", "run_switch_write"];
@@ -330,7 +332,7 @@ export class PedalWorker extends EditorMixin(Object) {
       if (!this._holder && HOLDER_ONLY.includes(op)) throw new UsageError(SECOND_TAB_STORE);
       if (op === "backup_delete") this._refuse_in_use(args.id);  // don't wait out the job only to refuse
       return await this._store_lock.run(() => {
-        const known = { backups_list: [], backup_export: ["id"], backup_export_all: [], backup_import: ["file", ["name", null]],
+        const known = { backups_list: [], backup_export: ["id"], everything_export: [], backup_import: ["file", ["name", null]],
           backup_delete: ["id", ["confirmed", false]], job_dismiss: [] }[op];
         const names = known.map((p) => (Array.isArray(p) ? p[0] : p));
         for (const k of Object.keys(args)) if (!names.includes(k)) throw new CommandError("usage", `Bad arguments for ${op}: unexpected ${pyr(k)}`);
@@ -392,55 +394,78 @@ export class PedalWorker extends EditorMixin(Object) {
       e.lost = [...new Set(lost)];
       out.push(e);
     }
-    return { backups: out, empty: out.length ? null : TEXT.empty, note: TEXT.only_here, reimport: TEXT.reimport, ...this._store_state().store };
+    return { backups: out, empty: out.length ? null : TEXT.empty, reimport: TEXT.reimport, ...this._store_state().store };
   }
 
   // spec AC10: one zip per backup, in today's layout (<folder>/slot-NN.bin ...)
   async _store_backup_export(id) {
-    const h = this._header(id);
-    const zip = writeZip(exportFolders([{ folder: h.id, files: this._fs.files(h.id) }]));
-    return { filename: `${h.id}.zip`, blob: new Blob([zip], { type: "application/zip" }) };
+    const h = this._header(id), files = this._fs.files(h.id);
+    const zip = writeZip(exportFolders([{ folder: h.id, files }]));
+    return { filename: `${h.id}.zip`, blob: new Blob([zip], { type: "application/zip" }), size: sizeOf(files) };
   }
 
-  // ADR-B8: every backup, in zips of at most 40 MB, one folder per backup
-  async _store_backup_export_all() {
-    const hs = this._zoom_headers().sort((a, b) => a.taken - b.taken);
-    if (!hs.length) throw new UsageError(TEXT.empty);
-    const zips = exportAll(hs.map((h) => ({ folder: h.id, files: this._fs.files(h.id) })));
-    const ts = strftimeLocal();
-    return zips.map((z, i) => ({ filename: `sweetspot-backups-${ts}-${i + 1}.zip`, blob: new Blob([z], { type: "application/zip" }) }));
+  // Everything this browser keeps, for both pedals: every backup (one folder each) and the favourites, set lists and
+  // learned models, in zips of at most 40 MB and 4,000 files (ADR-B8). Read from the database: the HX One's page stores
+  // its backups there without this engine's tree. packed: what went in, with its size, so one that grows later isn't
+  // taken as kept
+  async _store_everything_export() {
+    this._need_store();
+    const recs = (await this._store.all_backups()).sort((a, b) => a.taken - b.taken);
+    const prefs = {};
+    for (const key of PREF_KEYS) { const doc = await this._store.get_meta(key); if (doc !== undefined) prefs[key] = doc; }
+    const learned = (await this._store.get_hx("learned")) ?? null;
+    const settings = Object.keys(prefs).length > 0 || learned !== null;
+    if (!recs.length && !settings) throw new UsageError(TEXT.empty);
+    const folders = recs.map((r) => ({ folder: r.id, files: r.files }));
+    if (settings) folders.unshift({ folder: SETTINGS.folder, files: [[SETTINGS.file, new TextEncoder().encode(JSON.stringify({ v: 1, prefs, learned }))]] });
+    const zips = exportAll(folders), ts = strftimeLocal();
+    return { zips: zips.map((z, i) => ({ filename: `sweetspot-everything-${ts}${zips.length > 1 ? `-${i + 1}` : ""}.zip`, blob: new Blob([z], { type: "application/zip" }) })),
+      packed: recs.map((r) => ({ id: r.id, size: sizeOf(r.files) })), settings };
   }
 
   // spec AC10: content decides; damaged full backups are refused with Python's message; a backup already
   // stored byte for byte is skipped. Imported backups are untrusted unless their MAC verifies with this
   // browser's key (trust is judged when one is used, against the pedal connected then).
+  // HX One backups too: what is taken or already there is looked up in the database, which that page also writes to.
+  // The settings are handed to the page (web/ui/archive.js). Two backups in one zip that hold the same are both kept.
   async _store_backup_import(file, name = null) {
     this._need_store();
     if (file && typeof file.size === "number" && !(file instanceof Uint8Array) && file.size > 40 * 1024 * 1024) throw new ZipRefused("too-large");
     const bytes = file instanceof Uint8Array ? file : file instanceof ArrayBuffer ? new Uint8Array(file)
       : new Uint8Array(await file.arrayBuffer());
     const label = typeof name === "string" && name ? name.replace(/\.zip$/i, "").split("/").pop() : "backup";
-    // design ADR-H6: an hxone-… folder is an HX One backup, never a Zoom one
-    const found = await checkImport(bytes, { load_backup: (d, fs) => F._load_backup(d, fs), label,
-      refuse_folder: (folder) => (deviceOf(folder) === "hxone" ? TEXT.hxone_import : null) });
-    const stored = this._zoom_headers().map((h) => ({ id: h.id, files: this._fs.files(h.id) }));
-    const results = [], recs = [], taken = new Set(this._headers().keys());
+    const { found, settings, left_out } = await checkImport(bytes, { load_backup: (d, fs) => F._load_backup(d, fs), label,
+      load_hx: (folder, files) => this._load_hx(folder, files) });
+    const stored = await this._store.all_backups();
+    const results = [], recs = [], taken = new Set([...this._zoom_headers().map((h) => h.id), ...stored.map((r) => r.id)]);
     const ts = strftimeLocal();
     for (const b of found) {
-      const same = alreadyStored(b.files, [...stored, ...recs]);
-      if (same) { results.push({ id: same.id, status: "already", message: TEXT.already }); continue; }
+      const same = alreadyStored(b.files, stored), size = sizeOf(b.files);
+      if (same) { results.push({ id: same.id, size: size === sizeOf(same.files) ? size : null, status: "already", message: TEXT.already }); continue; }  // null: only part of it
       let base = b.folder ?? (b.kind === "full" ? `full-${ts}` : `${ts}-import`), id = base;
       for (let k = 2; taken.has(id); k++) id = `${base}-${k}`;
       taken.add(id);
       const rec = backupRecordFor(id, b);
       recs.push(rec);
-      const n = slotsOf(rec.files).length;
-      results.push({ id, status: "imported", message: `Imported ${isoMinutes(rec.taken).replace("T", " ")} (${n} patch${n === 1 ? "" : "es"})` });
+      const n = b.presets ?? slotsOf(rec.files).length;
+      const what = b.presets === undefined ? `${n} patch${n === 1 ? "" : "es"}` : `HX One, ${n} preset${n === 1 ? "" : "s"}`;
+      results.push({ id, size, status: "imported", message: `Imported ${isoMinutes(rec.taken).replace("T", " ")} (${what})` });
     }
     if (recs.length) await this._fs.add_imported(recs);
     this._update_last_backup();
     this._emit(this._state_msg());
-    return { results };
+    return { results, settings, left_out };
+  }
+
+  // an HX One backup from a zip: safety.js's own reader, on a store holding just these files. -> its number of presets
+  async _load_hx(folder, files) {
+    try {
+      const b = await hxSafety.read({ trust: this._storage.trust, pathOf: (name) => name, readFolder: async () => files }, folder);
+      return b.slots.size;
+    } catch (e) {
+      if (e instanceof hxSafety.BackupError) throw new ZipRefused("hxone-backup", e.message);
+      throw e;
+    }
   }
 
   // spec AC10: deleting a backup; what a kept record or an interrupted job loses is named first
@@ -1464,7 +1489,7 @@ function _mtime(fs, p) {
 // an imported backup's record: its kind is what its content showed (zip.js checkImport)
 function backupRecordFor(id, b) {
   const rec = backupRecord(id, b.files, { created_in_this_browser: false });
-  rec.kind = b.kind;
+  if (b.kind !== null) rec.kind = b.kind;
   return rec;
 }
 

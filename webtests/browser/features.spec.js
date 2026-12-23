@@ -74,11 +74,13 @@ test("a full backup, its export, delete, import (and 'Already stored'), trusted 
   await page.locator("#btn-backups").click();
   const drawer = page.locator("#backups-drawer");
   await expect(drawer).toContainText("No backups in this browser yet. Exported backups can be imported.");
-  await expect(drawer).toContainText("Backups live only in this browser. Export the ones you want to keep.");
+  await expect(button(drawer, "Download everything")).toBeDisabled();
   await expect(drawer).toContainText("Re-imports are trusted only while this browser keeps its backups.");
-  await button(drawer, "Take a full backup").click();
+  const [auto] = await Promise.all([page.waitForEvent("download"), button(drawer, "Take a full backup").click()]);  // a file comes with it
   const row = drawer.locator(".bk-row").first();
   await expect(row).toContainText(/· 100 patches · signed by this install/, { timeout: 20000 });
+  await expect(page.locator(".toast").last()).toHaveText(`Backed up 100 slots. Sent ${auto.suggestedFilename()} to your browser's downloads. Not there? Use Export in Backups.`);
+  await expect(drawer.locator(".bk-status")).toHaveText("Every backup here was sent to your downloads or came from a file.");
   const [dl] = await Promise.all([page.waitForEvent("download"), button(row, "Export").click()]);
   expect(dl.suggestedFilename()).toMatch(/^full-\d{8}-\d{6}-\d{6}\.zip$|^full-.*\.zip$/);
   const zip = info.outputPath(dl.suggestedFilename());
@@ -240,16 +242,43 @@ test("AC16: closing the page mid-write asks first; the next load shows the banne
 
 test.describe("persist() refused", () => {
   test.use({ midi: { persist: false } });
-  test("AC10: the drawer warns with Export all, and every pre-write dialog says so; writes still go ahead", async ({ page }) => {
+  test("AC10: the drawer warns, and every pre-write dialog says so; writes still go ahead", async ({ page }) => {
     await connected(page);
     await page.locator("#btn-backups").click();
     const drawer = page.locator("#backups-drawer");
     await expect(drawer.locator(".bk-warn")).toContainText("This browser may clear stored backups.");
-    await expect(button(drawer.locator(".bk-warn"), "Export all")).toBeVisible();
     await button(drawer, "Close backups").click();
     await menu(page, 5, "Erase…");
     await expect(dlg(page)).toContainText("This browser may clear stored backups.");
     await button(dlg(page), "Erase patch 06").click();
     await result(page, "Slot 06 written — verified");
   });
+});
+
+test("Download everything: the line says what is only here, the file brings a deleted backup back, and a file that isn't ours is refused", async ({ page }, info) => {
+  await connected(page);
+  await menu(page, 5, "Erase…");
+  await button(dlg(page), "Erase patch 06").click();
+  await result(page, "Slot 06 written — verified");
+  await done(page);
+  await page.locator("#btn-backups").click();
+  const drawer = page.locator("#backups-drawer"), line = drawer.locator(".bk-status"), all = button(drawer, "Download everything");
+  await expect(line).toHaveText("1 backup is only in this browser.");
+  const [dl] = await Promise.all([page.waitForEvent("download"), all.click()]);
+  expect(dl.suggestedFilename()).toMatch(/^sweetspot-everything-\d{8}-\d{6}\.zip$/);
+  await expect(page.locator(".toast").last()).toHaveText(`Sent ${dl.suggestedFilename()} to your browser's downloads.`);
+  await expect(line).toHaveText("Last downloaded today. No backups are newer.");
+  await expect(all).toBeFocused();
+  const zip = info.outputPath(dl.suggestedFilename());
+  await dl.saveAs(zip);
+  await button(drawer.locator(".bk-row"), "Delete").click();
+  await button(dlg(page), "Delete").click();
+  await expect(drawer).toContainText("No backups in this browser yet.");
+  await drawer.locator("#bk-import-file").setInputFiles(zip);
+  await expect(drawer.locator(".banner")).toContainText(/^Imported \d{4}-\d\d-\d\d \d\d:\d\d \(1 patch\)\./);
+  await expect(drawer.locator(".bk-row")).toHaveCount(1);
+  await drawer.locator("#bk-import-file").setInputFiles({ name: "holiday.zip", mimeType: "application/zip", buffer: Buffer.from("PK, but no zip") });
+  await expect(drawer.locator(".banner.bad")).toContainText("This zip isn't a Sweetspot backup.");
+  await expect(drawer.locator(".bk-row")).toHaveCount(1);
+  ownOrigin(page);
 });

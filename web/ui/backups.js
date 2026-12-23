@@ -1,10 +1,14 @@
 // The Backups drawer (design "Experience", approved layout A, with its additions): full backups, the
 // backups taken before writes, interrupted ("Incomplete") full backups, import and export, delete, the
-// storage note and the persist() warning (spec AC10, AC11, AC12, AC16). Text only through textContent.
+// storage note and the persist() warning (spec AC10, AC11, AC12, AC16), and what isn't in a file yet, with Download
+// everything (archive.js). Text only through textContent.
+import * as archive from "./archive.js";
+import { download } from "./download.js";
 
 let ctx = null;
 let open = false;
 let listed = null;        // the last backups_list result
+let kept = null;          // archive.js's status(): what was sent to the owner's downloads
 let importNote = null;    // {text, bad} shown at the top until dismissed
 let seq = 0;              // the newest listing wins
 let lastKey = null;
@@ -40,6 +44,14 @@ export async function ensurePersist() {
   return persisted;
 }
 
+// the warning in both pedals' drawers when persist() was refused, else null
+export function persistWarning(el) {
+  if (persisted !== false) return null;
+  const warn = el("div", "bk-warn");
+  warn.append(el("span", "t", `⚠ ${TEXT.may_clear}`));
+  return warn;
+}
+
 // the line every pre-write confirm dialog carries when persist() was refused (spec AC10)
 export function persistNote(st) {
   const p = st && st.store ? st.store.persisted : persisted;
@@ -72,7 +84,7 @@ export function closeBackups(returnFocus = true) {
 
 function refresh() {
   const mine = ++seq;
-  ctx.call("backups_list").then((r) => { if (mine === seq) { listed = r; lastKey = null; draw(ctx.getState()); } })
+  Promise.all([ctx.call("backups_list"), archive.status()]).then(([r, s]) => { if (mine === seq) { listed = r; kept = s; lastKey = null; draw(ctx.getState()); } })
     .catch((e) => { if (mine === seq) { listed = { error: ctx.errText(e), backups: [] }; lastKey = null; draw(ctx.getState()); } });
 }
 
@@ -93,7 +105,7 @@ const nn = (s) => String(s + 1).padStart(2, "0");
 
 function draw(st) {
   if (!open) return;
-  const key = JSON.stringify([listed, importNote, st && st.store, st && st.job_backups, st && st.holder, st && st.status, st && st.model_supported,
+  const key = JSON.stringify([listed, kept, importNote, st && st.store, st && st.job_backups, st && st.holder, st && st.status, st && st.model_supported,
     st && st.firmware_tested, st && st.allow_untested_firmware, st && st.busy_with]);
   if (key === lastKey) return;
   lastKey = key;
@@ -119,7 +131,7 @@ function draw(st) {
     const file = el("input");
     file.type = "file"; file.accept = ".zip,application/zip"; file.className = "hidden"; file.id = "bk-import-file";
     file.addEventListener("change", () => { const f = file.files[0]; if (f) doImport(f); file.value = ""; });
-    const imp = button("Import .zip", "btn", () => file.click());
+    const imp = button("Import…", "btn", () => file.click());
     imp.disabled = !storeOk;
     top.append(take, imp, file);
     box.append(top);
@@ -127,15 +139,11 @@ function draw(st) {
     box.append(el("p", "sub", TEXT.second_tab));
   }
   if (store.message) box.append(el("div", "banner bad", store.message));
+  box.append(archive.everything(ctx, kept, "ms50g", refresh));
   const note = el("div", "bk-note");
-  note.append(el("span", "t", listed && listed.note ? listed.note : "Backups live only in this browser. Export the ones you want to keep."),
-    el("span", "mono", `Stored: ${mb(store.size || 0)} · ${store.count || 0} backup${store.count === 1 ? "" : "s"}`));
+  note.append(el("span", "mono", `Stored: ${mb(store.size || 0)} · ${store.count || 0} backup${store.count === 1 ? "" : "s"}`));
   box.append(note, el("p", "sub", listed && listed.reimport ? listed.reimport : "Re-imports are trusted only while this browser keeps its backups."));
-  if (store.persisted === false) {
-    const warn = el("div", "bk-warn");
-    warn.append(el("span", "t", `⚠ ${TEXT.may_clear}`), button("Export all", "btn small", exportAll));
-    box.append(warn);
-  }
+  if (store.persisted === false) box.append(persistWarning(el));
   if (importNote) {
     const n = el("div", "banner" + (importNote.bad ? " bad" : ""));
     n.setAttribute("role", "status");
@@ -155,7 +163,7 @@ function draw(st) {
     const all = listed.backups.filter((b) => (b.device ?? "ms50g") === "ms50g");  // the MS-50G+'s (design ADR-H6)
     sect("FULL BACKUPS", all.filter((b) => b.kind === "full"), (b, inUse) => entry(b, `${b.when} · ${b.slots.length} patches · ${b.tag}`, [
       act("Restore…", () => { closeBackups(false); ctx.planRestore(b.restore_id); }, !holder || !canWrite(st)),
-      act("Export", () => exportBackup(b.id)),
+      act("Export", () => exportRow(b.id)),
       delBtn(b, inUse, holder),
     ], inUse));
     sect("BEFORE WRITES", all.filter((b) => b.kind === "prewrite" || b.kind === "preswitch"), (b, inUse) => {
@@ -166,11 +174,11 @@ function draw(st) {
         const label = b.files.length > 1 ? "Restore previous contents…" : "Restore previous contents";
         btns.push(act(label, () => restorePrevious(b), !holder || !canWrite(st) || !b.files.length));
       }
-      btns.push(act("Export", () => exportBackup(b.id)), delBtn(b, inUse, holder));
+      btns.push(act("Export", () => exportRow(b.id)), delBtn(b, inUse, holder));
       return entry(b, `${b.when} · ${what}`, btns, inUse);
     });
     sect("INCOMPLETE", all.filter((b) => b.kind === "partial"), (b, inUse) => entry(b, `${b.when} · ${b.slots.length} of 100 patches (interrupted full backup)`, [
-      act("Export", () => exportBackup(b.id)), delBtn(b, inUse, holder),
+      act("Export", () => exportRow(b.id)), delBtn(b, inUse, holder),
     ], inUse));
   }
   const old = document.getElementById("backups-drawer");
@@ -225,26 +233,19 @@ function restorePrevious(b) {
     actions(button("Cancel", "btn", closeDialog)));
 }
 
-function download({ filename, blob }) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = filename; a.className = "hidden";
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+// one backup to the owner's downloads -> its file's name
+export async function exportBackup(id) {
+  const f = await ctx.call("backup_export", { id });
+  download(f);
+  await archive.noted([{ id, size: f.size }]);
+  if (open) refresh();
+  return f.filename;
 }
-
-export function exportBackup(id) {
-  ctx.call("backup_export", { id }).then(download).catch((e) => ctx.toast(ctx.errText(e), true));
-}
-function exportAll() {
-  ctx.call("backup_export_all").then((zips) => { for (const z of zips) download(z); }).catch((e) => ctx.toast(ctx.errText(e), true));
-}
+const exportRow = (id) => { exportBackup(id).catch((e) => ctx.toast(ctx.errText(e), true)); };
 
 function doImport(file) {
-  ctx.call("backup_import", { file, name: file.name }).then((r) => {
-    importNote = { text: r.results.map((x) => x.message).join(" · ") || "Nothing to import.", bad: false };
+  archive.importZip(file, file.name).then((r) => {
+    importNote = r;
     lastKey = null;
     refresh();
   }).catch((e) => { importNote = { text: ctx.errText(e), bad: true }; lastKey = null; draw(ctx.getState()); });
