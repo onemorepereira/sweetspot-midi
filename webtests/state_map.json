@@ -1,0 +1,7 @@
+{
+  "about": "Fields of the web-flow replay (webtests/engine.test.js) that may differ from Python's, or be on one side only, as design ADR-B3 allows. Each has its reason. Any other difference fails the replay.",
+  "fields": {
+    "chain": "library_entry's stored chain (docs/ux ADR-X2): only the website shows and compares what each stored patch holds.",
+    "loads": "how many times the pedal has loaded a patch (docs/ux ADR-X2): only the website keeps edits across a reload of the same patch."
+  }
+}

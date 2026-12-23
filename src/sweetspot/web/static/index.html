@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sweetspot MIDI · MS-50G+</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="22" height="24" rx="5" fill="none" stroke="#FFB547" stroke-width="2"></rect><circle cx="14" cy="10" r="3" fill="#FFB547"></circle><rect x="8" y="17" width="12" height="4" rx="2" fill="#FFB547"></rect></svg>
+      <span>Sweetspot MIDI</span>
+    </div>
+    <div class="pill" id="status" role="status"><span class="led pulse" id="status-led"></span><span id="status-text">Connecting to pedal…</span></div>
+    <div class="spacer"></div>
+    <div class="tempo hidden" id="tempo" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="40" aria-valuemax="250">TEMPO <span class="v" id="tempo-v">—</span> BPM</div>
+    <button class="btn hidden" id="btn-tuner" type="button" aria-pressed="false">Tuner</button>
+    <button class="btn hidden" id="btn-settings" type="button" aria-expanded="false" aria-controls="settings-drawer">⚙ Settings</button>
+    <button class="btn hidden" id="btn-backup" type="button">Backup</button>
+    <button class="btn hidden" id="btn-restore" type="button">Restore</button>
+  </header>
+  <div id="banners"></div>
+  <div class="body" id="body">
+    <nav class="rail hidden" id="rail" aria-label="Patch library">
+      <div class="rail-head"><span class="eyebrow" id="lib-count">Library · 100</span><button class="btn small" id="btn-load" type="button">Load .bin</button></div>
+      <div id="rows"></div>
+    </nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
+</body>
+</html>

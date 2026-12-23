@@ -1,0 +1,3165 @@
+[
+ {
+  "id": "ops._durable_write.0",
+  "source": "src/sweetspot/ops.py:74",
+  "template": "refusing to overwrite existing backup {0}",
+  "params": [
+   "path"
+  ],
+  "python_regex": "^refusing\\ to\\ overwrite\\ existing\\ backup\\ (.*?)$",
+  "also": [],
+  "browser_text": "refusing to overwrite existing backup {0}"
+ },
+ {
+  "id": "ops.check_target.0",
+  "source": "src/sweetspot/ops.py:101",
+  "template": "firmware {0} is untested (tested: {1})",
+  "params": [
+   "ident.firmware",
+   "', '.join(TESTED_FIRMWARES)"
+  ],
+  "python_regex": "^firmware\\ (.*?)\\ is\\ untested\\ \\(tested:\\ (.*?)\\)$",
+  "browser_text": "firmware {0} is untested (tested: {1})"
+ },
+ {
+  "id": "ops.check_target.1",
+  "source": "src/sweetspot/ops.py:98",
+  "template": "This is a {0}, firmware {1}. Sweetspot only writes to an {2}.",
+  "params": [
+   "ident.model",
+   "ident.firmware",
+   "SUPPORTED_MODEL"
+  ],
+  "python_regex": "^This\\ is\\ a\\ (.*?),\\ firmware\\ (.*?)\\.\\ Sweetspot\\ only\\ writes\\ to\\ an\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "This is a {0}, firmware {1}. Sweetspot only writes to an {2}."
+ },
+ {
+  "id": "ops.check_target.2",
+  "source": "src/sweetspot/ops.py:103",
+  "template": "Refusing to write: {0}. Re-run with --allow-untested-firmware to proceed.",
+  "params": [
+   "msg"
+  ],
+  "python_regex": "^Refusing\\ to\\ write:\\ (.*?)\\.\\ Re\\-run\\ with\\ \\-\\-allow\\-untested\\-firmware\\ to\\ proceed\\.$",
+  "also": [],
+  "browser_text": "Refusing to write: {0}. Turn on “Allow writes on untested firmware” to proceed."
+ },
+ {
+  "id": "ops.structural_problems.0",
+  "source": "src/sweetspot/ops.py:115",
+  "template": "PRM2 is {0} bytes (expected 32)",
+  "params": [
+   "patch.chunks.get(b'PRM2', (0, 0))[1]"
+  ],
+  "python_regex": "^PRM2\\ is\\ (.*?)\\ bytes\\ \\(expected\\ 32\\)$",
+  "also": [
+   "src/sweetspot/ops.py:128"
+  ],
+  "browser_text": "PRM2 is {0} bytes (expected 32)"
+ },
+ {
+  "id": "ops.structural_problems.1",
+  "source": "src/sweetspot/ops.py:118",
+  "template": "chunks are [{0}], expected exactly [TXJ1 TXE1 EDTB PRM2 NAME]",
+  "params": [
+   "order"
+  ],
+  "python_regex": "^chunks\\ are\\ \\[(.*?)\\],\\ expected\\ exactly\\ \\[TXJ1\\ TXE1\\ EDTB\\ PRM2\\ NAME\\]$",
+  "browser_text": "chunks are [{0}], expected exactly [TXJ1 TXE1 EDTB PRM2 NAME]"
+ },
+ {
+  "id": "ops.structural_problems.2",
+  "source": "src/sweetspot/ops.py:120",
+  "template": "header padding (bytes 20-25) is not zero",
+  "params": [],
+  "python_regex": "^header\\ padding\\ \\(bytes\\ 20\\-25\\)\\ is\\ not\\ zero$",
+  "also": [],
+  "browser_text": "header padding (bytes 20-25) is not zero"
+ },
+ {
+  "id": "ops.structural_problems.3",
+  "source": "src/sweetspot/ops.py:124",
+  "template": "EDTB is {0} bytes for {1} effects (expected {2})",
+  "params": [
+   "edtb_len",
+   "n",
+   "24 * n"
+  ],
+  "python_regex": "^EDTB\\ is\\ (.*?)\\ bytes\\ for\\ (.*?)\\ effects\\ \\(expected\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "EDTB is {0} bytes for {1} effects (expected {2})"
+ },
+ {
+  "id": "ops.structural_problems.5",
+  "source": "src/sweetspot/ops.py:132",
+  "template": "name has characters the pedal can't display",
+  "params": [],
+  "python_regex": "^name\\ has\\ characters\\ the\\ pedal\\ can't\\ display$",
+  "also": [],
+  "browser_text": "name has characters the pedal can't display"
+ },
+ {
+  "id": "ops.structural_problems.6",
+  "source": "src/sweetspot/ops.py:134",
+  "template": "name is blank",
+  "params": [],
+  "python_regex": "^name\\ is\\ blank$",
+  "also": [],
+  "browser_text": "name is blank"
+ },
+ {
+  "id": "ops.structural_problems.7",
+  "source": "src/sweetspot/ops.py:142",
+  "template": "comment (TXE1) has non-printable bytes",
+  "params": [],
+  "python_regex": "^comment\\ \\(TXE1\\)\\ has\\ non\\-printable\\ bytes$",
+  "also": [],
+  "browser_text": "comment (TXE1) has non-printable bytes"
+ },
+ {
+  "id": "ops.structural_problems.8",
+  "source": "src/sweetspot/ops.py:144",
+  "template": "header short name differs from the first 10 name characters",
+  "params": [],
+  "python_regex": "^header\\ short\\ name\\ differs\\ from\\ the\\ first\\ 10\\ name\\ characters$",
+  "also": [],
+  "browser_text": "header short name differs from the first 10 name characters"
+ },
+ {
+  "id": "ops.structural_problems.9",
+  "source": "src/sweetspot/ops.py:147",
+  "template": "tempo field has unused bits set",
+  "params": [],
+  "python_regex": "^tempo\\ field\\ has\\ unused\\ bits\\ set$",
+  "also": [],
+  "browser_text": "tempo field has unused bits set"
+ },
+ {
+  "id": "ops.structural_problems.10",
+  "source": "src/sweetspot/ops.py:153",
+  "template": "tempo {0} outside 40-250",
+  "params": [
+   "patch.tempo"
+  ],
+  "python_regex": "^tempo\\ (.*?)\\ outside\\ 40\\-250$",
+  "also": [],
+  "browser_text": "tempo {0} outside 40-250"
+ },
+ {
+  "id": "ops.structural_problems.11",
+  "source": "src/sweetspot/ops.py:126",
+  "template": "header effect IDs differ from the EDTB effect IDs",
+  "params": [],
+  "python_regex": "^header\\ effect\\ IDs\\ differ\\ from\\ the\\ EDTB\\ effect\\ IDs$",
+  "also": [],
+  "browser_text": "header effect IDs differ from the EDTB effect IDs"
+ },
+ {
+  "id": "ops.structural_problems.12",
+  "source": "src/sweetspot/ops.py:137",
+  "template": "{0} length is not a multiple of 4",
+  "params": [
+   "cid.decode()"
+  ],
+  "python_regex": "^(.*?)\\ length\\ is\\ not\\ a\\ multiple\\ of\\ 4$",
+  "also": [],
+  "browser_text": "{0} length is not a multiple of 4"
+ },
+ {
+  "id": "ops.structural_problems.13",
+  "source": "src/sweetspot/ops.py:139",
+  "template": "{0} is {1} bytes (real patches: at most 108)",
+  "params": [
+   "cid.decode()",
+   "patch.chunks[cid][1]"
+  ],
+  "python_regex": "^(.*?)\\ is\\ (.*?)\\ bytes\\ \\(real\\ patches:\\ at\\ most\\ 108\\)$",
+  "also": [],
+  "browser_text": "{0} is {1} bytes (real patches: at most 108)"
+ },
+ {
+  "id": "ops.structural_problems.14",
+  "source": "src/sweetspot/ops.py:151",
+  "template": "effect {0} has unused EDTB bits set",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^effect\\ (.*?)\\ has\\ unused\\ EDTB\\ bits\\ set$",
+  "also": [],
+  "browser_text": "effect {0} has unused EDTB bits set"
+ },
+ {
+  "id": "ops.structural_problems.15",
+  "source": "src/sweetspot/ops.py:162",
+  "template": "effect {0} ({1}) has values in parameters it doesn't have",
+  "params": [
+   "e.index + 1",
+   "d.name"
+  ],
+  "python_regex": "^effect\\ (.*?)\\ \\((.*?)\\)\\ has\\ values\\ in\\ parameters\\ it\\ doesn't\\ have$",
+  "also": [],
+  "browser_text": "effect {0} ({1}) has values in parameters it doesn't have"
+ },
+ {
+  "id": "ops.structural_problems.16",
+  "source": "src/sweetspot/ops.py:160",
+  "template": "effect {0} ({1}) {2}={3} above its max {4}",
+  "params": [
+   "e.index + 1",
+   "d.name",
+   "p.name",
+   "v",
+   "p.max"
+  ],
+  "python_regex": "^effect\\ (.*?)\\ \\((.*?)\\)\\ (.*?)=(.*?)\\ above\\ its\\ max\\ (.*?)$",
+  "also": [],
+  "browser_text": "effect {0} ({1}) {2}={3} above its max {4}"
+ },
+ {
+  "id": "ops.validate_patch.0",
+  "source": "src/sweetspot/ops.py:190",
+  "template": "patch uses effect IDs unknown on the MS-50G+: {0} (from another model?)",
+  "params": [
+   "', '.join(unknown)"
+  ],
+  "python_regex": "^patch\\ uses\\ effect\\ IDs\\ unknown\\ on\\ the\\ MS\\-50G\\+:\\ (.*?)\\ \\(from\\ another\\ model\\?\\)$",
+  "browser_text": "patch uses effect IDs unknown on the MS-50G+: {0} (from another model?)"
+ },
+ {
+  "id": "ops.validate_patch.1",
+  "source": "src/sweetspot/ops.py:192",
+  "template": "{0}. Re-run with --allow-unknown-effects to write it anyway.",
+  "params": [
+   "msg"
+  ],
+  "python_regex": "^(.*?)\\.\\ Re\\-run\\ with\\ \\-\\-allow\\-unknown\\-effects\\ to\\ write\\ it\\ anyway\\.$",
+  "also": [],
+  "browser_text": "{0}. Sweetspot in the browser never writes it; only the Python CLI can (write with --allow-unknown-effects)."
+ },
+ {
+  "id": "ops.validate_patch.2",
+  "source": "src/sweetspot/ops.py:180",
+  "template": "not a valid MS-50G+ patch: {0}",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^not\\ a\\ valid\\ MS\\-50G\\+\\ patch:\\ (.*?)$",
+  "also": [],
+  "browser_text": "not a valid MS-50G+ patch: {0}"
+ },
+ {
+  "id": "ops.validate_patch.3",
+  "source": "src/sweetspot/ops.py:185",
+  "template": "malformed patch, refusing to write it: ",
+  "params": [],
+  "python_regex": "^malformed\\ patch,\\ refusing\\ to\\ write\\ it:\\ $",
+  "browser_text": "malformed patch, refusing to write it: "
+ },
+ {
+  "id": "ops.validate_patch.4",
+  "source": "src/sweetspot/ops.py:185",
+  "template": "malformed patch, refusing to write it: {0}",
+  "params": [
+   "'; '.join(probs)"
+  ],
+  "python_regex": "^malformed\\ patch,\\ refusing\\ to\\ write\\ it:\\ (.*?)$",
+  "browser_text": "malformed patch, refusing to write it: {0}"
+ },
+ {
+  "id": "ops.safe_write.0",
+  "source": "src/sweetspot/ops.py:265",
+  "template": "It had no readable contents to back up; power-cycle the pedal and write it again.",
+  "params": [],
+  "python_regex": "^It\\ had\\ no\\ readable\\ contents\\ to\\ back\\ up;\\ power\\-cycle\\ the\\ pedal\\ and\\ write\\ it\\ again\\.$",
+  "browser_text": "It had no readable contents to back up; power-cycle the pedal and write it again."
+ },
+ {
+  "id": "ops.safe_write.1",
+  "source": "src/sweetspot/ops.py:257",
+  "template": "Its previous contents are in {0}. Power-cycle the pedal if it is unresponsive, then restore with: sweetspot write {1} {2} --yes{3} --backup-dir {4}",
+  "params": [
+   "backup",
+   "shlex.quote(str(backup))",
+   "num(slot)",
+   "flags",
+   "shlex.quote(str(Path(backup_dir).resolve().parent))"
+  ],
+  "python_regex": "^Its\\ previous\\ contents\\ are\\ in\\ (.*?)\\.\\ Power\\-cycle\\ the\\ pedal\\ if\\ it\\ is\\ unresponsive,\\ then\\ restore\\ with:\\ sweetspot\\ write\\ (.*?)\\ (.*?)\\ \\-\\-yes(.*?)\\ \\-\\-backup\\-dir\\ (.*?)$",
+  "browser_text": "Its previous contents are in backup {0}. Power-cycle the pedal if it is unresponsive, then use “Restore previous contents”."
+ },
+ {
+  "id": "ops.safe_write.2",
+  "source": "src/sweetspot/ops.py:261",
+  "template": "It held corrupt data before (saved in {0}), so there is no patch to restore: power-cycle the pedal, then write any patch to slot {1}.",
+  "params": [
+   "backup",
+   "num(slot)"
+  ],
+  "python_regex": "^It\\ held\\ corrupt\\ data\\ before\\ \\(saved\\ in\\ (.*?)\\),\\ so\\ there\\ is\\ no\\ patch\\ to\\ restore:\\ power\\-cycle\\ the\\ pedal,\\ then\\ write\\ any\\ patch\\ to\\ slot\\ (.*?)\\.$",
+  "browser_text": "It held corrupt data before (saved in backup {0}), so there is no patch to restore: power-cycle the pedal, then write any patch to slot {1}."
+ },
+ {
+  "id": "ops.safe_write.4",
+  "source": "src/sweetspot/ops.py:252",
+  "template": " --allow-untested-firmware",
+  "params": [],
+  "python_regex": "^\\ \\-\\-allow\\-untested\\-firmware$",
+  "also": [
+   "src/sweetspot/ops.py:750"
+  ],
+  "browser_text": ""
+ },
+ {
+  "id": "ops.safe_write.5",
+  "source": "src/sweetspot/ops.py:220",
+  "template": "slot must be 0-99",
+  "params": [],
+  "python_regex": "^slot\\ must\\ be\\ 0\\-99$",
+  "also": [
+   "src/sweetspot/ops.py:840",
+   "src/sweetspot/device.py:147"
+  ],
+  "browser_text": "slot must be 0-99"
+ },
+ {
+  "id": "ops.safe_write.6",
+  "source": "src/sweetspot/ops.py:241",
+  "template": "Slot {0} changed since it was read (AUTO SAVE?); nothing was written. Wait 5 s and retry.",
+  "params": [
+   "num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ changed\\ since\\ it\\ was\\ read\\ \\(AUTO\\ SAVE\\?\\);\\ nothing\\ was\\ written\\.\\ Wait\\ 5\\ s\\ and\\ retry\\.$",
+  "also": [],
+  "browser_text": "Slot {0} changed since it was read (AUTO SAVE?); nothing was written. Wait 5 s and retry."
+ },
+ {
+  "id": "ops.safe_write.7",
+  "source": "src/sweetspot/ops.py:245",
+  "template": "Slot {0} already holds \"{1}\"; nothing written.",
+  "params": [
+   "num(slot)",
+   "patch.name"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ already\\ holds\\ \"(.*?)\";\\ nothing\\ written\\.$",
+  "also": [],
+  "browser_text": "Slot {0} already holds \"{1}\"; nothing written."
+ },
+ {
+  "id": "ops.safe_write.8",
+  "source": "src/sweetspot/ops.py:255",
+  "template": "Backed up slot {0} to {1}; writing…",
+  "params": [
+   "num(slot)",
+   "backup"
+  ],
+  "python_regex": "^Backed\\ up\\ slot\\ (.*?)\\ to\\ (.*?);\\ writing…$",
+  "browser_text": "Backed up slot {0} to {1}; writing…"
+ },
+ {
+  "id": "ops.safe_write.9",
+  "source": "src/sweetspot/ops.py:264",
+  "template": "Slot {0} is unreadable: writing without a backup…",
+  "params": [
+   "num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ is\\ unreadable:\\ writing\\ without\\ a\\ backup…$",
+  "browser_text": "Slot {0} is unreadable: writing without a backup…"
+ },
+ {
+  "id": "ops.safe_write.10",
+  "source": "src/sweetspot/ops.py:308",
+  "template": "Slot {0} verified, but the pedal was switched to it during the write and still plays different contents; AUTO SAVE may store them over the write. Switch to another patch, then check slot {1}. {2}",
+  "params": [
+   "num(slot)",
+   "num(slot)",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ verified,\\ but\\ the\\ pedal\\ was\\ switched\\ to\\ it\\ during\\ the\\ write\\ and\\ still\\ plays\\ different\\ contents;\\ AUTO\\ SAVE\\ may\\ store\\ them\\ over\\ the\\ write\\.\\ Switch\\ to\\ another\\ patch,\\ then\\ check\\ slot\\ (.*?)\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} verified, but the pedal was switched to it during the write and still plays different contents; AUTO SAVE may store them over the write. Switch to another patch, then check slot {1}. {2}"
+ },
+ {
+  "id": "ops.safe_write.11",
+  "source": "src/sweetspot/ops.py:239",
+  "template": "slot {0} was unreadable ({1}); written without a backup",
+  "params": [
+   "num(slot)",
+   "e"
+  ],
+  "python_regex": "^slot\\ (.*?)\\ was\\ unreadable\\ \\((.*?)\\);\\ written\\ without\\ a\\ backup$",
+  "also": [],
+  "browser_text": "slot {0} was unreadable ({1}); written without a backup"
+ },
+ {
+  "id": "ops.safe_write.12",
+  "source": "src/sweetspot/ops.py:259",
+  "template": " --backup-dir ",
+  "params": [],
+  "python_regex": "^\\ \\-\\-backup\\-dir\\ $",
+  "browser_text": ""
+ },
+ {
+  "id": "ops.safe_write.13",
+  "source": "src/sweetspot/ops.py:275",
+  "template": "Slot {0} changed while it was being backed up (AUTO SAVE?); nothing was written. Wait 5 s and retry.",
+  "params": [
+   "num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ changed\\ while\\ it\\ was\\ being\\ backed\\ up\\ \\(AUTO\\ SAVE\\?\\);\\ nothing\\ was\\ written\\.\\ Wait\\ 5\\ s\\ and\\ retry\\.$",
+  "also": [],
+  "browser_text": "Slot {0} changed while it was being backed up (AUTO SAVE?); nothing was written. Wait 5 s and retry."
+ },
+ {
+  "id": "ops.safe_write.14",
+  "source": "src/sweetspot/ops.py:289",
+  "template": "Wrote slot {0} \"{1}\" (verified late). Backup: {2}",
+  "params": [
+   "num(slot)",
+   "patch.name",
+   "backup"
+  ],
+  "python_regex": "^Wrote\\ slot\\ (.*?)\\ \"(.*?)\"\\ \\(verified\\ late\\)\\.\\ Backup:\\ (.*?)$",
+  "also": [],
+  "browser_text": "Wrote slot {0} \"{1}\" (verified late). Backup: {2}"
+ },
+ {
+  "id": "ops.safe_write.15",
+  "source": "src/sweetspot/ops.py:304",
+  "template": "Slot {0} verified, but the pedal's selection could not be checked afterwards ({1}: {2}). Re-check with `sweetspot list`. {3}",
+  "params": [
+   "num(slot)",
+   "type(e).__name__",
+   "e",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ verified,\\ but\\ the\\ pedal's\\ selection\\ could\\ not\\ be\\ checked\\ afterwards\\ \\((.*?):\\ (.*?)\\)\\.\\ Re\\-check\\ with\\ `sweetspot\\ list`\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} verified, but the pedal's selection could not be checked afterwards ({1}: {2}). Check it in the patch list. {3}"
+ },
+ {
+  "id": "ops.safe_write.16",
+  "source": "src/sweetspot/ops.py:235",
+  "template": "Could not read slot {0} before writing ({1}); nothing was written. Power-cycle the pedal and retry. If the slot stays unreadable, --overwrite-unreadable writes it without a backup.",
+  "params": [
+   "num(slot)",
+   "e"
+  ],
+  "python_regex": "^Could\\ not\\ read\\ slot\\ (.*?)\\ before\\ writing\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.\\ Power\\-cycle\\ the\\ pedal\\ and\\ retry\\.\\ If\\ the\\ slot\\ stays\\ unreadable,\\ \\-\\-overwrite\\-unreadable\\ writes\\ it\\ without\\ a\\ backup\\.$",
+  "also": [],
+  "browser_text": "Could not read slot {0} before writing ({1}); nothing was written. Power-cycle the pedal and retry. If the slot stays unreadable, only the Python CLI can replace it (write with --overwrite-unreadable), without a backup."
+ },
+ {
+  "id": "ops.safe_write.17",
+  "source": "src/sweetspot/ops.py:272",
+  "template": "Could not re-read slot {0} before writing ({1}); nothing was written. Its contents are backed up in {2}.",
+  "params": [
+   "num(slot)",
+   "e",
+   "backup"
+  ],
+  "python_regex": "^Could\\ not\\ re\\-read\\ slot\\ (.*?)\\ before\\ writing\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.\\ Its\\ contents\\ are\\ backed\\ up\\ in\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Could not re-read slot {0} before writing ({1}); nothing was written. Its contents are backed up in backup {2}."
+ },
+ {
+  "id": "ops.safe_write.18",
+  "source": "src/sweetspot/ops.py:286",
+  "template": "Slot {0}: could not re-read after {1} s ({2}: {3}). {4}",
+  "params": [
+   "num(slot)",
+   "wait",
+   "type(e).__name__",
+   "e",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?):\\ could\\ not\\ re\\-read\\ after\\ (.*?)\\ s\\ \\((.*?):\\ (.*?)\\)\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0}: could not re-read after {1} s ({2}: {3}). {4}"
+ },
+ {
+  "id": "ops.safe_write.19",
+  "source": "src/sweetspot/ops.py:293",
+  "template": "Slot {0} now holds unexpected data. {1}",
+  "params": [
+   "num(slot)",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ now\\ holds\\ unexpected\\ data\\.\\ (.*?)$",
+  "also": [
+   "src/sweetspot/ops.py:564"
+  ],
+  "browser_text": "Slot {0} now holds unexpected data. {1}"
+ },
+ {
+  "id": "ops.safe_write.20",
+  "source": "src/sweetspot/ops.py:305",
+  "template": "). Re-check with `sweetspot list`. ",
+  "params": [],
+  "python_regex": "^\\)\\.\\ Re\\-check\\ with\\ `sweetspot\\ list`\\.\\ $",
+  "browser_text": "). Check it in the patch list. "
+ },
+ {
+  "id": "ops.safe_write.21",
+  "source": "src/sweetspot/ops.py:315",
+  "template": "the patch playing on the pedal is identical to slot {0}'s previous contents. If it is slot {1} (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back",
+  "params": [
+   "num(slot)",
+   "num(slot)"
+  ],
+  "python_regex": "^the\\ patch\\ playing\\ on\\ the\\ pedal\\ is\\ identical\\ to\\ slot\\ (.*?)'s\\ previous\\ contents\\.\\ If\\ it\\ is\\ slot\\ (.*?)\\ \\(e\\.g\\.\\ PRESELECT\\ on\\),\\ switch\\ patches\\ before\\ editing\\ it,\\ or\\ AUTO\\ SAVE\\ could\\ store\\ the\\ old\\ patch\\ back$",
+  "also": [],
+  "browser_text": "the patch playing on the pedal is identical to slot {0}'s previous contents. If it is slot {1} (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back"
+ },
+ {
+  "id": "ops.safe_write.22",
+  "source": "src/sweetspot/ops.py:290",
+  "template": "the write showed up only after the settle wait",
+  "params": [],
+  "python_regex": "^the\\ write\\ showed\\ up\\ only\\ after\\ the\\ settle\\ wait$",
+  "browser_text": "the write showed up only after the settle wait"
+ },
+ {
+  "id": "ops.safe_write.23",
+  "source": "src/sweetspot/ops.py:316",
+  "template": " (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back",
+  "params": [],
+  "python_regex": "^\\ \\(e\\.g\\.\\ PRESELECT\\ on\\),\\ switch\\ patches\\ before\\ editing\\ it,\\ or\\ AUTO\\ SAVE\\ could\\ store\\ the\\ old\\ patch\\ back$",
+  "browser_text": " (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back"
+ },
+ {
+  "id": "ops.settle_check.0",
+  "source": "src/sweetspot/ops.py:332",
+  "template": "Interrupted during the {0} s AUTO SAVE re-check; slot(s) {1} were written and verified once. Check them with `sweetspot list`.",
+  "params": [
+   "wait",
+   "slots"
+  ],
+  "python_regex": "^Interrupted\\ during\\ the\\ (.*?)\\ s\\ AUTO\\ SAVE\\ re\\-check;\\ slot\\(s\\)\\ (.*?)\\ were\\ written\\ and\\ verified\\ once\\.\\ Check\\ them\\ with\\ `sweetspot\\ list`\\.$",
+  "browser_text": "Interrupted during the {0} s AUTO SAVE re-check; slot(s) {1} were written and verified once. Check them in the patch list."
+ },
+ {
+  "id": "ops.settle_check.1",
+  "source": "src/sweetspot/ops.py:342",
+  "template": "Slot {0} verified, but {1} s later it holds different data (a late AUTO SAVE?). {2}",
+  "params": [
+   "num(slot)",
+   "wait",
+   "hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ verified,\\ but\\ (.*?)\\ s\\ later\\ it\\ holds\\ different\\ data\\ \\(a\\ late\\ AUTO\\ SAVE\\?\\)\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} verified, but {1} s later it holds different data (a late AUTO SAVE?). {2}"
+ },
+ {
+  "id": "ops.settle_check.2",
+  "source": "src/sweetspot/ops.py:339",
+  "template": "Slot {0} verified, but the re-check after {1} s failed ({2}: {3}). {4}",
+  "params": [
+   "num(slot)",
+   "wait",
+   "type(e).__name__",
+   "e",
+   "hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ verified,\\ but\\ the\\ re\\-check\\ after\\ (.*?)\\ s\\ failed\\ \\((.*?):\\ (.*?)\\)\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} verified, but the re-check after {1} s failed ({2}: {3}). {4}"
+ },
+ {
+  "id": "ops._key.0",
+  "source": "src/sweetspot/ops.py:377",
+  "template": "The backup signing key %s couldn't be copied to its new folder: %s",
+  "params": [],
+  "python_regex": "^The\\ backup\\ signing\\ key\\ %s\\ couldn't\\ be\\ copied\\ to\\ its\\ new\\ folder:\\ %s$",
+  "browser_text": "The backup signing key %s couldn't be copied to its new folder: %s"
+ },
+ {
+  "id": "ops.backup_ready.0",
+  "source": "src/sweetspot/ops.py:401",
+  "template": "Backup directory {0} is not a directory; nothing was written. Use --backup-dir.",
+  "params": [
+   "p"
+  ],
+  "python_regex": "^Backup\\ directory\\ (.*?)\\ is\\ not\\ a\\ directory;\\ nothing\\ was\\ written\\.\\ Use\\ \\-\\-backup\\-dir\\.$",
+  "also": [],
+  "browser_text": "The backup store {0} isn't usable; nothing was written."
+ },
+ {
+  "id": "ops.backup_ready.1",
+  "source": "src/sweetspot/ops.py:406",
+  "template": "Cannot write backups under {0} ({1} is not a writable directory); nothing was written. Use --backup-dir to choose another place.",
+  "params": [
+   "p",
+   "d"
+  ],
+  "python_regex": "^Cannot\\ write\\ backups\\ under\\ (.*?)\\ \\((.*?)\\ is\\ not\\ a\\ writable\\ directory\\);\\ nothing\\ was\\ written\\.\\ Use\\ \\-\\-backup\\-dir\\ to\\ choose\\ another\\ place\\.$",
+  "also": [],
+  "browser_text": "Cannot store backups in {0} ({1} isn't usable); nothing was written."
+ },
+ {
+  "id": "ops.key_ready.0",
+  "source": "src/sweetspot/ops.py:421",
+  "template": "Cannot create the backup signing key {0} ({1} is not writable). Set SWEETSPOT_ORIGIN_KEY to a writable path.",
+  "params": [
+   "p",
+   "d"
+  ],
+  "python_regex": "^Cannot\\ create\\ the\\ backup\\ signing\\ key\\ (.*?)\\ \\((.*?)\\ is\\ not\\ writable\\)\\.\\ Set\\ SWEETSPOT_ORIGIN_KEY\\ to\\ a\\ writable\\ path\\.$",
+  "also": [],
+  "browser_text": "Cannot create this browser's backup signing key; nothing was written."
+ },
+ {
+  "id": "ops._checked_key.0",
+  "source": "src/sweetspot/ops.py:434",
+  "template": "The backup signing key {0} is not a regular file. Point SWEETSPOT_ORIGIN_KEY at a file.",
+  "params": [
+   "p"
+  ],
+  "python_regex": "^The\\ backup\\ signing\\ key\\ (.*?)\\ is\\ not\\ a\\ regular\\ file\\.\\ Point\\ SWEETSPOT_ORIGIN_KEY\\ at\\ a\\ file\\.$",
+  "also": [],
+  "browser_text": "This browser's backup signing key isn't usable."
+ },
+ {
+  "id": "ops._checked_key.1",
+  "source": "src/sweetspot/ops.py:438",
+  "template": "{0} is damaged ({1} bytes, expected 32). Delete it; a new key is created on next use, and backups signed with the old key will then be checked like any file.",
+  "params": [
+   "p",
+   "len(key)"
+  ],
+  "python_regex": "^(.*?)\\ is\\ damaged\\ \\((.*?)\\ bytes,\\ expected\\ 32\\)\\.\\ Delete\\ it;\\ a\\ new\\ key\\ is\\ created\\ on\\ next\\ use,\\ and\\ backups\\ signed\\ with\\ the\\ old\\ key\\ will\\ then\\ be\\ checked\\ like\\ any\\ file\\.$",
+  "also": [],
+  "browser_text": "{0} is damaged ({1} bytes, expected 32). Delete it; a new key is created on next use, and backups signed with the old key will then be checked like any file."
+ },
+ {
+  "id": "ops._checked_key.2",
+  "source": "src/sweetspot/ops.py:441",
+  "template": "{0} is readable by other users; run `chmod 600 {1}`.",
+  "params": [
+   "p",
+   "p"
+  ],
+  "python_regex": "^(.*?)\\ is\\ readable\\ by\\ other\\ users;\\ run\\ `chmod\\ 600\\ (.*?)`\\.$",
+  "also": [],
+  "browser_text": "This browser's backup signing key isn't usable."
+ },
+ {
+  "id": "ops._checked_key.3",
+  "source": "src/sweetspot/ops.py:431",
+  "template": "Cannot read the backup signing key {0}: {1} (symlinks are refused).",
+  "params": [
+   "p",
+   "e.strerror"
+  ],
+  "python_regex": "^Cannot\\ read\\ the\\ backup\\ signing\\ key\\ (.*?):\\ (.*?)\\ \\(symlinks\\ are\\ refused\\)\\.$",
+  "also": [],
+  "browser_text": "Cannot read this browser's backup signing key: {1}."
+ },
+ {
+  "id": "ops.refuse_if_selected.0",
+  "source": "src/sweetspot/ops.py:519",
+  "template": "Slot {0} is the patch selected on the pedal; nothing was written. Its live copy would still hold the old patch, and AUTO SAVE could store that over the write. Switch to another patch (e.g. `sweetspot select {1}`), wait 5 s for AUTO SAVE, then retry.",
+  "params": [
+   "num(slot)",
+   "num((slot + 1) % SLOTS)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ is\\ the\\ patch\\ selected\\ on\\ the\\ pedal;\\ nothing\\ was\\ written\\.\\ Its\\ live\\ copy\\ would\\ still\\ hold\\ the\\ old\\ patch,\\ and\\ AUTO\\ SAVE\\ could\\ store\\ that\\ over\\ the\\ write\\.\\ Switch\\ to\\ another\\ patch\\ \\(e\\.g\\.\\ `sweetspot\\ select\\ (.*?)`\\),\\ wait\\ 5\\ s\\ for\\ AUTO\\ SAVE,\\ then\\ retry\\.$",
+  "also": [],
+  "browser_text": "Slot {0} is the patch selected on the pedal; nothing was written. Its live copy would still hold the old patch, and AUTO SAVE could store that over the write. Switch to another patch (e.g. play patch {1}), wait 5 s for AUTO SAVE, then retry."
+ },
+ {
+  "id": "ops.refuse_if_selected.1",
+  "source": "src/sweetspot/ops.py:516",
+  "template": "Could not read which patch is selected ({0}); nothing was written. Power-cycle the pedal and retry.",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^Could\\ not\\ read\\ which\\ patch\\ is\\ selected\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.\\ Power\\-cycle\\ the\\ pedal\\ and\\ retry\\.$",
+  "also": [],
+  "browser_text": "Could not read which patch is selected ({0}); nothing was written. Power-cycle the pedal and retry."
+ },
+ {
+  "id": "ops.refuse_if_selected.2",
+  "source": "src/sweetspot/ops.py:521",
+  "template": "`), wait 5 s for AUTO SAVE, then retry.",
+  "params": [],
+  "python_regex": "^`\\),\\ wait\\ 5\\ s\\ for\\ AUTO\\ SAVE,\\ then\\ retry\\.$",
+  "browser_text": "), wait 5 s for AUTO SAVE, then retry."
+ },
+ {
+  "id": "ops._upload_and_verify.0",
+  "source": "src/sweetspot/ops.py:560",
+  "template": "did not confirm the write and",
+  "params": [],
+  "python_regex": "^did\\ not\\ confirm\\ the\\ write\\ and$",
+  "browser_text": "did not confirm the write and"
+ },
+ {
+  "id": "ops._upload_and_verify.2",
+  "source": "src/sweetspot/ops.py:548",
+  "template": "Wrote slot {0} \"{1}\" (verified). Backup: {2}",
+  "params": [
+   "num(slot)",
+   "patch.name",
+   "backup or 'none'"
+  ],
+  "python_regex": "^Wrote\\ slot\\ (.*?)\\ \"(.*?)\"\\ \\(verified\\)\\.\\ Backup:\\ (.*?)$",
+  "also": [],
+  "browser_text": "Wrote slot {0} \"{1}\" (verified). Backup: {2}"
+ },
+ {
+  "id": "ops._upload_and_verify.3",
+  "source": "src/sweetspot/ops.py:551",
+  "template": "Pedal acknowledged the write, but slot {0} still shows its previous contents; its state is uncertain. {1}",
+  "params": [
+   "num(slot)",
+   "restore_hint"
+  ],
+  "python_regex": "^Pedal\\ acknowledged\\ the\\ write,\\ but\\ slot\\ (.*?)\\ still\\ shows\\ its\\ previous\\ contents;\\ its\\ state\\ is\\ uncertain\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Pedal acknowledged the write, but slot {0} still shows its previous contents; its state is uncertain. {1}"
+ },
+ {
+  "id": "ops._upload_and_verify.4",
+  "source": "src/sweetspot/ops.py:554",
+  "template": "Slot {0} does not hold the new patch after the write. {1}",
+  "params": [
+   "num(slot)",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ does\\ not\\ hold\\ the\\ new\\ patch\\ after\\ the\\ write\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} does not hold the new patch after the write. {1}"
+ },
+ {
+  "id": "ops._upload_and_verify.5",
+  "source": "src/sweetspot/ops.py:557",
+  "template": "Slot {0} showed unexpected data on the first read-back. {1}",
+  "params": [
+   "num(slot)",
+   "restore_hint"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ showed\\ unexpected\\ data\\ on\\ the\\ first\\ read\\-back\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Slot {0} showed unexpected data on the first read-back. {1}"
+ },
+ {
+  "id": "ops._upload_and_verify.6",
+  "source": "src/sweetspot/ops.py:561",
+  "template": "two reads 1 s apart",
+  "params": [],
+  "python_regex": "^two\\ reads\\ 1\\ s\\ apart$",
+  "browser_text": "two reads 1 s apart"
+ },
+ {
+  "id": "ops._upload_and_verify.7",
+  "source": "src/sweetspot/ops.py:562",
+  "template": "Pedal {0} slot {1} still holds its previous contents ({2}). This slot was not changed.",
+  "params": [
+   "why",
+   "num(slot)",
+   "reads"
+  ],
+  "python_regex": "^Pedal\\ (.*?)\\ slot\\ (.*?)\\ still\\ holds\\ its\\ previous\\ contents\\ \\((.*?)\\)\\.\\ This\\ slot\\ was\\ not\\ changed\\.$",
+  "also": [],
+  "browser_text": "Pedal {0} slot {1} still holds its previous contents ({2}). This slot was not changed."
+ },
+ {
+  "id": "ops._upload_and_verify.8",
+  "source": "src/sweetspot/ops.py:539",
+  "template": "Interrupted during the write. {0}",
+  "params": [
+   "restore_hint"
+  ],
+  "python_regex": "^Interrupted\\ during\\ the\\ write\\.\\ (.*?)$",
+  "browser_text": "Interrupted during the write. {0}"
+ },
+ {
+  "id": "ops._upload_and_verify.9",
+  "source": "src/sweetspot/ops.py:542",
+  "template": "Could not confirm slot {0} ({1}: {2}). {3}",
+  "params": [
+   "num(slot)",
+   "type(e).__name__",
+   "e",
+   "restore_hint"
+  ],
+  "python_regex": "^Could\\ not\\ confirm\\ slot\\ (.*?)\\ \\((.*?):\\ (.*?)\\)\\.\\ (.*?)$",
+  "also": [],
+  "browser_text": "Could not confirm slot {0} ({1}: {2}). {3}"
+ },
+ {
+  "id": "ops._upload_and_verify.10",
+  "source": "src/sweetspot/ops.py:547",
+  "template": "pedal did not acknowledge the write but the slot verified",
+  "params": [],
+  "python_regex": "^pedal\\ did\\ not\\ acknowledge\\ the\\ write\\ but\\ the\\ slot\\ verified$",
+  "also": [],
+  "browser_text": "pedal did not acknowledge the write but the slot verified"
+ },
+ {
+  "id": "ops._upload_and_verify.11",
+  "source": "src/sweetspot/ops.py:563",
+  "template": "). This slot was not changed.",
+  "params": [],
+  "python_regex": "^\\)\\.\\ This\\ slot\\ was\\ not\\ changed\\.$",
+  "browser_text": "). This slot was not changed."
+ },
+ {
+  "id": "ops.backup.0",
+  "source": "src/sweetspot/ops.py:570",
+  "template": "{0} is a file; choose a new directory",
+  "params": [
+   "d"
+  ],
+  "python_regex": "^(.*?)\\ is\\ a\\ file;\\ choose\\ a\\ new\\ directory$",
+  "also": [],
+  "browser_text": "Backup {0} already exists; take the backup again."
+ },
+ {
+  "id": "ops.backup.1",
+  "source": "src/sweetspot/ops.py:572",
+  "template": "{0} is not empty; choose a new directory",
+  "params": [
+   "d"
+  ],
+  "python_regex": "^(.*?)\\ is\\ not\\ empty;\\ choose\\ a\\ new\\ directory$",
+  "also": [],
+  "browser_text": "Backup {0} already exists; take the backup again."
+ },
+ {
+  "id": "ops.backup.2",
+  "source": "src/sweetspot/ops.py:576",
+  "template": "This is a {0}; Sweetspot only backs up an {1}.",
+  "params": [
+   "ident.model",
+   "SUPPORTED_MODEL"
+  ],
+  "python_regex": "^This\\ is\\ a\\ (.*?);\\ Sweetspot\\ only\\ backs\\ up\\ an\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "This is a {0}; Sweetspot only backs up an {1}."
+ },
+ {
+  "id": "ops.backup.4",
+  "source": "src/sweetspot/ops.py:584",
+  "template": "Backup incomplete: no manifest written (slot {0}: {1})",
+  "params": [
+   "num(slot)",
+   "e"
+  ],
+  "python_regex": "^Backup\\ incomplete:\\ no\\ manifest\\ written\\ \\(slot\\ (.*?):\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "Backup incomplete: no manifest written (slot {0}: {1})"
+ },
+ {
+  "id": "ops._load_backup.0",
+  "source": "src/sweetspot/ops.py:610",
+  "template": "{0} is not a complete {1} backup",
+  "params": [
+   "d",
+   "SUPPORTED_MODEL"
+  ],
+  "python_regex": "^(.*?)\\ is\\ not\\ a\\ complete\\ (.*?)\\ backup$",
+  "also": [],
+  "browser_text": "{0} is not a complete {1} backup"
+ },
+ {
+  "id": "ops._load_backup.1",
+  "source": "src/sweetspot/ops.py:613",
+  "template": "{0}/manifest.json has malformed slot entries",
+  "params": [
+   "d"
+  ],
+  "python_regex": "^(.*?)/manifest\\.json\\ has\\ malformed\\ slot\\ entries$",
+  "also": [],
+  "browser_text": "{0}/manifest.json has malformed slot entries"
+ },
+ {
+  "id": "ops._load_backup.2",
+  "source": "src/sweetspot/ops.py:615",
+  "template": "{0}/manifest.json slot list must be 0-{1}, once each, in order",
+  "params": [
+   "d",
+   "SLOTS - 1"
+  ],
+  "python_regex": "^(.*?)/manifest\\.json\\ slot\\ list\\ must\\ be\\ 0\\-(.*?),\\ once\\ each,\\ in\\ order$",
+  "also": [],
+  "browser_text": "{0}/manifest.json slot list must be 0-{1}, once each, in order"
+ },
+ {
+  "id": "ops._load_backup.4",
+  "source": "src/sweetspot/ops.py:603",
+  "template": "{0} has no manifest.json (incomplete or not a backup)",
+  "params": [
+   "d"
+  ],
+  "python_regex": "^(.*?)\\ has\\ no\\ manifest\\.json\\ \\(incomplete\\ or\\ not\\ a\\ backup\\)$",
+  "also": [],
+  "browser_text": "{0} has no manifest.json (incomplete or not a backup)"
+ },
+ {
+  "id": "ops._load_backup.5",
+  "source": "src/sweetspot/ops.py:605",
+  "template": "{0}/manifest.json is not valid JSON: {1}",
+  "params": [
+   "d",
+   "e"
+  ],
+  "python_regex": "^(.*?)/manifest\\.json\\ is\\ not\\ valid\\ JSON:\\ (.*?)$",
+  "also": [],
+  "browser_text": "{0}/manifest.json is not valid JSON: {1}"
+ },
+ {
+  "id": "ops._load_backup.6",
+  "source": "src/sweetspot/ops.py:607",
+  "template": "{0}/manifest.json is not UTF-8 text",
+  "params": [
+   "d"
+  ],
+  "python_regex": "^(.*?)/manifest\\.json\\ is\\ not\\ UTF\\-8\\ text$",
+  "also": [],
+  "browser_text": "{0}/manifest.json is not UTF-8 text"
+ },
+ {
+  "id": "ops._load_backup.7",
+  "source": "src/sweetspot/ops.py:624",
+  "template": "{0} does not match the manifest checksum",
+  "params": [
+   "path.name"
+  ],
+  "python_regex": "^(.*?)\\ does\\ not\\ match\\ the\\ manifest\\ checksum$",
+  "also": [],
+  "browser_text": "{0} does not match the manifest checksum"
+ },
+ {
+  "id": "ops._load_backup.8",
+  "source": "src/sweetspot/ops.py:622",
+  "template": "cannot read {0}: {1}",
+  "params": [
+   "path",
+   "e.strerror"
+  ],
+  "python_regex": "^cannot\\ read\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "cannot read {0}: {1}"
+ },
+ {
+  "id": "ops._load_backup.9",
+  "source": "src/sweetspot/ops.py:628",
+  "template": "{0} is not a valid patch: {1}",
+  "params": [
+   "path.name",
+   "e"
+  ],
+  "python_regex": "^(.*?)\\ is\\ not\\ a\\ valid\\ patch:\\ (.*?)$",
+  "also": [],
+  "browser_text": "{0} is not a valid patch: {1}"
+ },
+ {
+  "id": "ops.prepare_restore.0",
+  "source": "src/sweetspot/ops.py:689",
+  "template": "taken on firmware {0}, the pedal runs {1}",
+  "params": [
+   "manifest.get('firmware')",
+   "ident.firmware"
+  ],
+  "python_regex": "^taken\\ on\\ firmware\\ (.*?),\\ the\\ pedal\\ runs\\ (.*?)$",
+  "browser_text": "taken on firmware {0}, the pedal runs {1}"
+ },
+ {
+  "id": "ops.prepare_restore.1",
+  "source": "src/sweetspot/ops.py:690",
+  "template": "not signed by this install",
+  "params": [],
+  "python_regex": "^not\\ signed\\ by\\ this\\ install$",
+  "browser_text": "not signed by this install"
+ },
+ {
+  "id": "ops.prepare_restore.2",
+  "source": "src/sweetspot/ops.py:680",
+  "template": "Could not read which patch is selected ({0}); nothing was written.",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^Could\\ not\\ read\\ which\\ patch\\ is\\ selected\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.$",
+  "also": [],
+  "browser_text": "Could not read which patch is selected ({0}); nothing was written."
+ },
+ {
+  "id": "ops.prepare_restore.3",
+  "source": "src/sweetspot/ops.py:701",
+  "template": "Nothing was restored. This backup is {0}, so its patches are checked like any file, and these fail: ",
+  "params": [
+   "why"
+  ],
+  "python_regex": "^Nothing\\ was\\ restored\\.\\ This\\ backup\\ is\\ (.*?),\\ so\\ its\\ patches\\ are\\ checked\\ like\\ any\\ file,\\ and\\ these\\ fail:\\ $",
+  "browser_text": "Nothing was restored. This backup is {0}, so its patches are checked like any file, and these fail: "
+ },
+ {
+  "id": "ops.prepare_restore.4",
+  "source": "src/sweetspot/ops.py:699",
+  "template": ". Re-run with",
+  "params": [],
+  "python_regex": "^\\.\\ Re\\-run\\ with$",
+  "browser_text": ". Re-run with"
+ },
+ {
+  "id": "ops.prepare_restore.6",
+  "source": "src/sweetspot/ops.py:701",
+  "template": "Nothing was restored. This backup is {0}, so its patches are checked like any file, and these fail: {1}",
+  "params": [
+   "why",
+   "'; '.join(bad)"
+  ],
+  "python_regex": "^Nothing\\ was\\ restored\\.\\ This\\ backup\\ is\\ (.*?),\\ so\\ its\\ patches\\ are\\ checked\\ like\\ any\\ file,\\ and\\ these\\ fail:\\ (.*?)$",
+  "browser_text": "Nothing was restored. This backup is {0}, so its patches are checked like any file, and these fail: {1}"
+ },
+ {
+  "id": "ops.restore.0",
+  "source": "src/sweetspot/ops.py:721",
+  "template": "the patch playing on the pedal is identical to the previous contents of slot(s) {0}. If it is one of them (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back",
+  "params": [
+   "lst"
+  ],
+  "python_regex": "^the\\ patch\\ playing\\ on\\ the\\ pedal\\ is\\ identical\\ to\\ the\\ previous\\ contents\\ of\\ slot\\(s\\)\\ (.*?)\\.\\ If\\ it\\ is\\ one\\ of\\ them\\ \\(e\\.g\\.\\ PRESELECT\\ on\\),\\ switch\\ patches\\ before\\ editing\\ it,\\ or\\ AUTO\\ SAVE\\ could\\ store\\ the\\ old\\ patch\\ back$",
+  "browser_text": "the patch playing on the pedal is identical to the previous contents of slot(s) {0}. If it is one of them (e.g. PRESELECT on), switch patches before editing it, or AUTO SAVE could store the old patch back"
+ },
+ {
+  "id": "ops._restore.0",
+  "source": "src/sweetspot/ops.py:784",
+  "template": "Run `{0}` again to finish.",
+  "params": [
+   "again"
+  ],
+  "python_regex": "^Run\\ `(.*?)`\\ again\\ to\\ finish\\.$",
+  "browser_text": "Run the restore again to finish."
+ },
+ {
+  "id": "ops._restore.1",
+  "source": "src/sweetspot/ops.py:774",
+  "template": "Stopped at slot {0} (completed: {1}): {2}{3}",
+  "params": [
+   "num(slot)",
+   "done",
+   "r.message",
+   "''.join((f' Slot {num(x)} was skipped (selected patch).' for x, _, _ in skipped))"
+  ],
+  "python_regex": "^Stopped\\ at\\ slot\\ (.*?)\\ \\(completed:\\ (.*?)\\):\\ (.*?)(.*?)$",
+  "browser_text": "Stopped at slot {0} (completed: {1}): {2}{3}"
+ },
+ {
+  "id": "ops._restore.2",
+  "source": "src/sweetspot/ops.py:777",
+  "template": "Run `{0}` again.",
+  "params": [
+   "again"
+  ],
+  "python_regex": "^Run\\ `(.*?)`\\ again\\.$",
+  "browser_text": "Run the restore again."
+ },
+ {
+  "id": "ops._restore.3",
+  "source": "src/sweetspot/ops.py:797",
+  "template": "restored {0}, unchanged {1}",
+  "params": [
+   "written",
+   "SLOTS - written"
+  ],
+  "python_regex": "^restored\\ (.*?),\\ unchanged\\ (.*?)$",
+  "also": [],
+  "browser_text": "restored {0}, unchanged {1}"
+ },
+ {
+  "id": "ops._restore.4",
+  "source": "src/sweetspot/ops.py:733",
+  "template": "The backup or the pedal changed since the preview; nothing was restored. Review the restore again.",
+  "params": [],
+  "python_regex": "^The\\ backup\\ or\\ the\\ pedal\\ changed\\ since\\ the\\ preview;\\ nothing\\ was\\ restored\\.\\ Review\\ the\\ restore\\ again\\.$",
+  "also": [],
+  "browser_text": "The backup or the pedal changed since the preview; nothing was restored. Review the restore again."
+ },
+ {
+  "id": "ops._restore.5",
+  "source": "src/sweetspot/ops.py:749",
+  "template": "sweetspot restore {0} --yes",
+  "params": [
+   "shlex.quote(str(Path(directory).resolve()))"
+  ],
+  "python_regex": "^sweetspot\\ restore\\ (.*?)\\ \\-\\-yes$",
+  "browser_text": "the restore of backup {0}"
+ },
+ {
+  "id": "ops._restore.6",
+  "source": "src/sweetspot/ops.py:751",
+  "template": " --backup-dir {0}",
+  "params": [
+   "shlex.quote(str(Path(backup_dir_arg).resolve()))"
+  ],
+  "python_regex": "^\\ \\-\\-backup\\-dir\\ (.*?)$",
+  "browser_text": ""
+ },
+ {
+  "id": "ops._restore.7",
+  "source": "src/sweetspot/ops.py:793",
+  "template": "restored {0}; slot {1} was skipped because it is the patch selected on the pedal. Switch to another patch (e.g. `sweetspot select {2}`), wait 5 s for AUTO SAVE, then run `{3}` to restore it.",
+  "params": [
+   "sum((r.uploaded for r in results))",
+   "num(s0)",
+   "num(other)",
+   "again"
+  ],
+  "python_regex": "^restored\\ (.*?);\\ slot\\ (.*?)\\ was\\ skipped\\ because\\ it\\ is\\ the\\ patch\\ selected\\ on\\ the\\ pedal\\.\\ Switch\\ to\\ another\\ patch\\ \\(e\\.g\\.\\ `sweetspot\\ select\\ (.*?)`\\),\\ wait\\ 5\\ s\\ for\\ AUTO\\ SAVE,\\ then\\ run\\ `(.*?)`\\ to\\ restore\\ it\\.$",
+  "also": [],
+  "browser_text": "restored {0}; slot {1} was skipped because it is the patch selected on the pedal. Switch to another patch (e.g. play patch {2}), wait 5 s for AUTO SAVE, then run the restore again to restore it."
+ },
+ {
+  "id": "ops._restore.8",
+  "source": "src/sweetspot/ops.py:748",
+  "template": "backup {0}: patches were fully checked",
+  "params": [
+   "rp.why_untrusted"
+  ],
+  "python_regex": "^backup\\ (.*?):\\ patches\\ were\\ fully\\ checked$",
+  "browser_text": "backup {0}: patches were fully checked"
+ },
+ {
+  "id": "ops._restore.10",
+  "source": "src/sweetspot/ops.py:794",
+  "template": "`), wait 5 s for AUTO SAVE, then run `",
+  "params": [],
+  "python_regex": "^`\\),\\ wait\\ 5\\ s\\ for\\ AUTO\\ SAVE,\\ then\\ run\\ `$",
+  "browser_text": "), wait 5 s for AUTO SAVE, then run the restore again"
+ },
+ {
+  "id": "ops._restore.11",
+  "source": "src/sweetspot/ops.py:795",
+  "template": "` to restore it.",
+  "params": [],
+  "python_regex": "^`\\ to\\ restore\\ it\\.$",
+  "browser_text": " to restore it."
+ },
+ {
+  "id": "ops._restore.12",
+  "source": "src/sweetspot/ops.py:760",
+  "template": "Restore interrupted at slot {0} (completed: {1}). Run restore again; it skips slots that already match.",
+  "params": [
+   "num(slot)",
+   "done"
+  ],
+  "python_regex": "^Restore\\ interrupted\\ at\\ slot\\ (.*?)\\ \\(completed:\\ (.*?)\\)\\.\\ Run\\ restore\\ again;\\ it\\ skips\\ slots\\ that\\ already\\ match\\.$",
+  "browser_text": "Restore interrupted at slot {0} (completed: {1}). Run the restore again; it skips slots that already match."
+ },
+ {
+  "id": "ops._restore.13",
+  "source": "src/sweetspot/ops.py:775",
+  "template": " Slot {0} was skipped (selected patch).",
+  "params": [
+   "num(x)"
+  ],
+  "python_regex": "^\\ Slot\\ (.*?)\\ was\\ skipped\\ \\(selected\\ patch\\)\\.$",
+  "browser_text": " Slot {0} was skipped (selected patch)."
+ },
+ {
+  "id": "ops.slot_label.0",
+  "source": "src/sweetspot/ops.py:807",
+  "template": "(corrupt data)",
+  "params": [],
+  "python_regex": "^\\(corrupt\\ data\\)$",
+  "browser_text": "(corrupt data)"
+ },
+ {
+  "id": "ops.prepare_write.0",
+  "source": "src/sweetspot/ops.py:864",
+  "template": "Would overwrite slot {0} \"{1}\" with \"{2}\"{3}",
+  "params": [
+   "num(slot)",
+   "old",
+   "new.name",
+   "nob"
+  ],
+  "python_regex": "^Would\\ overwrite\\ slot\\ (.*?)\\ \"(.*?)\"\\ with\\ \"(.*?)\"(.*?)$",
+  "browser_text": "Would overwrite slot {0} \"{1}\" with \"{2}\"{3}"
+ },
+ {
+  "id": "ops.prepare_write.1",
+  "source": "src/sweetspot/ops.py:877",
+  "template": "Would rename slot {0} \"{1}\" → \"{2}\"",
+  "params": [
+   "num(slot)",
+   "old",
+   "new.name"
+  ],
+  "python_regex": "^Would\\ rename\\ slot\\ (.*?)\\ \"(.*?)\"\\ →\\ \"(.*?)\"$",
+  "browser_text": "Would rename slot {0} \"{1}\" → \"{2}\""
+ },
+ {
+  "id": "ops.prepare_write.2",
+  "source": "src/sweetspot/ops.py:838",
+  "template": "give either a patch or a new name",
+  "params": [],
+  "python_regex": "^give\\ either\\ a\\ patch\\ or\\ a\\ new\\ name$",
+  "also": [],
+  "browser_text": "give either a patch or a new name"
+ },
+ {
+  "id": "ops.prepare_write.4",
+  "source": "src/sweetspot/ops.py:863",
+  "template": " (it is unreadable: no backup is possible)",
+  "params": [],
+  "python_regex": "^\\ \\(it\\ is\\ unreadable:\\ no\\ backup\\ is\\ possible\\)$",
+  "browser_text": " (it is unreadable: no backup is possible)"
+ },
+ {
+  "id": "ops.prepare_write.5",
+  "source": "src/sweetspot/ops.py:858",
+  "template": "Slot {0} already holds \"{1}\"; nothing to do.",
+  "params": [
+   "num(slot)",
+   "new.name"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ already\\ holds\\ \"(.*?)\";\\ nothing\\ to\\ do\\.$",
+  "browser_text": "Slot {0} already holds \"{1}\"; nothing to do."
+ },
+ {
+  "id": "ops.prepare_write.6",
+  "source": "src/sweetspot/ops.py:868",
+  "template": "Slot {0} holds no valid patch to rename; write a patch to it instead.",
+  "params": [
+   "num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ holds\\ no\\ valid\\ patch\\ to\\ rename;\\ write\\ a\\ patch\\ to\\ it\\ instead\\.$",
+  "also": [],
+  "browser_text": "Slot {0} holds no valid patch to rename; write a patch to it instead."
+ },
+ {
+  "id": "ops.prepare_write.7",
+  "source": "src/sweetspot/ops.py:875",
+  "template": "Slot {0} is already named \"{1}\"; nothing to do.",
+  "params": [
+   "num(slot)",
+   "new.name"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ is\\ already\\ named\\ \"(.*?)\";\\ nothing\\ to\\ do\\.$",
+  "browser_text": "Slot {0} is already named \"{1}\"; nothing to do."
+ },
+ {
+  "id": "ops.prepare_write.8",
+  "source": "src/sweetspot/ops.py:846",
+  "template": "Could not read slot {0} ({1}); nothing was written. Power-cycle the pedal and retry. If it stays unreadable, `write` with --overwrite-unreadable replaces it without a backup.",
+  "params": [
+   "num(slot)",
+   "e"
+  ],
+  "python_regex": "^Could\\ not\\ read\\ slot\\ (.*?)\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.\\ Power\\-cycle\\ the\\ pedal\\ and\\ retry\\.\\ If\\ it\\ stays\\ unreadable,\\ `write`\\ with\\ \\-\\-overwrite\\-unreadable\\ replaces\\ it\\ without\\ a\\ backup\\.$",
+  "also": [],
+  "browser_text": "Could not read slot {0} ({1}); nothing was written. Power-cycle the pedal and retry. If it stays unreadable, only the Python CLI can replace it (write with --overwrite-unreadable), without a backup."
+ },
+ {
+  "id": "editor.EditorMixin._session.0",
+  "source": "src/sweetspot/web/editor.py:113",
+  "template": "This editor session has ended. Reopen the patch.",
+  "params": [],
+  "python_regex": "^This\\ editor\\ session\\ has\\ ended\\.\\ Reopen\\ the\\ patch\\.$",
+  "also": [
+   "src/sweetspot/web/worker.py:713"
+  ],
+  "browser_text": "This editor session has ended. Reopen the patch."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.0",
+  "source": "src/sweetspot/web/editor.py:164",
+  "template": "The name must be text.",
+  "params": [],
+  "python_regex": "^The\\ name\\ must\\ be\\ text\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:257"
+  ],
+  "browser_text": "The name must be text."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.1",
+  "source": "src/sweetspot/web/editor.py:166",
+  "template": "A patch holds up to 6 effects.",
+  "params": [],
+  "python_regex": "^A\\ patch\\ holds\\ up\\ to\\ 6\\ effects\\.$",
+  "also": [
+   "src/sweetspot/chain.py:187"
+  ],
+  "browser_text": "A patch holds up to 6 effects."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.2",
+  "source": "src/sweetspot/web/editor.py:170",
+  "template": "Effect {0} is malformed.",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ is\\ malformed\\.$",
+  "also": [],
+  "browser_text": "Effect {0} is malformed."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.3",
+  "source": "src/sweetspot/web/editor.py:174",
+  "template": "Effect {0}: on must be true or false.",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?):\\ on\\ must\\ be\\ true\\ or\\ false\\.$",
+  "also": [],
+  "browser_text": "Effect {0}: on must be true or false."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.4",
+  "source": "src/sweetspot/web/editor.py:178",
+  "template": "Effect {0} id",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ id$",
+  "browser_text": "Effect {0} id"
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.5",
+  "source": "src/sweetspot/web/editor.py:187",
+  "template": "Effect {0} must be either {{id, on, values}} or {{keep, on}}.",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ must\\ be\\ either\\ \\{id,\\ on,\\ values\\}\\ or\\ \\{keep,\\ on\\}\\.$",
+  "also": [],
+  "browser_text": "Effect {0} must be either {{id, on, values}} or {{keep, on}}."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.6",
+  "source": "src/sweetspot/web/editor.py:180",
+  "template": "Send an empty list for an empty chain.",
+  "params": [],
+  "python_regex": "^Send\\ an\\ empty\\ list\\ for\\ an\\ empty\\ chain\\.$",
+  "also": [],
+  "browser_text": "Send an empty list for an empty chain."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.7",
+  "source": "src/sweetspot/web/editor.py:183",
+  "template": "Effect {0}: values must be a list.",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?):\\ values\\ must\\ be\\ a\\ list\\.$",
+  "also": [],
+  "browser_text": "Effect {0}: values must be a list."
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.8",
+  "source": "src/sweetspot/web/editor.py:176",
+  "template": "Effect {0} keep",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ keep$",
+  "browser_text": "Effect {0} keep"
+ },
+ {
+  "id": "editor.EditorMixin._parse_draft.9",
+  "source": "src/sweetspot/web/editor.py:185",
+  "template": "Effect {0} value",
+  "params": [
+   "i + 1"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ value$",
+  "browser_text": "Effect {0} value"
+ },
+ {
+  "id": "editor.EditorMixin._check_source.0",
+  "source": "src/sweetspot/web/editor.py:192",
+  "template": "Patch {0} changed on the pedal since you opened the editor.",
+  "params": [
+   "ops.num(s.slot)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ changed\\ on\\ the\\ pedal\\ since\\ you\\ opened\\ the\\ editor\\.$",
+  "also": [],
+  "browser_text": "Patch {0} changed on the pedal since you opened the editor."
+ },
+ {
+  "id": "editor.EditorMixin._choose_mm.0",
+  "source": "src/sweetspot/web/editor.py:204",
+  "template": "There is no other patch to switch to while saving.",
+  "params": [],
+  "python_regex": "^There\\ is\\ no\\ other\\ patch\\ to\\ switch\\ to\\ while\\ saving\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:221"
+  ],
+  "browser_text": "There is no other patch to switch to while saving."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_open.0",
+  "source": "src/sweetspot/web/editor.py:247",
+  "template": "Patch {0} can't be edited: {1}.",
+  "params": [
+   "ops.num(slot)",
+   "probs[0]"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ edited:\\ (.*?)\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:244"
+  ],
+  "browser_text": "Patch {0} can't be edited: {1}."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_open.1",
+  "source": "src/sweetspot/web/editor.py:235",
+  "template": "Patch {0} can't be read ({1}); it can't be edited.",
+  "params": [
+   "ops.num(slot)",
+   "e"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ read\\ \\((.*?)\\);\\ it\\ can't\\ be\\ edited\\.$",
+  "also": [],
+  "browser_text": "Patch {0} can't be read ({1}); it can't be edited."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_open.2",
+  "source": "src/sweetspot/web/editor.py:239",
+  "template": "Patch {0} can't be decoded: it can't be edited. Erase it or load a patch into it.",
+  "params": [
+   "ops.num(slot)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ decoded:\\ it\\ can't\\ be\\ edited\\.\\ Erase\\ it\\ or\\ load\\ a\\ patch\\ into\\ it\\.$",
+  "also": [],
+  "browser_text": "Patch {0} can't be decoded: it can't be edited. Erase it or load a patch into it."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_new.0",
+  "source": "src/sweetspot/web/editor.py:255",
+  "template": "Slot {0} isn't Empty; open it with Edit patch instead.",
+  "params": [
+   "ops.num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ isn't\\ Empty;\\ open\\ it\\ with\\ Edit\\ patch\\ instead\\.$",
+  "also": [],
+  "browser_text": "Slot {0} isn't Empty; open it with Edit patch instead."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_plan.0",
+  "source": "src/sweetspot/web/editor.py:274",
+  "template": "The editor was refreshed. Review the patch and save again.",
+  "params": [],
+  "python_regex": "^The\\ editor\\ was\\ refreshed\\.\\ Review\\ the\\ patch\\ and\\ save\\ again\\.$",
+  "also": [],
+  "browser_text": "The editor was refreshed. Review the patch and save again."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_plan.1",
+  "source": "src/sweetspot/web/editor.py:288",
+  "template": "Patch {0} has no changes to save.",
+  "params": [
+   "ops.num(target)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ has\\ no\\ changes\\ to\\ save\\.$",
+  "browser_text": "Patch {0} has no changes to save."
+ },
+ {
+  "id": "editor.EditorMixin._op_editor_plan.2",
+  "source": "src/sweetspot/web/editor.py:292",
+  "template": "Patch {0} is playing. Choose another slot, or switch the pedal to another patch first.",
+  "params": [
+   "ops.num(target)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ is\\ playing\\.\\ Choose\\ another\\ slot,\\ or\\ switch\\ the\\ pedal\\ to\\ another\\ patch\\ first\\.$",
+  "also": [],
+  "browser_text": "Patch {0} is playing. Choose another slot, or switch the pedal to another patch first."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_copy.0",
+  "source": "src/sweetspot/web/editor.py:309",
+  "template": "Choose a different slot to copy to.",
+  "params": [],
+  "python_regex": "^Choose\\ a\\ different\\ slot\\ to\\ copy\\ to\\.$",
+  "also": [],
+  "browser_text": "Choose a different slot to copy to."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_copy.1",
+  "source": "src/sweetspot/web/editor.py:314",
+  "template": "Patch {0} can't be read ({1}); it can't be copied.",
+  "params": [
+   "ops.num(source)",
+   "e"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ read\\ \\((.*?)\\);\\ it\\ can't\\ be\\ copied\\.$",
+  "also": [],
+  "browser_text": "Patch {0} can't be read ({1}); it can't be copied."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_copy.2",
+  "source": "src/sweetspot/web/editor.py:316",
+  "template": "Patch {0} can't be decoded; it can't be copied.",
+  "params": [
+   "ops.num(source)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ decoded;\\ it\\ can't\\ be\\ copied\\.$",
+  "also": [],
+  "browser_text": "Patch {0} can't be decoded; it can't be copied."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_copy.3",
+  "source": "src/sweetspot/web/editor.py:320",
+  "template": "Patch {0} can't be copied: {1}.",
+  "params": [
+   "ops.num(source)",
+   "e"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ can't\\ be\\ copied:\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Patch {0} can't be copied: {1}."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_erase.0",
+  "source": "src/sweetspot/web/editor.py:350",
+  "template": "Would erase slot {0} \"{1}\" (it becomes Empty)",
+  "params": [
+   "ops.num(slot)",
+   "plan.old_name"
+  ],
+  "python_regex": "^Would\\ erase\\ slot\\ (.*?)\\ \"(.*?)\"\\ \\(it\\ becomes\\ Empty\\)$",
+  "browser_text": "Would erase slot {0} \"{1}\" (it becomes Empty)"
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_erase.1",
+  "source": "src/sweetspot/web/editor.py:335",
+  "template": "Patch {0} is playing. Switch to another patch first.",
+  "params": [
+   "ops.num(slot)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ is\\ playing\\.\\ Switch\\ to\\ another\\ patch\\ first\\.$",
+  "also": [
+   "src/sweetspot/web/worker.py:681"
+  ],
+  "browser_text": "Patch {0} is playing. Switch to another patch first."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_erase.2",
+  "source": "src/sweetspot/web/editor.py:342",
+  "template": "Slot {0} is already Empty.",
+  "params": [
+   "ops.num(slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ is\\ already\\ Empty\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:347"
+  ],
+  "browser_text": "Slot {0} is already Empty."
+ },
+ {
+  "id": "editor.EditorMixin._op_plan_erase.4",
+  "source": "src/sweetspot/web/editor.py:339",
+  "template": "Slot {0} is unreadable ({1}); it can't be backed up, so it can't be erased.",
+  "params": [
+   "ops.num(slot)",
+   "e"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ is\\ unreadable\\ \\((.*?)\\);\\ it\\ can't\\ be\\ backed\\ up,\\ so\\ it\\ can't\\ be\\ erased\\.$",
+  "also": [],
+  "browser_text": "Slot {0} is unreadable ({1}); it can't be backed up, so it can't be erased."
+ },
+ {
+  "id": "editor.EditorMixin._plan_switch.0",
+  "source": "src/sweetspot/web/editor.py:374",
+  "template": "“{0}” will sound meanwhile",
+  "params": [
+   "mm_name"
+  ],
+  "python_regex": "^“(.*?)”\\ will\\ sound\\ meanwhile$",
+  "browser_text": "“{0}” will sound meanwhile"
+ },
+ {
+  "id": "editor.EditorMixin._plan_switch.1",
+  "source": "src/sweetspot/web/editor.py:379",
+  "template": "Patch {0} is playing. Sweetspot will switch to patch {1} {2} for a few seconds, {3}, then switch back.",
+  "params": [
+   "ops.num(nn)",
+   "ops.num(mm)",
+   "meanwhile",
+   "verb"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ is\\ playing\\.\\ Sweetspot\\ will\\ switch\\ to\\ patch\\ (.*?)\\ (.*?)\\ for\\ a\\ few\\ seconds,\\ (.*?),\\ then\\ switch\\ back\\.$",
+  "browser_text": "Patch {0} is playing. Sweetspot will switch to patch {1} {2} for a few seconds, {3}, then switch back."
+ },
+ {
+  "id": "editor.EditorMixin._plan_switch.2",
+  "source": "src/sweetspot/web/editor.py:380",
+  "template": ", then switch back.",
+  "params": [],
+  "python_regex": "^,\\ then\\ switch\\ back\\.$",
+  "browser_text": ", then switch back."
+ },
+ {
+  "id": "editor.EditorMixin._plan_switch.3",
+  "source": "src/sweetspot/web/editor.py:365",
+  "template": "Slot {0} can't be read ({1}); its stored copy couldn't be backed up.",
+  "params": [
+   "ops.num(nn)",
+   "e"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ can't\\ be\\ read\\ \\((.*?)\\);\\ its\\ stored\\ copy\\ couldn't\\ be\\ backed\\ up\\.$",
+  "also": [],
+  "browser_text": "Slot {0} can't be read ({1}); its stored copy couldn't be backed up."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.0",
+  "source": "src/sweetspot/web/editor.py:390",
+  "template": "{0} confirmed {1} slot {2} (switching to {3})",
+  "params": [
+   "stamp",
+   "sp.kind",
+   "ops.num(nn)",
+   "ops.num(mm)"
+  ],
+  "python_regex": "^(.*?)\\ confirmed\\ (.*?)\\ slot\\ (.*?)\\ \\(switching\\ to\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "{0} confirmed {1} slot {2} (switching to {3})"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.1",
+  "source": "src/sweetspot/web/editor.py:504",
+  "template": "{0} patch {1} (verified). Backup: {2}",
+  "params": [
+   "verb",
+   "ops.num(nn)",
+   "res.backup"
+  ],
+  "python_regex": "^(.*?)\\ patch\\ (.*?)\\ \\(verified\\)\\.\\ Backup:\\ (.*?)$",
+  "browser_text": "{0} patch {1} (verified). Backup: {2}"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.2",
+  "source": "src/sweetspot/web/editor.py:385",
+  "template": "This preview has expired or was already used; review it again.",
+  "params": [],
+  "python_regex": "^This\\ preview\\ has\\ expired\\ or\\ was\\ already\\ used;\\ review\\ it\\ again\\.$",
+  "also": [
+   "src/sweetspot/web/worker.py:657",
+   "src/sweetspot/web/worker.py:660"
+  ],
+  "browser_text": "This preview has expired or was already used; review it again."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.3",
+  "source": "src/sweetspot/web/editor.py:393",
+  "template": "Patch {0} is no longer playing; nothing was changed. Save again.",
+  "params": [
+   "ops.num(nn)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ is\\ no\\ longer\\ playing;\\ nothing\\ was\\ changed\\.\\ Save\\ again\\.$",
+  "also": [],
+  "browser_text": "Patch {0} is no longer playing; nothing was changed. Save again."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.4",
+  "source": "src/sweetspot/web/editor.py:396",
+  "template": "Patch {0} changed on the pedal since you opened the editor; nothing was changed.",
+  "params": [
+   "ops.num(nn)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ changed\\ on\\ the\\ pedal\\ since\\ you\\ opened\\ the\\ editor;\\ nothing\\ was\\ changed\\.$",
+  "also": [],
+  "browser_text": "Patch {0} changed on the pedal since you opened the editor; nothing was changed."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.5",
+  "source": "src/sweetspot/web/editor.py:400",
+  "template": "Patch {0} changed since the preview; nothing was changed. Save again.",
+  "params": [
+   "ops.num(mm)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ changed\\ since\\ the\\ preview;\\ nothing\\ was\\ changed\\.\\ Save\\ again\\.$",
+  "also": [],
+  "browser_text": "Patch {0} changed since the preview; nothing was changed. Save again."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.6",
+  "source": "src/sweetspot/web/editor.py:474",
+  "template": "Patch {0} is playing.",
+  "params": [
+   "ops.num(now)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ is\\ playing\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:446",
+   "src/sweetspot/web/editor.py:459",
+   "src/sweetspot/web/editor.py:464"
+  ],
+  "browser_text": "Patch {0} is playing."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.7",
+  "source": "src/sweetspot/web/editor.py:475",
+  "template": "{0} {1} Patch {2} wasn't loaded.",
+  "params": [
+   "res.message",
+   "playing",
+   "ops.num(nn)"
+  ],
+  "python_regex": "^(.*?)\\ (.*?)\\ Patch\\ (.*?)\\ wasn't\\ loaded\\.$",
+  "also": [
+   "src/sweetspot/web/editor.py:460"
+  ],
+  "browser_text": "{0} {1} Patch {2} wasn't loaded."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.8",
+  "source": "src/sweetspot/web/editor.py:498",
+  "template": "Patch {0} doesn't hold the saved version after switching back. Check it, or use Restore previous contents.",
+  "params": [
+   "ops.num(nn)"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ doesn't\\ hold\\ the\\ saved\\ version\\ after\\ switching\\ back\\.\\ Check\\ it,\\ or\\ use\\ Restore\\ previous\\ contents\\.$",
+  "browser_text": "Patch {0} doesn't hold the saved version after switching back. Check it, or use Restore previous contents."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.9",
+  "source": "src/sweetspot/web/editor.py:407",
+  "template": "Couldn't save a safety copy of patch {0} ({1}); nothing was changed.",
+  "params": [
+   "ops.num(nn)",
+   "e"
+  ],
+  "python_regex": "^Couldn't\\ save\\ a\\ safety\\ copy\\ of\\ patch\\ (.*?)\\ \\((.*?)\\);\\ nothing\\ was\\ changed\\.$",
+  "also": [],
+  "browser_text": "Couldn't save a safety copy of patch {0} ({1}); nothing was changed."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.10",
+  "source": "src/sweetspot/web/editor.py:423",
+  "template": "Patch {0} changed on the pedal when Sweetspot switched away; nothing was written. Patch {1} is playing. {2}'s earlier copy is backed up at {3}.",
+  "params": [
+   "ops.num(nn)",
+   "ops.num(mm)",
+   "ops.num(nn)",
+   "safety"
+  ],
+  "python_regex": "^Patch\\ (.*?)\\ changed\\ on\\ the\\ pedal\\ when\\ Sweetspot\\ switched\\ away;\\ nothing\\ was\\ written\\.\\ Patch\\ (.*?)\\ is\\ playing\\.\\ (.*?)'s\\ earlier\\ copy\\ is\\ backed\\ up\\ at\\ (.*?)\\.$",
+  "browser_text": "Patch {0} changed on the pedal when Sweetspot switched away; nothing was written. Patch {1} is playing. {2}'s earlier copy is kept in backup {3}."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.11",
+  "source": "src/sweetspot/web/editor.py:429",
+  "template": "The pedal didn't switch to patch {0}; nothing was written.",
+  "params": [
+   "ops.num(mm)"
+  ],
+  "python_regex": "^The\\ pedal\\ didn't\\ switch\\ to\\ patch\\ (.*?);\\ nothing\\ was\\ written\\.$",
+  "browser_text": "The pedal didn't switch to patch {0}; nothing was written."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.13",
+  "source": "src/sweetspot/web/editor.py:451",
+  "template": "The pedal didn't answer ({0}); nothing was written. {1}",
+  "params": [
+   "e",
+   "playing"
+  ],
+  "python_regex": "^The\\ pedal\\ didn't\\ answer\\ \\((.*?)\\);\\ nothing\\ was\\ written\\.\\ (.*?)$",
+  "browser_text": "The pedal didn't answer ({0}); nothing was written. {1}"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.17",
+  "source": "src/sweetspot/web/editor.py:469",
+  "template": "Internal error before the save ({0}: {1}); nothing was written. {2}",
+  "params": [
+   "type(e).__name__",
+   "e",
+   "playing"
+  ],
+  "python_regex": "^Internal\\ error\\ before\\ the\\ save\\ \\((.*?):\\ (.*?)\\);\\ nothing\\ was\\ written\\.\\ (.*?)$",
+  "browser_text": "Internal error before the save ({0}: {1}); nothing was written. {2}"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.18",
+  "source": "src/sweetspot/web/editor.py:483",
+  "template": "patch {0} is playing",
+  "params": [
+   "ops.num(now)"
+  ],
+  "python_regex": "^patch\\ (.*?)\\ is\\ playing$",
+  "browser_text": "patch {0} is playing"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.19",
+  "source": "src/sweetspot/web/editor.py:484",
+  "template": "Saved and verified, but couldn't switch back: {0}.",
+  "params": [
+   "who"
+  ],
+  "python_regex": "^Saved\\ and\\ verified,\\ but\\ couldn't\\ switch\\ back:\\ (.*?)\\.$",
+  "browser_text": "Saved and verified, but couldn't switch back: {0}."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.20",
+  "source": "src/sweetspot/web/editor.py:492",
+  "template": "Saved and verified, but the check after switching back failed ({0}): outcome uncertain. Check patch {1}, or use Restore previous contents.",
+  "params": [
+   "e",
+   "ops.num(nn)"
+  ],
+  "python_regex": "^Saved\\ and\\ verified,\\ but\\ the\\ check\\ after\\ switching\\ back\\ failed\\ \\((.*?)\\):\\ outcome\\ uncertain\\.\\ Check\\ patch\\ (.*?),\\ or\\ use\\ Restore\\ previous\\ contents\\.$",
+  "browser_text": "Saved and verified, but the check after switching back failed ({0}): outcome uncertain. Check patch {1}, or use Restore previous contents."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.21",
+  "source": "src/sweetspot/web/editor.py:424",
+  "template": " is playing. ",
+  "params": [],
+  "python_regex": "^\\ is\\ playing\\.\\ $",
+  "browser_text": " is playing. "
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.22",
+  "source": "src/sweetspot/web/editor.py:448",
+  "template": "The pedal didn't answer during the save ({0}). Patch {1}: outcome uncertain. {2} Its earlier copy is backed up at {3}.",
+  "params": [
+   "e",
+   "ops.num(nn)",
+   "playing",
+   "safety"
+  ],
+  "python_regex": "^The\\ pedal\\ didn't\\ answer\\ during\\ the\\ save\\ \\((.*?)\\)\\.\\ Patch\\ (.*?):\\ outcome\\ uncertain\\.\\ (.*?)\\ Its\\ earlier\\ copy\\ is\\ backed\\ up\\ at\\ (.*?)\\.$",
+  "browser_text": "The pedal didn't answer during the save ({0}). Patch {1}: outcome uncertain. {2} Its earlier copy is kept in backup {3}."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.23",
+  "source": "src/sweetspot/web/editor.py:466",
+  "template": "Internal error during the save ({0}: {1}). Patch {2}: outcome uncertain. {3}",
+  "params": [
+   "type(e).__name__",
+   "e",
+   "ops.num(nn)",
+   "playing"
+  ],
+  "python_regex": "^Internal\\ error\\ during\\ the\\ save\\ \\((.*?):\\ (.*?)\\)\\.\\ Patch\\ (.*?):\\ outcome\\ uncertain\\.\\ (.*?)$",
+  "browser_text": "Internal error during the save ({0}: {1}). Patch {2}: outcome uncertain. {3}"
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.24",
+  "source": "src/sweetspot/web/editor.py:493",
+  "template": ", or use Restore previous contents.",
+  "params": [],
+  "python_regex": "^,\\ or\\ use\\ Restore\\ previous\\ contents\\.$",
+  "browser_text": ", or use Restore previous contents."
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.25",
+  "source": "src/sweetspot/web/editor.py:449",
+  "template": " Its earlier copy is backed up at ",
+  "params": [],
+  "python_regex": "^\\ Its\\ earlier\\ copy\\ is\\ backed\\ up\\ at\\ $",
+  "browser_text": " Its earlier copy is kept in backup "
+ },
+ {
+  "id": "editor.EditorMixin._op_run_switch_write.26",
+  "source": "src/sweetspot/web/editor.py:467",
+  "template": ": outcome uncertain. ",
+  "params": [],
+  "python_regex": "^:\\ outcome\\ uncertain\\.\\ $",
+  "browser_text": ": outcome uncertain. "
+ },
+ {
+  "id": "editor.EditorMixin._switch_result.0",
+  "source": "src/sweetspot/web/editor.py:522",
+  "template": "{0} [slot {1}] exit {2}: {3}",
+  "params": [
+   "time.strftime('%H:%M:%S')",
+   "ops.num(nn)",
+   "code",
+   "message"
+  ],
+  "python_regex": "^(.*?)\\ \\[slot\\ (.*?)\\]\\ exit\\ (.*?):\\ (.*?)$",
+  "also": [
+   "src/sweetspot/web/worker.py:735"
+  ],
+  "browser_text": "{0} [slot {1}] exit {2}: {3}"
+ },
+ {
+  "id": "worker._patch_changed.0",
+  "source": "src/sweetspot/web/worker.py:62",
+  "template": "The patch changed on the pedal; the app has been refreshed.",
+  "params": [],
+  "python_regex": "^The\\ patch\\ changed\\ on\\ the\\ pedal;\\ the\\ app\\ has\\ been\\ refreshed\\.$",
+  "also": [],
+  "browser_text": "The patch changed on the pedal; the app has been refreshed."
+ },
+ {
+  "id": "worker.PedalWorker.submit.0",
+  "source": "src/sweetspot/web/worker.py:141",
+  "template": "Sweetspot is shutting down.",
+  "params": [],
+  "python_regex": "^Sweetspot\\ is\\ shutting\\ down\\.$",
+  "also": [
+   "src/sweetspot/web/worker.py:173",
+   "src/sweetspot/web/worker.py:188"
+  ],
+  "browser_text": "Sweetspot is shutting down."
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.0",
+  "source": "src/sweetspot/web/worker.py:220",
+  "template": "Unknown command {0}.",
+  "params": [
+   "op"
+  ],
+  "python_regex": "^Unknown\\ command\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Unknown command {0}."
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.1",
+  "source": "src/sweetspot/web/worker.py:230",
+  "template": "Bad arguments for {0}: {1}",
+  "params": [
+   "op",
+   "e"
+  ],
+  "python_regex": "^Bad\\ arguments\\ for\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "Bad arguments for {0}: {1}"
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.2",
+  "source": "src/sweetspot/web/worker.py:241",
+  "template": "The pedal is not connected ({0}).",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^The\\ pedal\\ is\\ not\\ connected\\ \\((.*?)\\)\\.$",
+  "also": [],
+  "browser_text": "The pedal is not connected ({0})."
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.3",
+  "source": "src/sweetspot/web/worker.py:257",
+  "template": "Internal error: {0}: {1}",
+  "params": [
+   "type(e).__name__",
+   "e"
+  ],
+  "python_regex": "^Internal\\ error:\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "Internal error: {0}: {1}"
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.4",
+  "source": "src/sweetspot/web/worker.py:245",
+  "template": "The pedal was disconnected ({0}).",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^The\\ pedal\\ was\\ disconnected\\ \\((.*?)\\)\\.$",
+  "also": [],
+  "browser_text": "The pedal was disconnected ({0})."
+ },
+ {
+  "id": "worker.PedalWorker._dispatch.5",
+  "source": "src/sweetspot/web/worker.py:251",
+  "template": "The pedal was disconnected.",
+  "params": [],
+  "python_regex": "^The\\ pedal\\ was\\ disconnected\\.$",
+  "also": [],
+  "browser_text": "The pedal was disconnected."
+ },
+ {
+  "id": "worker.PedalWorker._require_connected.0",
+  "source": "src/sweetspot/web/worker.py:265",
+  "template": "The pedal is not connected. Press Retry.",
+  "params": [],
+  "python_regex": "^The\\ pedal\\ is\\ not\\ connected\\.\\ Press\\ Retry\\.$",
+  "also": [],
+  "browser_text": "The pedal is not connected. Press Retry."
+ },
+ {
+  "id": "worker.PedalWorker._require_supported.0",
+  "source": "src/sweetspot/web/worker.py:270",
+  "template": "Sweetspot only supports the MS-50G+; this {0} is view-only.",
+  "params": [
+   "self._ident.model"
+  ],
+  "python_regex": "^Sweetspot\\ only\\ supports\\ the\\ MS\\-50G\\+;\\ this\\ (.*?)\\ is\\ view\\-only\\.$",
+  "also": [],
+  "browser_text": "Sweetspot only supports the MS-50G+; this {0} is view-only."
+ },
+ {
+  "id": "worker.PedalWorker._refresh_quietly.0",
+  "source": "src/sweetspot/web/worker.py:383",
+  "template": "Couldn't re-read the pedal: {0}",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^Couldn't\\ re\\-read\\ the\\ pedal:\\ (.*?)$",
+  "also": [
+   "src/sweetspot/web/worker.py:830"
+  ],
+  "browser_text": "Couldn't re-read the pedal: {0}"
+ },
+ {
+  "id": "worker.PedalWorker._int.0",
+  "source": "src/sweetspot/web/worker.py:394",
+  "template": "{0} must be a whole number from {1} to {2}.",
+  "params": [
+   "name",
+   "lo",
+   "hi"
+  ],
+  "python_regex": "^(.*?)\\ must\\ be\\ a\\ whole\\ number\\ from\\ (.*?)\\ to\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "{0} must be a whole number from {1} to {2}."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.0",
+  "source": "src/sweetspot/web/worker.py:400",
+  "template": "Unknown setting {0}.",
+  "params": [
+   "key"
+  ],
+  "python_regex": "^Unknown\\ setting\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Unknown setting {0}."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.1",
+  "source": "src/sweetspot/web/worker.py:403",
+  "template": "Pedal settings are proven on firmware {0} only; this pedal has {1}. Change it on the pedal.",
+  "params": [
+   "psettings.PROVEN_FIRMWARE",
+   "self._ident.firmware"
+  ],
+  "python_regex": "^Pedal\\ settings\\ are\\ proven\\ on\\ firmware\\ (.*?)\\ only;\\ this\\ pedal\\ has\\ (.*?)\\.\\ Change\\ it\\ on\\ the\\ pedal\\.$",
+  "also": [],
+  "browser_text": "Pedal settings are proven on firmware {0} only; this pedal has {1}. Change it on the pedal."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.2",
+  "source": "src/sweetspot/web/worker.py:406",
+  "template": "{0} can't be set from the app. Change this on the pedal.",
+  "params": [
+   "st.label"
+  ],
+  "python_regex": "^(.*?)\\ can't\\ be\\ set\\ from\\ the\\ app\\.\\ Change\\ this\\ on\\ the\\ pedal\\.$",
+  "also": [],
+  "browser_text": "{0} can't be set from the app. Change this on the pedal."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.3",
+  "source": "src/sweetspot/web/worker.py:404",
+  "template": ". Change it on the pedal.",
+  "params": [],
+  "python_regex": "^\\.\\ Change\\ it\\ on\\ the\\ pedal\\.$",
+  "browser_text": ". Change it on the pedal."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.4",
+  "source": "src/sweetspot/web/worker.py:426",
+  "template": "The pedal didn't confirm {0}; it may or may not have changed.",
+  "params": [
+   "st.label"
+  ],
+  "python_regex": "^The\\ pedal\\ didn't\\ confirm\\ (.*?);\\ it\\ may\\ or\\ may\\ not\\ have\\ changed\\.$",
+  "also": [],
+  "browser_text": "The pedal didn't confirm {0}; it may or may not have changed."
+ },
+ {
+  "id": "worker.PedalWorker._op_set_setting.5",
+  "source": "src/sweetspot/web/worker.py:421",
+  "template": "The pedal set {0} to {1} instead.",
+  "params": [
+   "st.label",
+   "psettings.display(st, e.got)"
+  ],
+  "python_regex": "^The\\ pedal\\ set\\ (.*?)\\ to\\ (.*?)\\ instead\\.$",
+  "also": [],
+  "browser_text": "The pedal set {0} to {1} instead."
+ },
+ {
+  "id": "worker.PedalWorker._undo_stray.0",
+  "source": "src/sweetspot/web/worker.py:504",
+  "template": "The pedal switched to patch {0} just as a change was sent. Patch {1} got the change, and it was put back.",
+  "params": [
+   "ops.num(now)",
+   "ops.num(now)"
+  ],
+  "python_regex": "^The\\ pedal\\ switched\\ to\\ patch\\ (.*?)\\ just\\ as\\ a\\ change\\ was\\ sent\\.\\ Patch\\ (.*?)\\ got\\ the\\ change,\\ and\\ it\\ was\\ put\\ back\\.$",
+  "also": [],
+  "browser_text": "The pedal switched to patch {0} just as a change was sent. Patch {1} got the change, and it was put back."
+ },
+ {
+  "id": "worker.PedalWorker._undo_stray.1",
+  "source": "src/sweetspot/web/worker.py:477",
+  "template": "The pedal changed patch just as a change was sent, and the change may have reached patch {0} instead. Check that on the pedal.",
+  "params": [
+   "' or '.join((ops.num(s) for s in others()))"
+  ],
+  "python_regex": "^The\\ pedal\\ changed\\ patch\\ just\\ as\\ a\\ change\\ was\\ sent,\\ and\\ the\\ change\\ may\\ have\\ reached\\ patch\\ (.*?)\\ instead\\.\\ Check\\ that\\ on\\ the\\ pedal\\.$",
+  "also": [],
+  "browser_text": "The pedal changed patch just as a change was sent, and the change may have reached patch {0} instead. Check that on the pedal."
+ },
+ {
+  "id": "worker.PedalWorker._undo_stray.2",
+  "source": "src/sweetspot/web/worker.py:505",
+  "template": " got the change, and it was put back.",
+  "params": [],
+  "python_regex": "^\\ got\\ the\\ change,\\ and\\ it\\ was\\ put\\ back\\.$",
+  "browser_text": " got the change, and it was put back."
+ },
+ {
+  "id": "worker.PedalWorker._undo_stray.3",
+  "source": "src/sweetspot/web/worker.py:478",
+  "template": " instead. Check that on the pedal.",
+  "params": [],
+  "python_regex": "^\\ instead\\.\\ Check\\ that\\ on\\ the\\ pedal\\.$",
+  "browser_text": " instead. Check that on the pedal."
+ },
+ {
+  "id": "worker.PedalWorker._check_param.0",
+  "source": "src/sweetspot/web/worker.py:523",
+  "template": "on/off must be 0 or 1.",
+  "params": [],
+  "python_regex": "^on/off\\ must\\ be\\ 0\\ or\\ 1\\.$",
+  "also": [],
+  "browser_text": "on/off must be 0 or 1."
+ },
+ {
+  "id": "worker.PedalWorker._check_param.1",
+  "source": "src/sweetspot/web/worker.py:526",
+  "template": "This effect isn't in the effect map; its parameters are read-only.",
+  "params": [],
+  "python_regex": "^This\\ effect\\ isn't\\ in\\ the\\ effect\\ map;\\ its\\ parameters\\ are\\ read\\-only\\.$",
+  "also": [],
+  "browser_text": "This effect isn't in the effect map; its parameters are read-only."
+ },
+ {
+  "id": "worker.PedalWorker._check_param.2",
+  "source": "src/sweetspot/web/worker.py:529",
+  "template": "{0} has no parameter #{1}.",
+  "params": [
+   "d.name",
+   "param"
+  ],
+  "python_regex": "^(.*?)\\ has\\ no\\ parameter\\ \\#(.*?)\\.$",
+  "also": [],
+  "browser_text": "{0} has no parameter #{1}."
+ },
+ {
+  "id": "worker.PedalWorker._check_param.3",
+  "source": "src/sweetspot/web/worker.py:531",
+  "template": "{0} {1} must be 0-{2}.",
+  "params": [
+   "d.name",
+   "d.params[i].name",
+   "d.params[i].max"
+  ],
+  "python_regex": "^(.*?)\\ (.*?)\\ must\\ be\\ 0\\-(.*?)\\.$",
+  "also": [],
+  "browser_text": "{0} {1} must be 0-{2}."
+ },
+ {
+  "id": "worker.PedalWorker._op_tuner.0",
+  "source": "src/sweetspot/web/worker.py:539",
+  "template": "on must be true or false.",
+  "params": [],
+  "python_regex": "^on\\ must\\ be\\ true\\ or\\ false\\.$",
+  "also": [],
+  "browser_text": "on must be true or false."
+ },
+ {
+  "id": "worker.PedalWorker._op_list_backups.0",
+  "source": "src/sweetspot/web/worker.py:605",
+  "template": "fully checked",
+  "params": [],
+  "python_regex": "^fully\\ checked$",
+  "also": [
+   "src/sweetspot/web/worker.py:620"
+  ],
+  "browser_text": "fully checked"
+ },
+ {
+  "id": "worker.PedalWorker._op_list_backups.2",
+  "source": "src/sweetspot/web/worker.py:612",
+  "template": "signed by this install",
+  "params": [],
+  "python_regex": "^signed\\ by\\ this\\ install$",
+  "browser_text": "signed by this install"
+ },
+ {
+  "id": "worker.PedalWorker._op_list_backups.3",
+  "source": "src/sweetspot/web/worker.py:625",
+  "template": "from this pedal",
+  "params": [],
+  "python_regex": "^from\\ this\\ pedal$",
+  "browser_text": "from this pedal"
+ },
+ {
+  "id": "worker.PedalWorker._op_list_backups.4",
+  "source": "src/sweetspot/web/worker.py:609",
+  "template": "manifest.json is not a JSON object",
+  "params": [],
+  "python_regex": "^manifest\\.json\\ is\\ not\\ a\\ JSON\\ object$",
+  "browser_text": "manifest.json is not a JSON object"
+ },
+ {
+  "id": "worker.PedalWorker._resolve.0",
+  "source": "src/sweetspot/web/worker.py:634",
+  "template": "Bad backup id.",
+  "params": [],
+  "python_regex": "^Bad\\ backup\\ id\\.$",
+  "also": [],
+  "browser_text": "Bad backup id."
+ },
+ {
+  "id": "worker.PedalWorker._resolve.1",
+  "source": "src/sweetspot/web/worker.py:642",
+  "template": "That backup is no longer there; refresh the list.",
+  "params": [],
+  "python_regex": "^That\\ backup\\ is\\ no\\ longer\\ there;\\ refresh\\ the\\ list\\.$",
+  "also": [],
+  "browser_text": "That backup is no longer there; refresh the list."
+ },
+ {
+  "id": "worker.PedalWorker._op_plan_write.0",
+  "source": "src/sweetspot/web/worker.py:673",
+  "template": "Choose one: a backup file, an uploaded file, or a new name.",
+  "params": [],
+  "python_regex": "^Choose\\ one:\\ a\\ backup\\ file,\\ an\\ uploaded\\ file,\\ or\\ a\\ new\\ name\\.$",
+  "also": [],
+  "browser_text": "Choose one: a backup file, an uploaded file, or a new name."
+ },
+ {
+  "id": "worker.PedalWorker._op_plan_write.2",
+  "source": "src/sweetspot/web/worker.py:687",
+  "template": "That file is too large to be a patch.",
+  "params": [],
+  "python_regex": "^That\\ file\\ is\\ too\\ large\\ to\\ be\\ a\\ patch\\.$",
+  "also": [
+   "src/sweetspot/web/worker.py:693"
+  ],
+  "browser_text": "That file is too large to be a patch."
+ },
+ {
+  "id": "worker.PedalWorker._op_plan_write.4",
+  "source": "src/sweetspot/web/worker.py:697",
+  "template": "The new name must be text.",
+  "params": [],
+  "python_regex": "^The\\ new\\ name\\ must\\ be\\ text\\.$",
+  "also": [],
+  "browser_text": "The new name must be text."
+ },
+ {
+  "id": "worker.PedalWorker._op_plan_write.5",
+  "source": "src/sweetspot/web/worker.py:691",
+  "template": "The uploaded file couldn't be read.",
+  "params": [],
+  "python_regex": "^The\\ uploaded\\ file\\ couldn't\\ be\\ read\\.$",
+  "also": [],
+  "browser_text": "The uploaded file couldn't be read."
+ },
+ {
+  "id": "worker.PedalWorker._op_run_write.0",
+  "source": "src/sweetspot/web/worker.py:708",
+  "template": "{0} confirmed write slot {1}",
+  "params": [
+   "time.strftime('%H:%M:%S')",
+   "ops.num(inp['slot'])"
+  ],
+  "python_regex": "^(.*?)\\ confirmed\\ write\\ slot\\ (.*?)$",
+  "also": [],
+  "browser_text": "{0} confirmed write slot {1}"
+ },
+ {
+  "id": "worker.PedalWorker._op_run_write.2",
+  "source": "src/sweetspot/web/worker.py:718",
+  "template": "Slot {0} changed since the preview; nothing was written. Review it again.",
+  "params": [
+   "ops.num(plan.slot)"
+  ],
+  "python_regex": "^Slot\\ (.*?)\\ changed\\ since\\ the\\ preview;\\ nothing\\ was\\ written\\.\\ Review\\ it\\ again\\.$",
+  "also": [],
+  "browser_text": "Slot {0} changed since the preview; nothing was written. Review it again."
+ },
+ {
+  "id": "worker.PedalWorker._after_write.0",
+  "source": "src/sweetspot/web/worker.py:745",
+  "template": "Couldn't re-read the pedal after the write: {0}",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^Couldn't\\ re\\-read\\ the\\ pedal\\ after\\ the\\ write:\\ (.*?)$",
+  "also": [],
+  "browser_text": "Couldn't re-read the pedal after the write: {0}"
+ },
+ {
+  "id": "worker.PedalWorker._op_run_restore.0",
+  "source": "src/sweetspot/web/worker.py:772",
+  "template": "[restore] exit {0}: {1}",
+  "params": [
+   "r.code",
+   "r.message"
+  ],
+  "python_regex": "^\\[restore\\]\\ exit\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "[restore] exit {0}: {1}"
+ },
+ {
+  "id": "worker.PedalWorker._idle.0",
+  "source": "src/sweetspot/web/worker.py:834",
+  "template": "Internal error while polling: {0}",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^Internal\\ error\\ while\\ polling:\\ (.*?)$",
+  "also": [],
+  "browser_text": "Internal error while polling: {0}"
+ },
+ {
+  "id": "device.v5.0",
+  "source": "src/sweetspot/device.py:59",
+  "template": "value {0} out of range",
+  "params": [
+   "value"
+  ],
+  "python_regex": "^value\\ (.*?)\\ out\\ of\\ range$",
+  "also": [],
+  "browser_text": "value {0} out of range"
+ },
+ {
+  "id": "device.SettingMismatch.__init__.0",
+  "source": "src/sweetspot/device.py:35",
+  "template": "Pedal acknowledged setting {0} with {1}, not {2}.",
+  "params": [
+   "sid",
+   "got",
+   "sent"
+  ],
+  "python_regex": "^Pedal\\ acknowledged\\ setting\\ (.*?)\\ with\\ (.*?),\\ not\\ (.*?)\\.$",
+  "browser_text": "Pedal acknowledged setting {0} with {1}, not {2}."
+ },
+ {
+  "id": "device.Pedal.identity.0",
+  "source": "src/sweetspot/device.py:86",
+  "template": "identity request",
+  "params": [],
+  "python_regex": "^identity\\ request$",
+  "browser_text": "identity request"
+ },
+ {
+  "id": "device.Pedal.identity.1",
+  "source": "src/sweetspot/device.py:88",
+  "template": "unexpected identity reply {0} (not a Zoom MS Plus pedal?)",
+  "params": [
+   "r.hex(' ')"
+  ],
+  "python_regex": "^unexpected\\ identity\\ reply\\ (.*?)\\ \\(not\\ a\\ Zoom\\ MS\\ Plus\\ pedal\\?\\)$",
+  "also": [],
+  "browser_text": "unexpected identity reply {0} (not a Zoom MS Plus pedal?)"
+ },
+ {
+  "id": "device.Pedal.identity.2",
+  "source": "src/sweetspot/device.py:92",
+  "template": "unexpected firmware string in identity reply {0}",
+  "params": [
+   "r.hex(' ')"
+  ],
+  "python_regex": "^unexpected\\ firmware\\ string\\ in\\ identity\\ reply\\ (.*?)$",
+  "also": [],
+  "browser_text": "unexpected firmware string in identity reply {0}"
+ },
+ {
+  "id": "device.Pedal.identity.3",
+  "source": "src/sweetspot/device.py:93",
+  "template": "unknown Zoom 0x{0}",
+  "params": [
+   "code"
+  ],
+  "python_regex": "^unknown\\ Zoom\\ 0x(.*?)$",
+  "browser_text": "unknown Zoom 0x{0}"
+ },
+ {
+  "id": "device.Pedal.info.0",
+  "source": "src/sweetspot/device.py:96",
+  "template": "device info (44)",
+  "params": [],
+  "python_regex": "^device\\ info\\ \\(44\\)$",
+  "browser_text": "device info (44)"
+ },
+ {
+  "id": "device.Pedal.info.1",
+  "source": "src/sweetspot/device.py:99",
+  "template": "short device info reply {0}",
+  "params": [
+   "r.hex(' ')"
+  ],
+  "python_regex": "^short\\ device\\ info\\ reply\\ (.*?)$",
+  "also": [],
+  "browser_text": "short device info reply {0}"
+ },
+ {
+  "id": "device.Pedal.location.0",
+  "source": "src/sweetspot/device.py:110",
+  "template": "current location (33)",
+  "params": [],
+  "python_regex": "^current\\ location\\ \\(33\\)$",
+  "browser_text": "current location (33)"
+ },
+ {
+  "id": "device.Pedal.location.1",
+  "source": "src/sweetspot/device.py:109",
+  "template": "Pedal did not answer current location (33) within {0}s.",
+  "params": [
+   "self.timeout"
+  ],
+  "python_regex": "^Pedal\\ did\\ not\\ answer\\ current\\ location\\ \\(33\\)\\ within\\ (.*?)s\\.$",
+  "also": [],
+  "browser_text": "Pedal did not answer current location (33) within {0}s."
+ },
+ {
+  "id": "device.Pedal._decode.0",
+  "source": "src/sweetspot/device.py:122",
+  "template": "corrupt reply to {0}: {1}",
+  "params": [
+   "what",
+   "e"
+  ],
+  "python_regex": "^corrupt\\ reply\\ to\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "corrupt reply to {0}: {1}"
+ },
+ {
+  "id": "device.Pedal.current_patch.0",
+  "source": "src/sweetspot/device.py:125",
+  "template": "current patch (64 13)",
+  "params": [],
+  "python_regex": "^current\\ patch\\ \\(64\\ 13\\)$",
+  "browser_text": "current patch (64 13)"
+ },
+ {
+  "id": "device.Pedal.current_patch.1",
+  "source": "src/sweetspot/device.py:126",
+  "template": "current patch",
+  "params": [],
+  "python_regex": "^current\\ patch$",
+  "browser_text": "current patch"
+ },
+ {
+  "id": "device.Pedal.read_slot.0",
+  "source": "src/sweetspot/device.py:135",
+  "template": "read patch {0} (46)",
+  "params": [
+   "slot + 1"
+  ],
+  "python_regex": "^read\\ patch\\ (.*?)\\ \\(46\\)$",
+  "browser_text": "read patch {0} (46)"
+ },
+ {
+  "id": "device.Pedal.read_slot.1",
+  "source": "src/sweetspot/device.py:138",
+  "template": "read patch {0}",
+  "params": [
+   "slot + 1"
+  ],
+  "python_regex": "^read\\ patch\\ (.*?)$",
+  "browser_text": "read patch {0}"
+ },
+ {
+  "id": "device.Pedal.read_slot.2",
+  "source": "src/sweetspot/device.py:137",
+  "template": "patch {0} rejected by device",
+  "params": [
+   "slot + 1"
+  ],
+  "python_regex": "^patch\\ (.*?)\\ rejected\\ by\\ device$",
+  "also": [],
+  "browser_text": "patch {0} rejected by device"
+ },
+ {
+  "id": "device.Pedal.read_slot.3",
+  "source": "src/sweetspot/device.py:140",
+  "template": "asked for patch {0}, pedal answered with {1}",
+  "params": [
+   "slot + 1",
+   "'an unnumbered dump' if dump.slot is None else f'patch {dump.slot + 1:02d}'"
+  ],
+  "python_regex": "^asked\\ for\\ patch\\ (.*?),\\ pedal\\ answered\\ with\\ (.*?)$",
+  "also": [],
+  "browser_text": "asked for patch {0}, pedal answered with {1}"
+ },
+ {
+  "id": "device.Pedal.read_slot.4",
+  "source": "src/sweetspot/device.py:141",
+  "template": "an unnumbered dump",
+  "params": [],
+  "python_regex": "^an\\ unnumbered\\ dump$",
+  "browser_text": "an unnumbered dump"
+ },
+ {
+  "id": "device.Pedal._live_set.0",
+  "source": "src/sweetspot/device.py:199",
+  "template": "Pedal did not apply {0}: value is {1}, wanted {2}.",
+  "params": [
+   "what",
+   "now",
+   "value"
+  ],
+  "python_regex": "^Pedal\\ did\\ not\\ apply\\ (.*?):\\ value\\ is\\ (.*?),\\ wanted\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Pedal did not apply {0}: value is {1}, wanted {2}."
+ },
+ {
+  "id": "device.Pedal.set_param.0",
+  "source": "src/sweetspot/device.py:204",
+  "template": "parameter change (slot {0}, param {1})",
+  "params": [
+   "fx_slot + 1",
+   "param_no"
+  ],
+  "python_regex": "^parameter\\ change\\ \\(slot\\ (.*?),\\ param\\ (.*?)\\)$",
+  "browser_text": "parameter change (slot {0}, param {1})"
+ },
+ {
+  "id": "device.Pedal.set_tempo.0",
+  "source": "src/sweetspot/device.py:211",
+  "template": "tempo change",
+  "params": [],
+  "python_regex": "^tempo\\ change$",
+  "browser_text": "tempo change"
+ },
+ {
+  "id": "device.Pedal.set_tempo.1",
+  "source": "src/sweetspot/device.py:209",
+  "template": "tempo must be 40-250 BPM",
+  "params": [],
+  "python_regex": "^tempo\\ must\\ be\\ 40\\-250\\ BPM$",
+  "also": [],
+  "browser_text": "tempo must be 40-250 BPM"
+ },
+ {
+  "id": "device.Pedal.set_setting.0",
+  "source": "src/sweetspot/device.py:239",
+  "template": "Pedal did not answer setting {0} within {1}s.",
+  "params": [
+   "sid",
+   "self.timeout"
+  ],
+  "python_regex": "^Pedal\\ did\\ not\\ answer\\ setting\\ (.*?)\\ within\\ (.*?)s\\.$",
+  "also": [],
+  "browser_text": "Pedal did not answer setting {0} within {1}s."
+ },
+ {
+  "id": "device.Pedal.write_slot.0",
+  "source": "src/sweetspot/device.py:259",
+  "template": "write patch {0} (45)",
+  "params": [
+   "slot + 1"
+  ],
+  "python_regex": "^write\\ patch\\ (.*?)\\ \\(45\\)$",
+  "browser_text": "write patch {0} (45)"
+ },
+ {
+  "id": "wire._acquire_lock.0",
+  "source": "src/sweetspot/wire.py:46",
+  "template": "Another Sweetspot command (pid {0}) is using the pedal. Stop it (e.g. sweetspot monitor) and retry.",
+  "params": [
+   "e.pid"
+  ],
+  "python_regex": "^Another\\ Sweetspot\\ command\\ \\(pid\\ (.*?)\\)\\ is\\ using\\ the\\ pedal\\.\\ Stop\\ it\\ \\(e\\.g\\.\\ sweetspot\\ monitor\\)\\ and\\ retry\\.$",
+  "also": [],
+  "browser_text": "Another Sweetspot command (pid {0}) is using the pedal. Stop it and retry."
+ },
+ {
+  "id": "wire.find_port.0",
+  "source": "src/sweetspot/wire.py:106",
+  "template": "No {0} MIDI port found. Is the pedal connected and powered? (amidi -l should list it)",
+  "params": [
+   "hint"
+  ],
+  "python_regex": "^No\\ (.*?)\\ MIDI\\ port\\ found\\.\\ Is\\ the\\ pedal\\ connected\\ and\\ powered\\?\\ \\(amidi\\ \\-l\\ should\\ list\\ it\\)$",
+  "also": [],
+  "browser_text": "No {0} MIDI port found. Is the pedal connected and powered? (amidi -l should list it)"
+ },
+ {
+  "id": "wire.PollingInput.__init__.0",
+  "source": "src/sweetspot/wire.py:82",
+  "template": "MIDI input port {0} not found (have: {1})",
+  "params": [
+   "name",
+   "ports"
+  ],
+  "python_regex": "^MIDI\\ input\\ port\\ (.*?)\\ not\\ found\\ \\(have:\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "MIDI input port {0} not found (have: {1})"
+ },
+ {
+  "id": "wire.PollingInput.iter_pending.0",
+  "source": "src/sweetspot/wire.py:91",
+  "template": "ignored a malformed MIDI message: %s",
+  "params": [],
+  "python_regex": "^ignored\\ a\\ malformed\\ MIDI\\ message:\\ %s$",
+  "browser_text": "ignored a malformed MIDI message: %s"
+ },
+ {
+  "id": "wire.Wire.__init__.0",
+  "source": "src/sweetspot/wire.py:129",
+  "template": "could not open MIDI port {0}: {1}",
+  "params": [
+   "name",
+   "e"
+  ],
+  "python_regex": "^could\\ not\\ open\\ MIDI\\ port\\ (.*?):\\ (.*?)$",
+  "also": [],
+  "browser_text": "could not open MIDI port {0}: {1}"
+ },
+ {
+  "id": "wire.Wire.receive.0",
+  "source": "src/sweetspot/wire.py:174",
+  "template": "Pedal did not answer {0} within {1}s. Close other MIDI apps using the pedal and retry.",
+  "params": [
+   "what",
+   "self.timeout"
+  ],
+  "python_regex": "^Pedal\\ did\\ not\\ answer\\ (.*?)\\ within\\ (.*?)s\\.\\ Close\\ other\\ MIDI\\ apps\\ using\\ the\\ pedal\\ and\\ retry\\.$",
+  "also": [],
+  "browser_text": "Pedal did not answer {0} within {1}s. Close other MIDI apps using the pedal and retry."
+ },
+ {
+  "id": "patch.Patch.__init__.0",
+  "source": "src/sweetspot/patch.py:60",
+  "template": "patch must be {0} bytes, got {1}",
+  "params": [
+   "PATCH_SIZE",
+   "len(raw)"
+  ],
+  "python_regex": "^patch\\ must\\ be\\ (.*?)\\ bytes,\\ got\\ (.*?)$",
+  "also": [
+   "src/sweetspot/chain.py:290"
+  ],
+  "browser_text": "patch must be {0} bytes, got {1}"
+ },
+ {
+  "id": "patch.Patch.__init__.1",
+  "source": "src/sweetspot/patch.py:62",
+  "template": "not a PTCF patch",
+  "params": [],
+  "python_regex": "^not\\ a\\ PTCF\\ patch$",
+  "also": [],
+  "browser_text": "not a PTCF patch"
+ },
+ {
+  "id": "patch.Patch.__init__.2",
+  "source": "src/sweetspot/patch.py:65",
+  "template": "not an MS-50G+ patch (version {0}, target 0x{1})",
+  "params": [
+   "version",
+   "target"
+  ],
+  "python_regex": "^not\\ an\\ MS\\-50G\\+\\ patch\\ \\(version\\ (.*?),\\ target\\ 0x(.*?)\\)$",
+  "also": [],
+  "browser_text": "not an MS-50G+ patch (version {0}, target 0x{1})"
+ },
+ {
+  "id": "patch.Patch.__init__.3",
+  "source": "src/sweetspot/patch.py:67",
+  "template": "corrupt header (effects {0}, length {1})",
+  "params": [
+   "nfx",
+   "length"
+  ],
+  "python_regex": "^corrupt\\ header\\ \\(effects\\ (.*?),\\ length\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "corrupt header (effects {0}, length {1})"
+ },
+ {
+  "id": "patch.Patch.__init__.4",
+  "source": "src/sweetspot/patch.py:88",
+  "template": "unexpected NAME chunk size",
+  "params": [],
+  "python_regex": "^unexpected\\ NAME\\ chunk\\ size$",
+  "also": [],
+  "browser_text": "unexpected NAME chunk size"
+ },
+ {
+  "id": "patch.Patch.__init__.5",
+  "source": "src/sweetspot/patch.py:76",
+  "template": "truncated chunk header at offset {0}",
+  "params": [
+   "off"
+  ],
+  "python_regex": "^truncated\\ chunk\\ header\\ at\\ offset\\ (.*?)$",
+  "also": [],
+  "browser_text": "truncated chunk header at offset {0}"
+ },
+ {
+  "id": "patch.Patch.__init__.6",
+  "source": "src/sweetspot/patch.py:80",
+  "template": "chunk {0} overruns patch length",
+  "params": [
+   "cid"
+  ],
+  "python_regex": "^chunk\\ (.*?)\\ overruns\\ patch\\ length$",
+  "also": [],
+  "browser_text": "chunk {0} overruns patch length"
+ },
+ {
+  "id": "patch.Patch.__init__.7",
+  "source": "src/sweetspot/patch.py:86",
+  "template": "missing {0} chunk",
+  "params": [
+   "need.decode()"
+  ],
+  "python_regex": "^missing\\ (.*?)\\ chunk$",
+  "also": [],
+  "browser_text": "missing {0} chunk"
+ },
+ {
+  "id": "patch.Patch.tempo.0",
+  "source": "src/sweetspot/patch.py:109",
+  "template": "PRM2 chunk too short for tempo",
+  "params": [],
+  "python_regex": "^PRM2\\ chunk\\ too\\ short\\ for\\ tempo$",
+  "also": [],
+  "browser_text": "PRM2 chunk too short for tempo"
+ },
+ {
+  "id": "patch.Patch.renamed.0",
+  "source": "src/sweetspot/patch.py:125",
+  "template": " (not allowed: {0})",
+  "params": [
+   "''.join(bad)"
+  ],
+  "python_regex": "^\\ \\(not\\ allowed:\\ (.*?)\\)$",
+  "also": [
+   "src/sweetspot/chain.py:183"
+  ],
+  "browser_text": " (not allowed: {0})"
+ },
+ {
+  "id": "patch.Patch.renamed.1",
+  "source": "src/sweetspot/patch.py:126",
+  "template": "Name must be 1-{0} characters (not all spaces) from A-Z a-z 0-9 space ! % & ' + , - . = _{1}",
+  "params": [
+   "NAME_LEN",
+   "extra"
+  ],
+  "python_regex": "^Name\\ must\\ be\\ 1\\-(.*?)\\ characters\\ \\(not\\ all\\ spaces\\)\\ from\\ A\\-Z\\ a\\-z\\ 0\\-9\\ space\\ !\\ %\\ \\&\\ '\\ \\+\\ ,\\ \\-\\ \\.\\ =\\ _(.*?)$",
+  "also": [],
+  "browser_text": "Name must be 1-{0} characters (not all spaces) from A-Z a-z 0-9 space ! % & ' + , - . = _{1}"
+ },
+ {
+  "id": "chain.encode_entry.0",
+  "source": "src/sweetspot/chain.py:98",
+  "template": "too many values",
+  "params": [],
+  "python_regex": "^too\\ many\\ values$",
+  "also": [],
+  "browser_text": "too many values"
+ },
+ {
+  "id": "chain.encode_entry.1",
+  "source": "src/sweetspot/chain.py:103",
+  "template": "value {0} doesn't fit a {1}-bit field",
+  "params": [
+   "x",
+   "w"
+  ],
+  "python_regex": "^value\\ (.*?)\\ doesn't\\ fit\\ a\\ (.*?)\\-bit\\ field$",
+  "also": [],
+  "browser_text": "value {0} doesn't fit a {1}-bit field"
+ },
+ {
+  "id": "chain.rule_problems.1",
+  "source": "src/sweetspot/chain.py:184",
+  "template": "The name must be 1–{0} characters, not all spaces, from A–Z a–z 0–9 space ! % & ' + , - . = _{1}.",
+  "params": [
+   "NAME_LEN",
+   "extra"
+  ],
+  "python_regex": "^The\\ name\\ must\\ be\\ 1–(.*?)\\ characters,\\ not\\ all\\ spaces,\\ from\\ A–Z\\ a–z\\ 0–9\\ space\\ !\\ %\\ \\&\\ '\\ \\+\\ ,\\ \\-\\ \\.\\ =\\ _(.*?)\\.$",
+  "also": [],
+  "browser_text": "The name must be 1–{0} characters, not all spaces, from A–Z a–z 0–9 space ! % & ' + , - . = _{1}."
+ },
+ {
+  "id": "chain.rule_problems.3",
+  "source": "src/sweetspot/chain.py:214",
+  "template": "LINE SELECTOR",
+  "params": [],
+  "python_regex": "^LINE\\ SELECTOR$",
+  "browser_text": "LINE SELECTOR"
+ },
+ {
+  "id": "chain.rule_problems.4",
+  "source": "src/sweetspot/chain.py:192",
+  "template": "Effect {0} must be either a map effect or a kept effect.",
+  "params": [
+   "pos"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ must\\ be\\ either\\ a\\ map\\ effect\\ or\\ a\\ kept\\ effect\\.$",
+  "also": [],
+  "browser_text": "Effect {0} must be either a map effect or a kept effect."
+ },
+ {
+  "id": "chain.rule_problems.5",
+  "source": "src/sweetspot/chain.py:205",
+  "template": "Effect {0}: 0x{1} isn't an MS-50G+ effect.",
+  "params": [
+   "pos",
+   "fx.id"
+  ],
+  "python_regex": "^Effect\\ (.*?):\\ 0x(.*?)\\ isn't\\ an\\ MS\\-50G\\+\\ effect\\.$",
+  "also": [],
+  "browser_text": "Effect {0}: 0x{1} isn't an MS-50G+ effect."
+ },
+ {
+  "id": "chain.rule_problems.6",
+  "source": "src/sweetspot/chain.py:208",
+  "template": "Effect {0} ({1}) needs {2} values, got {3}.",
+  "params": [
+   "pos",
+   "d_.name",
+   "len(d_.params)",
+   "len(fx.values)"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ \\((.*?)\\)\\ needs\\ (.*?)\\ values,\\ got\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Effect {0} ({1}) needs {2} values, got {3}."
+ },
+ {
+  "id": "chain.rule_problems.7",
+  "source": "src/sweetspot/chain.py:219",
+  "template": "One {0} per patch: {1} are both in the chain.",
+  "params": [
+   "label",
+   "names"
+  ],
+  "python_regex": "^One\\ (.*?)\\ per\\ patch:\\ (.*?)\\ are\\ both\\ in\\ the\\ chain\\.$",
+  "also": [],
+  "browser_text": "One {0} per patch: {1} are both in the chain."
+ },
+ {
+  "id": "chain.rule_problems.8",
+  "source": "src/sweetspot/chain.py:196",
+  "template": "Effect {0} refers to an effect the patch doesn't have.",
+  "params": [
+   "pos"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ refers\\ to\\ an\\ effect\\ the\\ patch\\ doesn't\\ have\\.$",
+  "also": [],
+  "browser_text": "Effect {0} refers to an effect the patch doesn't have."
+ },
+ {
+  "id": "chain.rule_problems.9",
+  "source": "src/sweetspot/chain.py:212",
+  "template": "Effect {0} ({1}): {2} must be 0–{3}, not {4}.",
+  "params": [
+   "pos",
+   "d_.name",
+   "pd.name",
+   "pd.max",
+   "v"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ \\((.*?)\\):\\ (.*?)\\ must\\ be\\ 0–(.*?),\\ not\\ (.*?)\\.$",
+  "also": [],
+  "browser_text": "Effect {0} ({1}): {2} must be 0–{3}, not {4}."
+ },
+ {
+  "id": "chain.rule_problems.10",
+  "source": "src/sweetspot/chain.py:198",
+  "template": "Effect {0} repeats an effect already in the chain.",
+  "params": [
+   "pos"
+  ],
+  "python_regex": "^Effect\\ (.*?)\\ repeats\\ an\\ effect\\ already\\ in\\ the\\ chain\\.$",
+  "also": [],
+  "browser_text": "Effect {0} repeats an effect already in the chain."
+ },
+ {
+  "id": "chain.build_patch.0",
+  "source": "src/sweetspot/chain.py:262",
+  "template": "patch too long",
+  "params": [],
+  "python_regex": "^patch\\ too\\ long$",
+  "also": [],
+  "browser_text": "patch too long"
+ },
+ {
+  "id": "chain.build_patch.1",
+  "source": "src/sweetspot/chain.py:243",
+  "template": "internal error: effect without an ID",
+  "params": [],
+  "python_regex": "^internal\\ error:\\ effect\\ without\\ an\\ ID$",
+  "also": [],
+  "browser_text": "internal error: effect without an ID"
+ },
+ {
+  "id": "chain._self_check.0",
+  "source": "src/sweetspot/chain.py:274",
+  "template": "internal error: built patch fails its checks: {0}",
+  "params": [
+   "probs[0]"
+  ],
+  "python_regex": "^internal\\ error:\\ built\\ patch\\ fails\\ its\\ checks:\\ (.*?)$",
+  "also": [],
+  "browser_text": "internal error: built patch fails its checks: {0}"
+ },
+ {
+  "id": "chain._self_check.1",
+  "source": "src/sweetspot/chain.py:276",
+  "template": "internal error: built patch name mismatch",
+  "params": [],
+  "python_regex": "^internal\\ error:\\ built\\ patch\\ name\\ mismatch$",
+  "also": [],
+  "browser_text": "internal error: built patch name mismatch"
+ },
+ {
+  "id": "chain._self_check.2",
+  "source": "src/sweetspot/chain.py:279",
+  "template": "internal error: built EDTB differs from the draft",
+  "params": [],
+  "python_regex": "^internal\\ error:\\ built\\ EDTB\\ differs\\ from\\ the\\ draft$",
+  "also": [],
+  "browser_text": "internal error: built EDTB differs from the draft"
+ },
+ {
+  "id": "chain._self_check.3",
+  "source": "src/sweetspot/chain.py:283",
+  "template": "internal error: built effect differs from the draft",
+  "params": [],
+  "python_regex": "^internal\\ error:\\ built\\ effect\\ differs\\ from\\ the\\ draft$",
+  "also": [],
+  "browser_text": "internal error: built effect differs from the draft"
+ },
+ {
+  "id": "chain.OutOfRange.__init__.0",
+  "source": "src/sweetspot/chain.py:55",
+  "template": "{0} {1} is {2}, above its range 0–{3}",
+  "params": [
+   "effect",
+   "param",
+   "value",
+   "maximum"
+  ],
+  "python_regex": "^(.*?)\\ (.*?)\\ is\\ (.*?),\\ above\\ its\\ range\\ 0–(.*?)$",
+  "browser_text": "{0} {1} is {2}, above its range 0–{3}"
+ },
+ {
+  "id": "codec._u14.0",
+  "source": "src/sweetspot/codec.py:56",
+  "template": "value {0} out of 14-bit range",
+  "params": [
+   "v"
+  ],
+  "python_regex": "^value\\ (.*?)\\ out\\ of\\ 14\\-bit\\ range$",
+  "also": [],
+  "browser_text": "value {0} out of 14-bit range"
+ },
+ {
+  "id": "codec.parse_patch_dump.0",
+  "source": "src/sweetspot/codec.py:72",
+  "template": "not a Zoom MS Plus SysEx message",
+  "params": [],
+  "python_regex": "^not\\ a\\ Zoom\\ MS\\ Plus\\ SysEx\\ message$",
+  "also": [],
+  "browser_text": "not a Zoom MS Plus SysEx message"
+ },
+ {
+  "id": "codec.parse_patch_dump.1",
+  "source": "src/sweetspot/codec.py:83",
+  "template": "truncated dump ({0} bytes)",
+  "params": [
+   "len(msg)"
+  ],
+  "python_regex": "^truncated\\ dump\\ \\((.*?)\\ bytes\\)$",
+  "also": [],
+  "browser_text": "truncated dump ({0} bytes)"
+ },
+ {
+  "id": "codec.parse_patch_dump.2",
+  "source": "src/sweetspot/codec.py:88",
+  "template": "declared length {0}, decoded {1}",
+  "params": [
+   "length",
+   "len(data)"
+  ],
+  "python_regex": "^declared\\ length\\ (.*?),\\ decoded\\ (.*?)$",
+  "also": [],
+  "browser_text": "declared length {0}, decoded {1}"
+ },
+ {
+  "id": "codec.parse_patch_dump.3",
+  "source": "src/sweetspot/codec.py:90",
+  "template": "CRC mismatch: device {0}, computed {1}",
+  "params": [
+   "crc.hex(' ')",
+   "crc7(data).hex(' ')"
+  ],
+  "python_regex": "^CRC\\ mismatch:\\ device\\ (.*?),\\ computed\\ (.*?)$",
+  "also": [],
+  "browser_text": "CRC mismatch: device {0}, computed {1}"
+ },
+ {
+  "id": "codec.parse_patch_dump.4",
+  "source": "src/sweetspot/codec.py:81",
+  "template": "not a patch dump (command {0})",
+  "params": [
+   "rest[:3].hex(' ')"
+  ],
+  "python_regex": "^not\\ a\\ patch\\ dump\\ \\(command\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "not a patch dump (command {0})"
+ },
+ {
+  "id": "guard._check_upload.0",
+  "source": "src/sweetspot/guard.py:49",
+  "template": "patch upload must be exactly 848 bytes of PTCF data",
+  "params": [],
+  "python_regex": "^patch\\ upload\\ must\\ be\\ exactly\\ 848\\ bytes\\ of\\ PTCF\\ data$",
+  "also": [],
+  "browser_text": "patch upload must be exactly 848 bytes of PTCF data"
+ },
+ {
+  "id": "guard._check_upload.1",
+  "source": "src/sweetspot/guard.py:47",
+  "template": "malformed patch upload: {0}",
+  "params": [
+   "e"
+  ],
+  "python_regex": "^malformed\\ patch\\ upload:\\ (.*?)$",
+  "also": [],
+  "browser_text": "malformed patch upload: {0}"
+ },
+ {
+  "id": "guard._check_upload.2",
+  "source": "src/sweetspot/guard.py:54",
+  "template": "slot out of range (bank {0}, program {1})",
+  "params": [
+   "bank",
+   "prog"
+  ],
+  "python_regex": "^slot\\ out\\ of\\ range\\ \\(bank\\ (.*?),\\ program\\ (.*?)\\)$",
+  "also": [],
+  "browser_text": "slot out of range (bank {0}, program {1})"
+ },
+ {
+  "id": "guard.check.0",
+  "source": "src/sweetspot/guard.py:94",
+  "template": "Zoom command not on allowlist: {0}",
+  "params": [
+   "cmd[:6].hex(' ')"
+  ],
+  "python_regex": "^Zoom\\ command\\ not\\ on\\ allowlist:\\ (.*?)$",
+  "also": [],
+  "browser_text": "Zoom command not on allowlist: {0}"
+ },
+ {
+  "id": "guard.check.1",
+  "source": "src/sweetspot/guard.py:60",
+  "template": "empty message",
+  "params": [],
+  "python_regex": "^empty\\ message$",
+  "also": [],
+  "browser_text": "empty message"
+ },
+ {
+  "id": "guard.check.2",
+  "source": "src/sweetspot/guard.py:69",
+  "template": "channel message not allowed: {0}",
+  "params": [
+   "msg.hex(' ')"
+  ],
+  "python_regex": "^channel\\ message\\ not\\ allowed:\\ (.*?)$",
+  "also": [],
+  "browser_text": "channel message not allowed: {0}"
+ },
+ {
+  "id": "guard.check.3",
+  "source": "src/sweetspot/guard.py:73",
+  "template": "not an allowed Zoom message: {0}",
+  "params": [
+   "msg[:8].hex(' ')"
+  ],
+  "python_regex": "^not\\ an\\ allowed\\ Zoom\\ message:\\ (.*?)$",
+  "also": [],
+  "browser_text": "not an allowed Zoom message: {0}"
+ },
+ {
+  "id": "ops._restore.again_backup_dir",
+  "source": "src/sweetspot/ops.py (_restore: `again` with --backup-dir)",
+  "template": "sweetspot restore {0} --yes --backup-dir {1}",
+  "params": [
+   "shlex.quote(str(Path(directory).resolve()))",
+   "shlex.quote(backup_dir_arg)"
+  ],
+  "python_regex": "^sweetspot restore (\\S+) --yes --backup-dir (\\S+)$",
+  "browser_text": "the restore of backup {0}"
+ },
+ {
+  "id": "ops._restore.again_untested",
+  "source": "src/sweetspot/ops.py (_restore: `again` with --allow-untested-firmware)",
+  "template": "sweetspot restore {0} --yes --allow-untested-firmware",
+  "params": [
+   "shlex.quote(str(Path(directory).resolve()))"
+  ],
+  "python_regex": "^sweetspot restore (\\S+) --yes --allow-untested-firmware$",
+  "browser_text": "the restore of backup {0}"
+ },
+ {
+  "id": "ops._restore.again_untested_backup_dir",
+  "source": "src/sweetspot/ops.py (_restore: `again` with both flags)",
+  "template": "sweetspot restore {0} --yes --allow-untested-firmware --backup-dir {1}",
+  "params": [
+   "shlex.quote(str(Path(directory).resolve()))",
+   "shlex.quote(backup_dir_arg)"
+  ],
+  "python_regex": "^sweetspot restore (\\S+) --yes --allow-untested-firmware --backup-dir (\\S+)$",
+  "browser_text": "the restore of backup {0}"
+ },
+ {
+  "id": "worker._dispatch.error_text",
+  "source": "src/sweetspot/web/worker.py (_dispatch: str(e) for usage, op, busy, protocol; an OSError with no file)",
+  "template": "{0}",
+  "params": [
+   "str(e)"
+  ],
+  "python_regex": "^(.+)$",
+  "passthrough": true,
+  "browser_text": "{0}"
+ },
+ {
+  "id": "ops.restore.slot_error",
+  "source": "src/sweetspot/ops.py (restore: an error before a slot's upload)",
+  "template": "{0}: {1}",
+  "params": [
+   "type(e).__name__",
+   "e"
+  ],
+  "python_regex": "^([A-Za-z]+(?:Error|Exception)): (.+)$",
+  "browser_text": "{0}: {1}"
+ },
+ {
+  "id": "ops.prepare_restore.slot",
+  "source": "src/sweetspot/ops.py (prepare_restore, untrusted slot list)",
+  "template": "slot {0}: {1}",
+  "params": [
+   "num(slot)",
+   "str(e).split('. Re-run with')[0]"
+  ],
+  "python_regex": "^slot (\\d{2}): (.*)$",
+  "browser_text": "slot {0}: {1}"
+ },
+ {
+  "id": "worker._dispatch.oserror",
+  "source": "src/sweetspot/web/worker.py (_dispatch, OSError branch)",
+  "template": "{0}: {1}",
+  "params": [
+   "e.strerror or e",
+   "e.filename or ''"
+  ],
+  "python_regex": "^(Permission denied|No such file or directory|No space left on device|Is a directory|Not a directory|Read-only file system|File exists|Operation not permitted|Directory not empty|Too many open files|Input/output error|Disk quota exceeded): (.*)$",
+  "browser_text": "{0}: {1}"
+ }
+]

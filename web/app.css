@@ -1,0 +1,83 @@
+/* The MS-50G+'s pedalboard (docs/ux, approved r2-zoom*.png): up to six pedals in two rows of three. On top of base.css. */
+.cat-amp { --paint: #C9A27A; --plate-hi: #D6B592; --plate-lo: #C9A27A; --ink: #17130E; --plate-track: #17130E40; --well: #FFFFFF2E; --well-2: #FFFFFF1F; --tint: #332A21; --paint-text: #C9A27A; }
+.cat-sfx { --paint: #A8C95A; --plate-hi: #B9D577; --plate-lo: #A8C95A; --ink: #17130E; --plate-track: #17130E40; --well: #FFFFFF2E; --well-2: #FFFFFF1F; --tint: #2C3320; --paint-text: #A8C95A; }
+
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(236px, 1fr)); gap: 14px; max-height: 1000px; }
+.editor { flex: 1; min-height: 0; width: 100%; max-width: 1800px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
+.ped { position: relative; min-width: 0; min-height: 0; padding: 10px 12px 8px; display: flex; flex-direction: column; border-radius: 14px; background: linear-gradient(175deg, var(--plate-hi), var(--plate-lo)); color: var(--ink); box-shadow: inset 0 1px 0 #FFFFFF55, inset 0 -3px 0 #00000030, 0 8px 18px #0007; }
+.ped :focus-visible { outline-color: var(--ink); }
+.ped.off { background: var(--tint); --ink: var(--text); --plate-track: #FFFFFF2B; color: var(--text); box-shadow: inset 0 0 0 2px var(--paint); }
+.ped-head { flex: none; display: flex; align-items: flex-start; gap: 8px; touch-action: pan-y; cursor: grab; }
+.ped-title { min-width: 0; flex: 1; }
+.ped-title h2 { font: 700 19px/1.15 var(--head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ped-title p { font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.onoff { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px 0 9px; border: 0; border-radius: 14px; background: #17130E; color: #F1ECE3; font-weight: 600; font-size: 12.5px; }
+.onoff .led { width: 10px; height: 10px; background: #6B6257; }
+.onoff[aria-pressed="true"] .led { background: #FF3B2F; box-shadow: 0 0 8px #FF3B2F; }
+.onoff:disabled { cursor: default; }
+.ped-more { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font-weight: 700; letter-spacing: 1px; }
+.ped-more:hover, .ped-more[aria-expanded="true"] { background: #00000022; }
+.ped-more:disabled { visibility: hidden; }
+.ped-faders { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 6px; }
+.ped-faders .ctl { height: 100%; gap: 3px; }
+.ped-faders .ctl-label { font-size: 12px; }
+.ped-faders .readout { min-width: 24px; padding: 0 3px; font-size: 12.5px; }
+.ped-faders .readout-input { width: 100%; }
+.ped-note { flex: 1; display: grid; place-items: center; padding: 0 12px; text-align: center; font-weight: 500; }
+.ped.dragging { outline: 2px dashed var(--amber); outline-offset: 2px; }
+.ped.drop-before::before, .ped.drop-after::before { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: var(--amber); }
+.ped.drop-before::before { left: -10px; }
+.ped.drop-after::before { right: -10px; }
+.add { border: 1.5px dashed var(--line-2); border-radius: 14px; background: transparent; color: var(--soft); font-weight: 500; }
+.add:hover:not(:disabled) { border-color: var(--amber); color: var(--text); }
+.add:disabled { cursor: default; }
+.problems { flex: none; padding: 10px 14px; border-radius: 10px; border: 1px solid #6A332B; background: #241311; color: #FFB3A8; font-size: 13.5px; }
+.back { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 10px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber-ink); }
+.back .t { flex: 1 1 280px; }
+
+.fxgrid { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); align-content: start; gap: 12px; overflow: auto; }
+.fxgrid h3 { grid-column: 1 / -1; margin-top: 4px; font: 700 15px var(--head); color: var(--soft); }
+.fx { padding: 11px 12px; border-radius: 12px; border: 0; background: linear-gradient(175deg, var(--plate-hi), var(--plate-lo)); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.fx b { font: 700 17px/1.15 var(--head); }
+.fx span { font-size: 12.5px; font-weight: 500; }
+.fx[aria-selected="true"], .fx:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.fx[aria-disabled="true"] { background: var(--tint); color: var(--text); cursor: not-allowed; }
+
+@media (max-width: 1180px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(236px, 1fr); }
+}
+@media (max-width: 900px), (max-height: 500px) { .board { flex: none; } }
+@media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; } }
+@media (max-width: 900px), (max-height: 500px) {
+  .ped { min-height: 190px; }
+  .ped .ctls { min-height: calc(var(--r) * 116px); }
+  .ped-faders { min-height: 190px; }
+  .ped-head { -webkit-user-select: none; user-select: none; min-height: 44px; }
+  .onoff, .ped-more { height: 40px; }
+  .onoff { border-radius: 20px; padding: 0 14px 0 11px; }
+  .ped-more { width: 44px; }
+  .add { min-height: 64px; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .board { grid-auto-rows: auto; gap: 10px; }
+  .ped { min-height: 0; padding-top: 6px; }
+  .with-panel .board { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {  /* one above the other: dropped between two */
+  .ped.drop-before::before, .ped.drop-after::before { left: 0; right: 0; width: auto; height: 5px; }
+  .ped.drop-before::before { top: -8px; bottom: auto; }
+  .ped.drop-after::before { top: auto; bottom: -8px; }
+}
+.ped-foot { flex: none; font-size: 12px; }
+/* a big window: bigger controls; and one taller than wide, two pedals to a row */
+@media (min-width: 1181px) and (min-height: 1200px) {
+  .board { --kn-max: 140px; }
+  .ped .ctls { --kn: clamp(38px, min((100cqh / var(--r)) - 60px, (100cqw / var(--c)) - 16px), var(--kn-max)); }
+  .ped { padding: 14px 16px 12px; }
+  .ped-title h2 { font-size: 23px; }
+  .ped-title p { font-size: 14px; }
+  .ped .ctl-label, .ped .readout { font-size: 15px; }
+}
+@media (min-width: 1181px) and (min-height: 1200px) and (max-aspect-ratio: 5/4) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(236px, 1fr)); max-height: 1500px; }
+}

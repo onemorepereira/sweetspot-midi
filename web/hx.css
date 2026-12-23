@@ -1,0 +1,218 @@
+/* The HX One's own styles (docs/ux, approved r2-hx*.png), on top of base.css: ui/hx/app.js loads this in place of app.css, so
+   neither pedal's screens can restyle the other's. The kinds' paints are in hx-paints.css. */
+.hx-editor { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.hx-editor .name-input:not(:hover):not(:focus):not(.bad) { border-color: transparent; }
+.sub { color: var(--soft); }
+.hx-marks { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1; }
+.hx-marks:empty { display: none; }
+.hx-cur { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); font-size: 0; }
+.hx-dirty { color: var(--amber); }
+.rname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- the faceplate ---------- */
+.plate { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; border-radius: 16px; background: linear-gradient(175deg, var(--plate-hi), var(--plate-lo)); color: var(--ink); box-shadow: inset 0 1px 0 #FFFFFF55, inset 0 -4px 0 #0000002E, 0 16px 40px #0009; }
+.plate :focus-visible { outline-color: var(--ink); }
+.plate h3 { font: 700 18px/1.2 var(--head); }
+.face-top { flex: none; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.face-tabs button { min-height: 30px; padding: 0 14px; font-size: 13.5px; }
+.face-tabs button[aria-selected="true"], .face-tabs button[aria-selected="true"]:hover { background: var(--text); color: #17130E; }
+.face-tabs button:focus-visible { outline-color: var(--amber); outline-offset: -2px; }
+.face-tabs button[aria-selected="true"]:focus-visible { outline-color: #17130E; outline-offset: -4px; }
+.face-note { font-weight: 500; white-space: nowrap; }
+.plate:not(.big) .face-note { margin-left: auto; }
+.face-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 222px minmax(0, 1fr); gap: 22px; }
+.big .face-body { grid-template-columns: minmax(0, 1fr); }
+.face-pane { --kn-max: 104px; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.face-wait { align-self: center; justify-self: center; font-weight: 500; }
+.face-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.silk { font: 700 19px/1.15 var(--head); overflow-wrap: anywhere; }
+.silk-sub { font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.guess { font-size: 13px; font-weight: 500; }
+.guess::before { content: "? "; font-weight: 700; }
+.window { flex: 0 1 158px; min-height: 60px; margin: 0; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: #17130E; }
+.window img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+.window.logo img { object-fit: contain; width: 70%; height: 70%; }
+.window.art { background: var(--well); color: var(--ink); }
+.window.art .glyph { width: 40%; height: 60%; }
+.plate-btn { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); background: transparent; color: var(--ink); font-weight: 600; }
+.plate-btn:hover:not(:disabled) { background: var(--well); }
+.plate-btn[aria-pressed="true"] { background: var(--lcd); border-color: var(--lcd); color: var(--amber); }
+.play-now { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.play-now h3 { grid-column: 1 / -1; font: 600 13.5px var(--body); }
+.play-now .plate-btn { min-height: 42px; }
+.play-now .exp { grid-column: 1 / -1; }
+.exp { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13.5px; }
+.exp input { flex: 1; min-width: 60px; width: 110px; height: 24px; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+.exp input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--plate-track); }
+.exp input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--plate-track); }
+.exp input::-webkit-slider-thumb { appearance: none; width: 12px; height: 20px; margin-top: -6px; border: 0; border-radius: 4px; background: #17130E; box-shadow: 0 0 0 1px #FFFFFF55; }
+.exp input::-moz-range-thumb { width: 12px; height: 20px; border: 0; border-radius: 4px; background: #17130E; box-shadow: 0 0 0 1px #FFFFFF55; }
+.ctl-label .exp-tag { margin-left: 5px; }
+.plate .ctl .list { width: 100%; max-width: 146px; }
+.plate .ctl .list-value { flex: 1; min-width: 0; }
+
+/* models with many controls: their groups, all open */
+.big { padding: 12px 14px 14px; }
+.big .face-pane:not(.face-exp) { gap: 8px; overflow: auto; container-type: inline-size; }
+.face-live { display: flex; align-items: center; gap: 10px; }
+.group-row { flex: 1 0 118px; display: flex; gap: 8px; }
+.group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 7px 6px 4px; border-radius: 10px; background: var(--well); }
+.plate .group h3 { flex: none; padding-left: 6px; font-size: 14.5px; }
+.group .ctl { padding: 0 1px; }
+.group .ctl-label { font-size: 12.5px; }
+.group .readout { min-width: 30px; padding: 0 4px; font-size: 13px; }
+/* where a control has little width, Exp sits on its knob instead of after its name */
+.group .ctl-label { position: static; }
+.group .exp-tag { position: absolute; top: 18px; right: max(0px, 50% - var(--kn) / 2 - 12px); z-index: 1; margin: 0; padding: 0 4px; font-size: 11px; }
+.group .list { height: 30px; }
+.group .list button { width: 20px; height: 30px; }
+.group .seg button { padding: 0 6px; font-size: 12px; }
+@container (max-width: 990px) { .group-row { flex: none; flex-direction: column; } .group { flex: none; height: 118px; } }  /* a group to a row */
+
+/* the plate is as tall as its controls need, not as the window: they grow with it up to a point */
+.hx-editor { width: 100%; max-width: 1800px; margin-inline: auto; }
+.plate:not(.big) { max-height: max(540px, calc(var(--rows, 2) * 220px + 90px)); }
+.big.plate { max-height: 1100px; }
+/* a tall window: Expression and FLUX under the controls */
+.plate.tall { --row: clamp(172px, 12vh, 236px); flex: none; max-height: none; }
+.tall .face-body { flex: none; row-gap: 26px; }
+.tall:not(.big) .face-body { grid-template-columns: 250px minmax(0, 1fr); }
+.tall .face-pane { --kn-max: 160px; }
+.tall:not(.big) .face-side { grid-row: 1 / 3; }
+.tall:not(.big) .face-pane { grid-column: 2; }
+.tall .ctls { --kn: clamp(38px, min(var(--row) - 66px, (100cqw / var(--c)) - 16px), var(--kn-max)); flex: none; height: calc(var(--r) * var(--row)); }
+.tall .play-now { margin-top: 14px; }
+.tall .window { flex: none; height: 170px; }
+.tall .face-exp { padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); overflow: visible; }
+@container (min-width: 991px) { .big.tall .group-row { flex: none; height: clamp(118px, 10vh, 190px); } }
+.big.tall .group .ctls { --kn: clamp(38px, min(100cqh - 52px, (100cqw / var(--c)) - 16px), var(--kn-max)); flex: 1; height: auto; }
+.tall .ctl-label, .tall .readout { font-size: 15px; }
+@container (max-width: 990px) { .big.tall .group { height: 156px; } }
+@media (max-width: 1699px) {  /* tall and not so wide: Expression and FLUX get the plate's whole width */
+  .tall:not(.big) .face-side { grid-row: auto; }
+  .tall:not(.big) .face-exp { grid-column: 1 / -1; }
+  .tall .ctl-label { font-size: 13.5px; }
+}
+
+/* Expression and FLUX */
+.face-exp:not(.hidden) { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-content: start; overflow: auto; padding-top: 4px; }
+.xp-assign, .xp-flux { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.hx-expr { margin: 4px 0 6px; max-width: 52ch; }
+.hx-xp-row { align-self: stretch; display: grid; grid-template-columns: 104px minmax(0, 1fr) 32px; align-items: center; gap: 14px; min-height: 66px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.hx-pn { font-weight: 600; overflow-wrap: anywhere; }
+.hx-xp-row.changed .hx-pn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 2px 5px; border-radius: 50%; background: var(--ink); }
+.xr { position: relative; min-width: 0; padding: 0 14px; }
+.xr-track { position: relative; height: 8px; margin-top: 8px; border-radius: 4px; background: var(--plate-track); }
+.xr-fill { position: absolute; top: 0; bottom: 0; background: var(--ink); }
+.xr-thumb { position: absolute; top: -8px; width: 24px; height: 24px; margin-left: -12px; border-radius: 6px; touch-action: pan-y; cursor: ew-resize; }
+.xr-thumb::before { content: ""; position: absolute; inset: 2px 6px; border-radius: 4px; background: #17130E; box-shadow: 0 0 0 1.5px #FFFFFF; }
+.xr-thumb[aria-disabled="true"] { cursor: default; }
+.xr-values { position: relative; height: 24px; margin-top: 7px; }
+.xr-values input { position: absolute; top: 0; width: 68px; height: 24px; margin-left: -34px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ink); text-align: center; font-weight: 600; font-size: 13px; }
+.xr-values input:hover:not(:disabled) { background: var(--well); }
+.xr-values input:focus { background: var(--lcd); border-color: var(--lcd); color: var(--lcd-text); outline-offset: 0; }
+.hx-xp-raw { display: flex; gap: 24px; font-weight: 600; }
+.xp-drop { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); }
+.xp-drop:hover { background: var(--well); }
+.xp-add { margin-top: 14px; }
+.fx-ramp { align-self: stretch; margin-top: 14px; }
+.fx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.fx-head h4 { margin: 0; font: 600 14px var(--body); }
+/* named for screen readers; to the eye the place says it: a time above, a curve below */
+.fx-ramp .ctl-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fx-unit .seg { margin: 0; }
+/* a dark window on the plate: light ink inside it */
+.fx-body { --ink: var(--lcd-text); --plate-track: #FFFFFF3D; display: flex; align-items: center; gap: 14px; min-height: 104px; padding: 10px 14px; border-radius: 12px; background: var(--lcd); color: var(--lcd-text); }
+.fx-body :focus-visible { outline-color: var(--amber); }
+.fx-line { flex: 1 1 120px; max-width: 152px; min-width: 60px; height: 76px; }
+.fx-line path { fill: none; stroke: var(--amber); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.fx-set { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.fx-set .ctl { flex-direction: row; flex-wrap: wrap; gap: 0 6px; }
+.fx-set .list { width: 100%; max-width: 170px; margin: 0; background: #FFFFFF1A; }
+.fx-set .list-value { flex: 1; }
+.fx-set .ctl-error { bottom: 100%; }
+.fx-odd { align-self: flex-start; }
+.fx-note { font-weight: 500; }
+
+/* ---------- the model browser ---------- */
+.models { padding: 14px 16px; overflow: auto; }
+.models:focus-visible { outline-offset: -2px; }
+.models h3 { margin: 4px 0 10px; font: 700 15px var(--head); color: var(--soft); }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.mcard { display: flex; align-items: center; min-width: 0; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--card-hi); color: var(--text); text-align: left; cursor: pointer; }
+.mcard:hover { border-color: var(--line-2); }
+.mcard .art { position: relative; flex: none; width: 58px; height: 58px; display: grid; place-items: center; overflow: hidden; background: var(--tint); color: var(--paint-text); }
+.mcard .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mcard .art.logo { background: var(--tint-2); }
+.mcard .art.logo img { position: static; width: 80%; height: auto; object-fit: contain; }
+.mcard .art .glyph { width: 26px; height: 26px; }
+.mcard .txt { min-width: 0; padding: 6px 10px; display: flex; flex-direction: column; gap: 1px; }
+.mcard .nm { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.mcard .bo { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mcard.cur { border-color: var(--paint); }
+.mcard[aria-selected="true"] { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tag.cur { padding: 1px 6px; border-radius: 4px; background: var(--amber-bg); color: var(--amber-ink); }
+.models-none { padding: 24px 8px; color: var(--soft); }
+.detail { padding: 16px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.detail .window { flex: none; height: 190px; }
+.detail .window.art { background: var(--tint); color: var(--paint-text); }
+.detail .btn { flex: none; }
+.detail h3 { font: 700 22px var(--head); }
+.detail .bo { color: var(--soft); }
+.detail dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13.5px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; color: var(--text-2); }
+.detail .note { font-size: 13px; color: var(--muted); }
+
+/* ---------- dialogs and drawers ---------- */
+.hx-preview { color: var(--amber-ink); font-weight: 600; }
+.hx-ids { display: flex; align-items: center; gap: 8px; }
+.hx-ids input { width: 120px; }
+.hx-learned { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
+.credits { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-2); }
+.credits .by { font-size: 12.5px; color: var(--soft); }
+
+/* ---------- with the explanation, and narrower windows ---------- */
+@media (max-width: 1699px) { .with-panel .face-body { grid-template-columns: 196px minmax(0, 1fr); gap: 14px; } .with-panel .big .face-body { grid-template-columns: minmax(0, 1fr); }
+  .with-panel .plate .ctl-label { position: static; }
+  .with-panel .plate .exp-tag { position: absolute; top: 18px; right: max(0px, 50% - var(--kn) / 2 - 12px); z-index: 1; margin: 0; padding: 0 4px; font-size: 11px; }
+}
+@media (max-width: 1180px) {
+  .face-body, .with-panel .face-body { grid-template-columns: 180px minmax(0, 1fr); gap: 14px; }
+  .big .face-body, .with-panel .big .face-body { grid-template-columns: minmax(0, 1fr); }
+  .dialog.with-detail { grid-template-columns: 190px minmax(0, 1fr) 260px; }
+  .plate .ctl-label { font-size: 12.5px; }
+  .plate .ctl .list button { width: 19px; }
+  .plate .ctl .list-value { padding: 0; font-size: 12px; }
+  .plate .ctl-label { position: static; }
+  .plate .exp-tag { position: absolute; top: 18px; right: max(0px, 50% - var(--kn) / 2 - 12px); z-index: 1; margin: 0; padding: 0 4px; font-size: 11px; }
+}
+@media (min-width: 901px) and (min-height: 501px) and (max-width: 1180px) {  /* many controls: they keep their width, and the plate scrolls */
+  .many .face-pane:not(.face-exp) { overflow: auto; }
+  .many .ctls { flex: none; container-type: inline-size; --kn: 52px; }
+  .many .ctl-grid { height: auto; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); grid-template-rows: none; gap: 14px 4px; }
+  .big.many .face-pane:not(.face-exp) .group { height: auto; padding-bottom: 10px; }
+}
+@media (max-width: 900px), (max-height: 500px) {
+  .plate, .hx-editor { flex: none; }
+  .plate:not(.big), .big.plate { max-height: none; }
+  .face-top { flex-wrap: wrap; }
+  .face-live { flex-wrap: wrap; }
+  .plate .face-body, .with-panel .plate .face-body { grid-template-columns: minmax(0, 1fr); }
+  .face-side { display: contents; }
+  .plate .window { height: 104px; }
+  .plate-btn { min-height: 44px; }
+  .plate .face-body { flex: none; grid-auto-rows: max-content; }  /* as high as its controls: nothing ends up under Play it now */
+  .plate .face-pane { min-height: max-content; }
+  .play-now { order: 9; }
+  .face-pane:not(.face-exp) .ctls { container-type: inline-size; --kn: clamp(38px, 22cqw - 16px, 76px); flex: none; }
+  .face-pane .ctl-grid { height: auto; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-template-rows: none; gap: 14px 4px; }
+  .big .face-pane:not(.face-exp) .group { height: auto; padding-bottom: 10px; }
+  .face-exp:not(.hidden) { grid-template-columns: minmax(0, 1fr); }
+  .detail { max-height: 40vh; border-left: 0; }
+}
+/* a phone on its side: the controls come first, without the picture */
+@media (max-height: 500px) and (min-width: 560px) {
+  .plate .face-side .window, .plate .face-id { display: none; }
+  .plate { padding-block: 8px; }
+}

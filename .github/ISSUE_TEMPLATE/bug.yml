@@ -1,0 +1,43 @@
+name: Something is wrong
+description: Sweetspot did something it shouldn't, or didn't do what it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **don't attach** makers' factory patches, whole backups or serial numbers. Describe a patch instead, or make a new one that shows the problem.
+  - type: dropdown
+    id: pedal
+    attributes:
+      label: Pedal
+      options: ["Zoom MS-50G+", "Line 6 HX One", "Another one", "None (simulated or not connected)"]
+    validations: {required: true}
+  - type: input
+    id: firmware
+    attributes: {label: "Firmware", placeholder: "1.40"}
+    validations: {required: true}
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options: ["Website", "Command line", "Local app (sweetspot ui)"]
+    validations: {required: true}
+  - type: input
+    id: browser
+    attributes: {label: "Browser and version", placeholder: "Firefox 146, or: not used"}
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes: {label: "System", placeholder: "Fedora 44, Windows 11, macOS 26, Android 16"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps, one by one, and the exact text of any message.
+    validations: {required: true}
+  - type: textarea
+    id: state
+    attributes:
+      label: Is anything on the pedal wrong now?
+      description: If a patch or preset was lost or changed, keep your backup folder or browser data until this is solved.

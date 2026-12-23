@@ -1,0 +1,45 @@
+[project]
+name = "sweetspot-midi"
+version = "0.1.0"
+description = "Sweetspot MIDI: manage the sounds of MIDI devices (Zoom MS-50G+, Line 6 HX One)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY.md", "src/sweetspot/data/THIRD_PARTY_LICENSE.zoom-explorer",
+                 "src/sweetspot/web/static/fonts/*-LICENSE.txt", "third_party/helixgen-core/*/LICENSE"]
+authors = [
+    { name = "onemorepereira" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mido==1.3.3",
+    "python-rtmidi==1.5.8",
+    "websockets==17.4",
+]
+
+[project.scripts]
+sweetspot = "sweetspot.cli:main"
+
+[tool.pytest.ini_options]
+markers = ["device: needs a real MS-50G+ connected (set SWEETSPOT_DEVICE=1)"]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "sweetspot"
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

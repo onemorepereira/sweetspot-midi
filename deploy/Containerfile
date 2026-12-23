@@ -1,0 +1,11 @@
+# Sweetspot static image. SITE is the folder to serve.
+FROM docker.io/nginxinc/nginx-unprivileged:1.30.4-alpine@sha256:818289cf4421ec7922367dea4ffd3eb6861bc4a713a9f8f0e21fe11e0133390c
+ARG SITE=web
+USER root
+RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/*
+COPY deploy/nginx.conf /etc/nginx/nginx.conf
+COPY ${SITE}/ /usr/share/nginx/html/
+USER 101
+EXPOSE 8080
+# Bypass docker-entrypoint.sh: it writes to /etc/nginx/conf.d, which fails on a read-only root filesystem.
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

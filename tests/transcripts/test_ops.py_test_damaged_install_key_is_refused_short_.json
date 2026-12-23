@@ -1,0 +1,1 @@
+{"events":[{"kind":"patch","t":0.0,"target":"sweetspot.ops.time.sleep","value":"<fn>"},{"key":"SWEETSPOT_ORIGIN_KEY","kind":"patch_item","t":0.0,"table":"os.environ","value":"<tmp>/bad.key"}],"test":"tests/test_ops.py::test_damaged_install_key_is_refused[short]"}

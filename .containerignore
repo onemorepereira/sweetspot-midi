@@ -1,0 +1,6 @@
+*
+!deploy/nginx.conf
+!web/**
+**/.DS_Store
+**/*~
+**/*.swp

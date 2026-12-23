@@ -1,0 +1,297 @@
+# HX One owner's manual Rev F (firmware 3.83), "Effects Models - Reference Tables", pp. 13-18.
+# Source: https://line6.com/data/6/0a0004220039697155cf001b7/application/pdf/HX%20One%20Owner's%20Manual%20-%20English%20.pdf
+# Extracted 2026-12-20 with pdftotext -layout, one column at a time, then hand-checked against the PDF.
+# Format: one model per line, Model<TAB>Based On. Lines starting with '#' are comments or section headers
+# (category, HX or Legacy). Footnote marks (*, †, ‡) and '(mono)' are dropped from names.
+# Two names appear twice, as different models: Ping Pong and Sweep Echo (HX and Legacy Delay).
+# The Looper table (Model / Max. Loop Length) is not a Based-On table and is not listed.
+# Distortion — HX models
+Kinky Boost	Xotic® EP Booster
+Deranged Master	Dallas Rangemaster Treble Booster
+Minotaur	Klon® Centaur
+Teemah!	Paul Cochrane Timmy® Overdrive
+Heir Apparent	Analogman Prince of Tone
+Tone Sovereign	Analogman King of Tone
+Alpaca Rogue	Way Huge® Red Llama (modded)
+Compulsive Drive	Fulltone® OCD
+Dhyana Drive	Hermida Zendrive
+Horizon Drive	Horizon Precision Drive
+Valve Driver	Chandler Tube Driver
+Top Secret OD	DOD® OD-250
+Prize Drive	Nobels® ODR-1(bc)
+Scream 808	Ibanez® TS808 Tube Screamer®
+Pillars	Earthquaker Devices® Plumes
+Hedgehog D9	MAXON® SD9 Sonic Distortion
+Stupor OD	BOSS® SD-1 Overdrive
+Deez One Vintage	BOSS DS-1 Distortion (Made-in-Japan)
+Deez One Mod	BOSS DS-1 Distortion (Keeley modded)
+Ratatoullie Dist	Pro Co RAT (with LM308 opamp)
+Vermin Dist	Pro Co RAT
+Vital Dist	Earthquaker Devices Life - Octave/Distortion circuit
+Vital Boost	Earthquaker Devices Life - Boost circuit
+KWB	Benadrian Kowloon Walled Bunny Distortion
+Legendary Drive	Carvin® VLD1 Legacy Drive (hi gain channel)
+Swedish Chainsaw	BOSS HM-2 Heavy Metal Distortion (MIJ)
+Arbitrator Fuzz	Arbiter® Fuzz Face®
+Pocket Fuzz	Jordan Boss Tone Fuzz
+Bighorn Fuzz	‘73 Electro-Harmonix® Ram’s Head Big Muff Pi
+Triangle Fuzz	Electro-Harmonix Big Muff Pi
+Dark Dove Fuzz	Electro-Harmonix Russian Big Muff Pi
+Ballistic Fuzz	Euthymia ICBM Fuzz
+Industrial Fuzz	Z.Vex Fuzz Factory
+Tycoctavia Fuzz	Tycobrahe® Octavia
+Wringer Fuzz	Garbage’s modded BOSS FZ-2
+Thrifter Fuzz	Line 6 Original
+Xenomorph Fuzz	Subdecay Harmonic Antagonizer
+Megaphone	Megaphone
+Bitcrusher	Line 6 Original
+Ampeg Scrambler	Ampeg® Scrambler Bass Overdrive
+ZeroAmp Bass DI	Tech 21® SansAmp Bass Driver DI V1
+Regal Bass DI	Noble Preamp Bass DI
+Obsidian 7000	Darkglass® Electronics Microtubes® B7K Ultra
+Clawthorn Drive	Wounded Paw Battering Ram
+# Distortion — Legacy models
+Tube Drive	Chandler Tube Driver
+Screamer	Ibanez Tube Screamer
+Overdrive	DOD Overdrive/Preamp 250
+Classic Dist	Pro Co RAT
+Heavy Dist	BOSS Metal Zone
+Colordrive	Colorsound® Overdriver
+Buzz Saw	Maestro® Fuzz Tone
+Facial Fuzz	Arbiter Fuzz Face
+Jumbo Fuzz	Vox® Tone Bender
+Fuzz Pi	Electro-Harmonix Big Muff Pi
+Jet Fuzz	Roland® Jet Phaser
+L6 Drive	Colorsound Overdriver (modded)
+L6 Distortion	Line 6 Original
+Sub Oct Fuzz	PAiA Roctave Divider
+Octave Fuzz	Tycobrahe Octavia
+Bronze Master	Maestro Bass Brassmaster
+Killer Z	BOSS Metal Zone MT-2
+# Dynamics — HX models
+Deluxe Comp	Line 6 Original
+Red Squeeze	MXR Dyna Comp
+Kinky Comp	Xotic SP Compressor
+Ampeg Opto Comp	Ampeg Opto Comp compressor
+Rochester Comp	Ashly® CLX-52 (in conjunction w/ B. Sheehan)
+LA Studio Comp	Teletronix® LA-2A®
+3-Band Comp	Line 6 Original
+Noise Gate	Line 6 Original
+Hard Gate	Line 6 Original
+Horizon Gate	Horizon Precision Drive - Gate Circuit
+Autoswell	Line 6 Original
+Feedbacker	Line 6 Original, Feedback Generator
+# Dynamics — Legacy models
+Tube Comp	Teletronix LA-2A
+Red Comp	MXR Dyna Comp
+Blue Comp	BOSS CS-1
+Blue Comp Treb	BOSS CS-1 (Treble switch on)
+Vetta Comp	Line 6 Original
+Vetta Juice	Line 6 Original
+Boost Comp	MXR Micro Amp
+# Dynamics — HX models
+Volume Pedal	Line 6 Original
+Pan	Line 6 Original (stereo only)
+Gain	Line 6 Original
+Stereo Width	Line 6 Original (stereo only)
+Stereo Imager	Line 6 Original (stereo only)
+# EQ — HX models
+Simple EQ	Line 6 Original
+Low and High Cut	Line 6 Original
+Low/High Shelf	Line 6 Original
+Parametric	Line 6 Original
+Tilt	Line 6 Original
+10 Band Graphic	MXR 10-Band Graphic EQ
+Cali Q Graphic	MESA/Boogie Mark IV Graphic EQ
+Acoustic Sim	Line 6 Original
+# Modulation — HX models
+Optical Trem	Fender® optical tremolo circuit
+60s Bias Trem	Vox AC-15 Tremolo
+Tremolo/Autopan	BOSS PN-2
+Harmonic Tremolo	Line 6 Original
+Bleat Chop Trem	Lightfoot Labs Goatkeeper
+Script Mod Phase	MXR Phase 90
+Pebble Phaser	Electro-Harmonix Small Stone
+Ubiquitous Vibe	Shin-ei Uni-Vibe®
+FlexoVibe	Line 6 Original
+Deluxe Phaser	Line 6 Original
+Gray Flanger	MXR 117 Flanger
+Harmonic Flanger	A/DA Flanger
+Courtesan Flange	Electro-Harmonix Deluxe EM
+Dynamix Flanger	Line 6 Original
+Chorus	Line 6 Original
+70s Chorus	BOSS CE-1
+PlastiChorus	Modded Arion SCH-Z chorus
+Ampeg Liquifier Chorus	Ampeg Liquifier Chorus
+Trinity Chorus	Dytronics® Tri-Stereo Chorus
+4-Voice Chorus	Line 6 Original
+Bubble Vibrato	BOSS VB-2 Vibrato
+Vibe Rotary	Fender Vibratone
+122 Rotary	Leslie® 122
+145 Rotary	Leslie 145
+Triple Rotary	Yamaha® RA-200
+Retro Reel	Line 6 Original
+Double Take	Line 6 Original
+AM Ring Mod	Line 6 Original
+Pitch Ring Mod	Line 6 Original
+Poly Detune	Line 6 Original
+# Modulation — Legacy models
+Pattern Tremolo	Line 6 Original
+Panner	Line 6 Original
+Bias Tremolo	1960 Vox AC-15 Tremolo
+Opto Tremolo	1964 Fender Deluxe Reverb®
+Script Phase	MXR Phase 90 (script logo version)
+Panned Phaser	Ibanez Flying Pan
+Barberpole	Line 6 Original
+Dual Phaser	Mu-Tron® Bi-Phase
+U-Vibe	Shin-ei Uni-Vibe
+Phaser	MXR Phase 90
+Pitch Vibrato	BOSS VB-2
+Dimension	Roland Dimension D
+Analog Chorus	BOSS CE-1
+Tri Chorus	Dytronics Tri-Stereo Chorus
+Analog Flanger	MXR Flanger
+Jet Flanger	A/DA Flanger
+AC Flanger	MXR Flanger
+80A Flanger	A/DA Flanger
+Frequency Shift	Line 6 Original
+Ring Modulator	Line 6 Original
+Rotary Drum	Fender Vibratone
+Rotary Drum/Horn	Leslie 145
+Tape Eater	Line 6 Original
+Warble-Matic	Line 6 Original
+Random S&H	Line 6 Original
+Sweeper	Line 6 Original
+# Delay — HX models
+Simple Delay	Line 6 Original
+Mod/Chorus Echo	Line 6 Original
+Dual Delay	Line 6 Original
+Multitap 4	Line 6 Original
+Multitap 6	Line 6 Original
+Ping Pong	Line 6 Original
+Sweep Echo	Line 6 Original
+Ducked Delay	TC Electronic® 2290
+Reverse Delay	Line 6 Original
+Vintage Digital	Line 6 Original
+Vintage Swell	Line 6 Original
+Pitch Echo	Line 6 Original
+Transistor Tape	Maestro Echoplex® EP-3
+Cosmos Echo	Roland RE-201 Space Echo®
+Harmony Delay	Line 6 Original
+Bucket Brigade	BOSS DM-2
+Adriatic Delay	BOSS DM-2 w/ Adrian Mod
+Adriatic Swell	Line 6 Original
+Elephant Man	Electro-Harmonix Deluxe Memory Man
+Multi Pass	Line 6 Original
+Heliosphere	Line 6 Original
+Glitch Delay	Line 6 Original
+Euclidean Delay	Line 6 Original
+ADT	Line 6 Original
+Crisscross	Line 6 Original
+Tesselator	Line 6 Original
+Ratchet	Line 6 Original
+Poly Sustain	Line 6 Original
+# Delay — Legacy models
+Ping Pong	TC Electronic 2290
+Dynamic	TC Electronic 2290
+Stereo	Line 6 Original
+Digital	Line 6 Original
+Dig w/Mod	Line 6 Original
+Reverse	Line 6 Original
+Lo Res	Line 6 Original
+Tube Echo	Maestro Echoplex EP-1
+Tape Echo	Maestro Echoplex EP-3
+Sweep Echo	Line 6 Original
+Echo Platter	Binson® EchoRec®
+Analog Echo	BOSS DM-2
+Analog w/Mod	Electro-Harmonix Deluxe Memory Man
+Auto-Volume Echo	Line 6 Original
+Multi-Head	Roland RE-101 Space Echo
+Bubble Echo	Line 6 Original
+Phaze Eko	Line 6 Original
+# Reverb — HX models
+Dynamic Hall	Line 6 Original
+Dynamic Plate	Line 6 Original
+Dynamic Room	Line 6 Original
+Dynamic Ambience	Line 6 Original
+Dynamic Bloom	Line 6 Original
+Shimmer	Line 6 Original
+Hot Springs	Line 6 Original
+Nonlinear	Line 6 Original
+Glitz	Line 6 Original
+Ganymede	Line 6 Original
+Searchlights	Line 6 Original
+Plateaux	Line 6 Original
+Double Tank	Line 6 Original
+# Reverb — Legacy models
+Plate	Line 6 Original
+Room	Line 6 Original
+Chamber	Line 6 Original
+Hall	Line 6 Original
+Echo	Line 6 Original
+Tile	Line 6 Original
+Cave	Line 6 Original
+Ducking	Line 6 Original
+Octo	Line 6 Original
+‘63 Spring	Line 6 Original
+Spring	Line 6 Original
+Particle Verb	Line 6 Original
+# Pitch/Synth — HX models
+Pitch Wham	Digitech Whammy®
+Twin Harmony	Eventide® H3000
+Simple Pitch	Line 6 Original
+Dual Pitch	Line 6 Original
+Boctaver	Boss OC-2 Octaver
+3 OSC Synth	Line 6 Original
+3 Note Generator	Line 6 Original
+4 OSC Generator	Line 6 Original
+Poly Pitch	Line 6 Original
+Poly Wham	Line 6 Original
+Poly Capo	Line 6 Original
+12 String	Line 6 Original
+# Pitch/Synth — Legacy models
+Bass Octaver	EBS® OctaBass
+Smart Harmony	Eventide H3000
+Octi Synth	Line 6 Original
+Synth O Matic	Line 6 Original
+Attack Synth	Korg® X911 Guitar Synth
+Synth String	Roland GR700 Guitar Synth
+Growler	Line 6 Original
+Buzz Wave	Line 6 Original
+Rez Synth	Line 6 Original
+Seismik Synth	Line 6 Original
+Analog Synth	Line 6 Original
+Synth Lead	Line 6 Original
+String Theory	Line 6 Original
+Synth FX	Line 6 Original
+Saturn 5 Ring Mod	Line 6 Original
+Synth Harmony	Line 6 Original
+Double Bass	Line 6 Original
+# Wah/FLT — HX models
+UK Wah 846	Vox V846
+Teardrop 310	Dunlop® Cry Baby® Wah Fasel model 310
+Fassel	Dunlop Cry Baby Super Wah
+Weeper	Arbiter Cry Baby Wah
+Chrome	Vox V847 Wah
+Chrome Custom	Modded Vox V847 Wah
+Throaty	RMC® Real McCoy Wah
+Vetta Wah	Line 6 Original
+Colorful	Colorsound Wah-fuzz
+Conductor	Maestro Boomerang Wah
+Teardrop Bass Q	Modified Dunlop 105Q
+Mutant Filter	Musitronics Mu-Tron III
+Mystery Filter	Korg A3
+Autofilter	Line 6 Original
+Asheville Pattrn	Moog® Moogerfooger® MF-105M MuRF Filter
+# Wah/FLT — Legacy models
+Voice Box	Line 6 Original
+V Tron	Musitronics® Mu-Tron III
+Q Filter	Line 6 Original
+Seeker	Z Vex Seek Wah
+Obi Wah	Oberheim® voltage-controlled S&H filter
+Tron Up	Musitronics Mu-Tron III (up position)
+Tron Down	Musitronics Mu-Tron III (down position)
+Throbber	Electrix® Filter Factory
+Slow Filter	Line 6 Original
+Spin Cycle	Craig Anderton’s Wah/Anti-Wah
+Comet Trails	Line 6 Original

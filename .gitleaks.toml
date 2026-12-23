@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+# Names of effects and parameters ("Harmony_key_…") that look like an API key to the scanner.
+[[allowlists]]
+description = "HX One effect names"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)src/sweetspot/data/hxone_models\.json$''', '''(^|/)web/data/hxone_models\.json$''', '''(^|/)third_party/helixgen-core/[0-9a-f]+/_param_ui\.json$''']

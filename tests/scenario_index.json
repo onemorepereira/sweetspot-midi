@@ -1,0 +1,1916 @@
+{
+ "test_device.py::test_change_not_applied_raises": {
+  "scenarios": [
+   "test_device.py_test_change_not_applied_raises.json"
+  ]
+ },
+ "test_device.py::test_changed_value_acked": {
+  "scenarios": [
+   "test_device.py_test_changed_value_acked.json"
+  ]
+ },
+ "test_device.py::test_exclusive_lock": {
+  "scenarios": [
+   "test_device.py_test_exclusive_lock.json"
+  ]
+ },
+ "test_device.py::test_identity_and_info": {
+  "scenarios": [
+   "test_device.py_test_identity_and_info.json"
+  ]
+ },
+ "test_device.py::test_location_ignores_stray_program_change_before_bank": {
+  "scenarios": [
+   "test_device.py_test_location_ignores_stray_program_change_before_bank.json"
+  ]
+ },
+ "test_device.py::test_lost_echo_verified_from_edit_buffer": {
+  "scenarios": [
+   "test_device.py_test_lost_echo_verified_from_edit_buffer.json"
+  ]
+ },
+ "test_device.py::test_poll_events_keeps_traffic_set_aside_by_requests": {
+  "scenarios": [
+   "test_device.py_test_poll_events_keeps_traffic_set_aside_by_requests.json"
+  ]
+ },
+ "test_device.py::test_port_present_follows_the_os_port_list": {
+  "faults": [
+   "mido.get_input_names"
+  ],
+  "scenarios": [
+   "test_device.py_test_port_present_follows_the_os_port_list.json"
+  ]
+ },
+ "test_device.py::test_read_slot_matches_echo_and_rejects_error": {
+  "scenarios": [
+   "test_device.py_test_read_slot_matches_echo_and_rejects_error.json"
+  ]
+ },
+ "test_device.py::test_request_during_events_keeps_queued_events": {
+  "scenarios": [
+   "test_device.py_test_request_during_events_keeps_queued_events.json"
+  ]
+ },
+ "test_device.py::test_select_sends_bank_and_program": {
+  "scenarios": [
+   "test_device.py_test_select_sends_bank_and_program.json"
+  ]
+ },
+ "test_device.py::test_send_path_refuses_destructive": {
+  "scenarios": [
+   "test_device.py_test_send_path_refuses_destructive_90_40_7F_.json",
+   "test_device.py_test_send_path_refuses_destructive_B0_00_01_.json",
+   "test_device.py_test_send_path_refuses_destructive_B0_07_64_.json",
+   "test_device.py_test_send_path_refuses_destructive_B0_20_0A_.json",
+   "test_device.py_test_send_path_refuses_destructive_C1_00_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_41_10_42_12_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_01_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_04_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_46_00_00_00_00_0A_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_46_00_00_0A_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_51_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_60_05_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_00_02_00_00_01_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_00_15_00_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_06_02_00_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_64_01_00_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_64_09_0B_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_64_0F_02_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_64_11_00_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_20_00_64_6E_00_00_00_00_00_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_42_F7_.json",
+   "test_device.py_test_send_path_refuses_destructive_F0_52_00_6E_64_47_F7_.json"
+  ]
+ },
+ "test_device.py::test_set_setting_ack_of_wrong_length_is_a_mismatch": {
+  "scenarios": [
+   "test_device.py_test_set_setting_ack_of_wrong_length_is_a_mismatch.json"
+  ]
+ },
+ "test_device.py::test_set_setting_ack_with_high_bytes_is_a_mismatch": {
+  "scenarios": [
+   "test_device.py_test_set_setting_ack_with_high_bytes_is_a_mismatch.json"
+  ]
+ },
+ "test_device.py::test_set_setting_keeps_ack_in_arrival_order_when_events_held": {
+  "scenarios": [
+   "test_device.py_test_set_setting_keeps_ack_in_arrival_order_when_events_held.json"
+  ]
+ },
+ "test_device.py::test_set_setting_mismatch_still_reaches_the_event_stream": {
+  "scenarios": [
+   "test_device.py_test_set_setting_mismatch_still_reaches_the_event_stream.json"
+  ]
+ },
+ "test_device.py::test_set_setting_refuses_unproven_ids_and_ranges": {
+  "scenarios": [
+   "test_device.py_test_set_setting_refuses_unproven_ids_and_ranges.json"
+  ]
+ },
+ "test_device.py::test_set_setting_waits_for_the_pedals_ack": {
+  "scenarios": [
+   "test_device.py_test_set_setting_waits_for_the_pedals_ack.json"
+  ]
+ },
+ "test_device.py::test_set_setting_without_ack_or_with_wrong_value_raises": {
+  "scenarios": [
+   "test_device.py_test_set_setting_without_ack_or_with_wrong_value_raises.json"
+  ]
+ },
+ "test_device.py::test_stale_input_does_not_satisfy_request": {
+  "scenarios": [
+   "test_device.py_test_stale_input_does_not_satisfy_request.json"
+  ]
+ },
+ "test_device.py::test_tempo_accepts_pedal_notification_as_ack": {
+  "scenarios": [
+   "test_device.py_test_tempo_accepts_pedal_notification_as_ack.json"
+  ]
+ },
+ "test_device.py::test_timeout_uses_injected_clock": {
+  "scenarios": [
+   "test_device.py_test_timeout_uses_injected_clock.json"
+  ]
+ },
+ "test_device.py::test_tuner_and_param_bytes": {
+  "scenarios": [
+   "test_device.py_test_tuner_and_param_bytes.json"
+  ]
+ },
+ "test_device.py::test_unchanged_value_is_not_sent_and_succeeds_fast": {
+  "scenarios": [
+   "test_device.py_test_unchanged_value_is_not_sent_and_succeeds_fast.json"
+  ]
+ },
+ "test_device.py::test_write_slot_ack_variants": {
+  "scenarios": [
+   "test_device.py_test_write_slot_ack_variants.json"
+  ]
+ },
+ "test_hx_cli.py::test_a_cut_message_after_a_write_exits_5_with_the_backup_path": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_cut_message_before_any_write_exits_4": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_cut_message_during_the_reload_leaves_the_write_a_success": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_failed_read_after_a_finished_write_still_exits_0": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_failed_reload_still_exits_0_and_says_what_to_do": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_failed_second_write_names_the_first_preset_to_select": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_hidden_parameter_is_not_shown_and_the_others_keep_their_numbers": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_a_write_to_the_current_preset_reloads_it": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_backup_export_import": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_backup_to_a_given_dir": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_bad_slot_is_usage": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_copy_and_swap": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_ctrl_c_during_the_safety_backup_writes_nothing": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_ctrl_c_stops_after_the_current_read_back": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_exp_assigns_shows_and_unassigns": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_exp_is_refused_until_verified": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_exp_one_bound_keeps_the_other_and_labels": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_exp_refusals_write_nothing": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_export_refuses_a_safety_backup": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_flux_is_a_safe_write_with_its_refusals": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_flux_refusals_never_open_the_pedal": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_flux_sets_what_is_given_and_keeps_the_rest": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_guard_refusal_exits_70": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_imported_file_with_a_bad_record_restores_the_rest": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_info": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_interrupted_before_any_write_says_so": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_learn_and_models_export_import": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_learned_models_that_cannot_be_saved_after_a_write_exit_5": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_list": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_mismatch_exits_5_with_the_backup_path": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_model_change": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_model_change_is_refused_until_verified": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_model_change_refusals_write_nothing": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_no_pedal_exits_3": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_not_an_hx_one_exits_3": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_port_flag_is_passed": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_protocol_error_exits_4": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_restore_needs_flags_and_names_them": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_restore_to_another_slot": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_second_ctrl_c_exits_at_once": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_select": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_set_accepts_units_and_refuses_ambiguous_names": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_set_and_rename": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_set_on_an_unknown_model_is_refused": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_set_refuses_bad_values": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_show_known_and_unknown_models": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_show_prints_odd_flux_values_raw": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_show_prints_the_flux_settings": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_show_uses_human_names_and_the_pedals_units": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_show_without_assignments_and_unknown_models": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_stale_needs_overwrite": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_swap_failing_second_write_exits_5": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_the_put_back_command_names_the_port_the_owner_chose": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_the_put_back_command_puts_back_every_preset_the_job_changed": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_the_put_back_command_works_on_the_current_preset": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_the_put_back_command_works_on_untested_firmware_and_for_the_settings": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_cli.py::test_untested_firmware_needs_its_flag": {
+  "na": "cli-only",
+  "why": "the sweetspot hxone command line; the browser has no CLI"
+ },
+ "test_hx_gates.py::test_g1_unknown_firmware_refused": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g1_unknown_firmware_refused.json"
+  ]
+ },
+ "test_hx_gates.py::test_g1_untested_firmware_refused_unless_allowed": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g1_untested_firmware_refused_unless_allowed.json"
+  ]
+ },
+ "test_hx_gates.py::test_g2_globals_must_be_284_bytes_ending_in_zero": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g2_globals_must_be_284_bytes_ending_in_zero.json"
+  ]
+ },
+ "test_hx_gates.py::test_g2_invalid_records_are_skipped_and_listed": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g2_invalid_records_are_skipped_and_listed.json"
+  ]
+ },
+ "test_hx_gates.py::test_g3_globals_source": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g3_globals_source_source0-True_.json",
+   "hx/test_hx_gates.py_test_g3_globals_source_source1-False_.json",
+   "hx/test_hx_gates.py_test_g3_globals_source_source2-False_.json",
+   "hx/test_hx_gates.py_test_g3_globals_source_source3-False_.json",
+   "hx/test_hx_gates.py_test_g3_globals_source_source4-False_.json"
+  ]
+ },
+ "test_hx_gates.py::test_g4_unsaved_edits_on_a_slot_in_the_job": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_g4_unsaved_edits_on_a_slot_in_the_job.json"
+  ]
+ },
+ "test_hx_gates.py::test_gates_run_in_order": {
+  "scenarios": [
+   "hx/test_hx_gates.py_test_gates_run_in_order.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_cancel_before_the_first_write_writes_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_cancel_before_the_first_write_writes_nothing_0_.json",
+   "hx/test_hx_scenarios.py_test_a_cancel_before_the_first_write_writes_nothing_3_.json",
+   "hx/test_hx_scenarios.py_test_a_cancel_before_the_first_write_writes_nothing_6_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_cancelled_job_reloads_only_what_it_wrote": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_cancelled_job_reloads_only_what_it_wrote_1-selects0_.json",
+   "hx/test_hx_scenarios.py_test_a_cancelled_job_reloads_only_what_it_wrote_3-selects1_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_change_to_another_preset_of_the_job_reloads_that_one": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_change_to_another_preset_of_the_job_reloads_that_one.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_failed_query_does_not_claim_to_know_the_current_preset": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_failed_query_does_not_claim_to_know_the_current_preset_copy-it_.json",
+   "hx/test_hx_scenarios.py_test_a_failed_query_does_not_claim_to_know_the_current_preset_swap-one_of_the_presets_written_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_failed_reload_leaves_the_write_a_success": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_failed_reload_leaves_the_write_a_success_drop_reply-select_0_.json",
+   "hx/test_hx_scenarios.py_test_a_failed_reload_leaves_the_write_a_success_drop_reply-state_.json",
+   "hx/test_hx_scenarios.py_test_a_failed_reload_leaves_the_write_a_success_malformed_flags-select_0_.json",
+   "hx/test_hx_scenarios.py_test_a_failed_reload_leaves_the_write_a_success_unplug-select_0_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_failed_reload_names_the_preset_of_a_longer_job": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_failed_reload_names_the_preset_of_a_longer_job.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_full_restore_selects_once_at_the_end": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_full_restore_selects_once_at_the_end.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_job_that_does_not_write_the_current_preset_selects_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_job_that_does_not_write_the_current_preset_selects_nothing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_lost_reply_leaves_a_gap_in_the_pedals_counter": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_lost_reply_leaves_a_gap_in_the_pedals_counter.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_mismatch_reloads_a_current_preset_already_verified": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_mismatch_reloads_a_current_preset_already_verified_20-selects0_.json",
+   "hx/test_hx_scenarios.py_test_a_mismatch_reloads_a_current_preset_already_verified_21-selects1_.json",
+   "hx/test_hx_scenarios.py_test_a_mismatch_reloads_a_current_preset_already_verified_22-selects2_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_preset_change_on_the_pedal_during_the_job_is_respected": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_preset_change_on_the_pedal_during_the_job_is_respected.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_a_settings_only_restore_asks_and_selects_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_a_settings_only_restore_asks_and_selects_nothing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_after_a_missing_ack_nothing_more_is_sent": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_after_a_missing_ack_nothing_more_is_sent_0-None_.json",
+   "hx/test_hx_scenarios.py_test_after_a_missing_ack_nothing_more_is_sent_15-Select_015_on_the_pedal_to_hear_the_change._.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_another_programs_reply_during_the_read_back_is_state_unknown": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_another_programs_reply_during_the_read_back_is_state_unknown.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_another_programs_reply_never_becomes_the_safety_backup": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_another_programs_reply_never_becomes_the_safety_backup_0_.json",
+   "hx/test_hx_scenarios.py_test_another_programs_reply_never_becomes_the_safety_backup_20_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_another_programs_reply_never_ends_up_in_a_full_backup": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_another_programs_reply_never_ends_up_in_a_full_backup_0_.json",
+   "hx/test_hx_scenarios.py_test_another_programs_reply_never_ends_up_in_a_full_backup_20_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_backup_can_be_cancelled_before_storing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_backup_can_be_cancelled_before_storing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_backup_keeps_and_names_invalid_records": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_backup_keeps_and_names_invalid_records.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_change_model_on_a_stale_editor_needs_overwrite": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_change_model_on_a_stale_editor_needs_overwrite.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_change_model_refusals_send_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_change_model_refusals_send_nothing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_change_model_resets_the_flux_settings": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_change_model_resets_the_flux_settings.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_change_model_shrinks_the_list": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_change_model_shrinks_the_list.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_change_model_writes_the_pedals_body": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_change_model_writes_the_pedals_body.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_copy_includes_the_name": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_copy_includes_the_name.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_copy_match_writes_and_verifies_with_a_safety_backup": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_copy_match_writes_and_verifies_with_a_safety_backup.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_changes_only_the_allowed_bytes": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_changes_only_the_allowed_bytes.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_flux_keeps_the_gates": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_flux_keeps_the_gates.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_flux_refusals_send_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_flux_refusals_send_nothing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_flux_with_values_and_expression_is_one_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_flux_with_values_and_expression_is_one_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_flux_writes_only_its_bytes_through_the_safe_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_flux_writes_only_its_bytes_through_the_safe_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_edit_with_expression_is_one_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_edit_with_expression_is_one_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_every_job_reloads_the_current_preset": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_copy_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_exp_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_flux_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_model_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_rename_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_restore_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_set_.json",
+   "hx/test_hx_scenarios.py_test_every_job_reloads_the_current_preset_swap_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_full_backup_is_the_owners_file_byte_for_byte": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_full_backup_is_the_owners_file_byte_for_byte.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_full_restore_with_globals_in_budget": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_full_restore_with_globals_in_budget.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_mismatch_stops_with_state_unknown": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_mismatch_stops_with_state_unknown.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_missing_ack_is_state_unknown": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_missing_ack_is_state_unknown.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_no_store_refuses_before_any_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_no_store_refuses_before_any_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_nothing_is_selected_once_the_port_is_gone": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_nothing_is_selected_once_the_port_is_gone.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_odd_stored_flux_values_are_kept_by_other_saves": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_odd_stored_flux_values_are_kept_by_other_saves.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_reading_for_the_backup_fails_before_any_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_reading_for_the_backup_fails_before_any_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_reads_learn_unknown_pairs": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_reads_learn_unknown_pairs.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_rename": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_rename.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_cancel_stops_after_the_current_read_back": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_cancel_stops_after_the_current_read_back.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_from_a_safety_backup": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_from_a_safety_backup.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_missing_ack_partway": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_missing_ack_partway.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_one_preset_to_another_slot": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_one_preset_to_another_slot.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_previous_contents_is_a_write_job_of_the_safety_backup": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_previous_contents_is_a_write_job_of_the_safety_backup.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_restore_skips_invalid_records_and_writes_the_rest": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_restore_skips_invalid_records_and_writes_the_rest.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_select": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_select.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_set_expression_assigns_speed_as_the_s2_write": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_set_expression_assigns_speed_as_the_s2_write.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_set_expression_refusals_send_nothing": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_set_expression_refusals_send_nothing.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_set_expression_several_and_unassign": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_set_expression_several_and_unassign.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_stale_editor_needs_overwrite": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_stale_editor_needs_overwrite.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_swap": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_swap.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_swap_second_write_fails": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_swap_second_write_fails.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_the_gate_asks_about_the_preset_now_current_on_the_pedal": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_the_gate_asks_about_the_preset_now_current_on_the_pedal.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_the_read_back_compares_every_byte_written": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_the_read_back_compares_every_byte_written_0_.json",
+   "hx/test_hx_scenarios.py_test_the_read_back_compares_every_byte_written_1412_.json",
+   "hx/test_hx_scenarios.py_test_the_read_back_compares_every_byte_written_1427_.json",
+   "hx/test_hx_scenarios.py_test_the_read_back_compares_every_byte_written_1438_.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_two_saves_in_a_row_each_ask_and_each_reload": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_two_saves_in_a_row_each_ask_and_each_reload.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_unknown_unsaved_state_is_asked_too": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_unknown_unsaved_state_is_asked_too.json"
+  ]
+ },
+ "test_hx_scenarios.py::test_unsaved_edits_are_asked_once_before_anything_is_sent": {
+  "scenarios": [
+   "hx/test_hx_scenarios.py_test_unsaved_edits_are_asked_once_before_anything_is_sent.json"
+  ]
+ },
+ "test_hx_session.py::test_a_gap_in_the_pedals_counter_fails_the_read": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_gap_in_the_pedals_counter_fails_the_read.json"
+  ]
+ },
+ "test_hx_session.py::test_a_malformed_reply_aborts_and_nothing_more_is_sent": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_chunk_order-read_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_chunk_order-select_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_command-name_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_command-select_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_flags-read_128-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_flags-read_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_flags-select_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_header-read_128-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_header-read_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_header-select_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_length-read_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_length-select_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_packing-read_4-_lambda_.json",
+   "hx/test_hx_session.py_test_a_malformed_reply_aborts_and_nothing_more_is_sent_packing-select_4-_lambda_.json"
+  ]
+ },
+ "test_hx_session.py::test_a_malformed_write_ack_aborts": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_malformed_write_ack_aborts_command_.json",
+   "hx/test_hx_session.py_test_a_malformed_write_ack_aborts_flags_.json",
+   "hx/test_hx_session.py_test_a_malformed_write_ack_aborts_header_.json",
+   "hx/test_hx_session.py_test_a_malformed_write_ack_aborts_length_.json",
+   "hx/test_hx_session.py_test_a_malformed_write_ack_aborts_packing_.json"
+  ]
+ },
+ "test_hx_session.py::test_a_missing_ack_times_out": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_missing_ack_times_out_128-30.0_.json",
+   "hx/test_hx_session.py_test_a_missing_ack_times_out_6-2.0_.json"
+  ]
+ },
+ "test_hx_session.py::test_a_read_that_answered_another_program_fails": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_read_that_answered_another_program_fails_0_.json",
+   "hx/test_hx_session.py_test_a_read_that_answered_another_program_fails_20_.json"
+  ]
+ },
+ "test_hx_session.py::test_a_stale_ack_cannot_answer_a_write": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_stale_ack_cannot_answer_a_write.json"
+  ]
+ },
+ "test_hx_session.py::test_a_state_reply_makes_the_unsaved_flag_unknown": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_a_state_reply_makes_the_unsaved_flag_unknown.json"
+  ]
+ },
+ "test_hx_session.py::test_ack_on_the_wrong_channel_is_not_a_reply": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_ack_on_the_wrong_channel_is_not_a_reply.json"
+  ]
+ },
+ "test_hx_session.py::test_another_programs_finished_traffic_between_our_requests_is_harmless": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_another_programs_finished_traffic_between_our_requests_is_harmless.json"
+  ]
+ },
+ "test_hx_session.py::test_cc_goes_out_on_the_channel_setting": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_cc_goes_out_on_the_channel_setting.json"
+  ]
+ },
+ "test_hx_session.py::test_ch0_junk_is_ignored_and_logged": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_ch0_junk_is_ignored_and_logged.json"
+  ]
+ },
+ "test_hx_session.py::test_chunk_gap_timeout": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_chunk_gap_timeout.json"
+  ]
+ },
+ "test_hx_session.py::test_connect_sends_the_captured_sequence_byte_for_byte": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_connect_sends_the_captured_sequence_byte_for_byte.json"
+  ]
+ },
+ "test_hx_session.py::test_counters_start_at_zero_per_channel_and_wrap": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_counters_start_at_zero_per_channel_and_wrap.json"
+  ]
+ },
+ "test_hx_session.py::test_globals_ack_waits_30_seconds": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_globals_ack_waits_30_seconds.json"
+  ]
+ },
+ "test_hx_session.py::test_invalid_record_is_returned_with_its_reasons": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_invalid_record_is_returned_with_its_reasons.json"
+  ]
+ },
+ "test_hx_session.py::test_librarian_push_notifications_are_still_handled": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_librarian_push_notifications_are_still_handled.json"
+  ]
+ },
+ "test_hx_session.py::test_missing_image_info_means_firmware_unknown": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_missing_image_info_means_firmware_unknown.json"
+  ]
+ },
+ "test_hx_session.py::test_notification_during_a_globals_write": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_notification_during_a_globals_write.json"
+  ]
+ },
+ "test_hx_session.py::test_notifications_arrive_within_the_job_without_touching_it": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_notifications_arrive_within_the_job_without_touching_it.json"
+  ]
+ },
+ "test_hx_session.py::test_other_device_is_not_an_hx_one": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_other_device_is_not_an_hx_one_edit0_.json",
+   "hx/test_hx_session.py_test_other_device_is_not_an_hx_one_edit1_.json",
+   "hx/test_hx_session.py_test_other_device_is_not_an_hx_one_edit2_.json"
+  ]
+ },
+ "test_hx_session.py::test_port_gone": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_port_gone.json"
+  ]
+ },
+ "test_hx_session.py::test_reads_names_records_and_globals": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_reads_names_records_and_globals.json"
+  ]
+ },
+ "test_hx_session.py::test_reply_timeout_is_two_seconds_on_the_virtual_clock": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_reply_timeout_is_two_seconds_on_the_virtual_clock.json"
+  ]
+ },
+ "test_hx_session.py::test_stale_ch1_traffic_cannot_answer_a_request": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_stale_ch1_traffic_cannot_answer_a_request.json"
+  ]
+ },
+ "test_hx_session.py::test_the_counter_may_start_anywhere_and_wrap_inside_a_record": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_the_counter_may_start_anywhere_and_wrap_inside_a_record.json"
+  ]
+ },
+ "test_hx_session.py::test_the_pedal_pushes_nothing_the_state_query_sees_a_preset_change": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_the_pedal_pushes_nothing_the_state_query_sees_a_preset_change.json"
+  ]
+ },
+ "test_hx_session.py::test_untested_firmware_is_reported": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_untested_firmware_is_reported.json"
+  ]
+ },
+ "test_hx_session.py::test_write_record_sends_the_table_messages_and_takes_the_ack": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_write_record_sends_the_table_messages_and_takes_the_ack.json"
+  ]
+ },
+ "test_hx_session.py::test_write_without_the_capability_is_refused_by_the_guard": {
+  "scenarios": [
+   "hx/test_hx_session.py_test_write_without_the_capability_is_refused_by_the_guard.json"
+  ]
+ },
+ "test_ops.py::test_backup_corrupt_slot_no_manifest": {
+  "scenarios": [
+   "test_ops.py_test_backup_corrupt_slot_no_manifest.json"
+  ]
+ },
+ "test_ops.py::test_backup_file_never_overwritten": {
+  "scenarios": [
+   "test_ops.py_test_backup_file_never_overwritten.json"
+  ]
+ },
+ "test_ops.py::test_backup_refuses_another_model": {
+  "scenarios": [
+   "test_ops.py_test_backup_refuses_another_model.json"
+  ]
+ },
+ "test_ops.py::test_backup_refuses_file_path": {
+  "scenarios": [
+   "test_ops.py_test_backup_refuses_file_path.json"
+  ]
+ },
+ "test_ops.py::test_backup_refuses_nonempty_dir": {
+  "scenarios": [
+   "test_ops.py_test_backup_refuses_nonempty_dir.json"
+  ]
+ },
+ "test_ops.py::test_backup_writes_100_and_manifest_last": {
+  "scenarios": [
+   "test_ops.py_test_backup_writes_100_and_manifest_last.json"
+  ]
+ },
+ "test_ops.py::test_backups_from_another_model_or_firmware_are_not_trusted": {
+  "scenarios": [
+   "test_ops.py_test_backups_from_another_model_or_firmware_are_not_trusted_MS-50G_-1.50_.json",
+   "test_ops.py_test_backups_from_another_model_or_firmware_are_not_trusted_MS-70CDR_-1.10_.json"
+  ]
+ },
+ "test_ops.py::test_change_between_backup_and_upload_aborts": {
+  "faults": [
+   "f.read_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_change_between_backup_and_upload_aborts.json"
+  ]
+ },
+ "test_ops.py::test_corrupt_old_contents_hint_is_accurate": {
+  "scenarios": [
+   "test_ops.py_test_corrupt_old_contents_hint_is_accurate.json"
+  ]
+ },
+ "test_ops.py::test_every_backup_taken_can_be_written_back": {
+  "scenarios": [
+   "test_ops.py_test_every_backup_taken_can_be_written_back.json"
+  ]
+ },
+ "test_ops.py::test_exit5_restore_hint_repeats_backup_dir": {
+  "faults": [
+   "f.write_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_exit5_restore_hint_repeats_backup_dir.json"
+  ]
+ },
+ "test_ops.py::test_identical_content_not_written": {
+  "scenarios": [
+   "test_ops.py_test_identical_content_not_written.json"
+  ]
+ },
+ "test_ops.py::test_not_written_gets_settle_reread": {
+  "scenarios": [
+   "test_ops.py_test_not_written_gets_settle_reread.json"
+  ]
+ },
+ "test_ops.py::test_origin_record_needs_this_installs_signature": {
+  "scenarios": [
+   "test_ops.py_test_origin_record_needs_this_installs_signature.json"
+  ]
+ },
+ "test_ops.py::test_overwriting_an_odd_pedal_patch_leaves_a_restorable_backup": {
+  "scenarios": [
+   "test_ops.py_test_overwriting_an_odd_pedal_patch_leaves_a_restorable_backup.json"
+  ]
+ },
+ "test_ops.py::test_partial_restore_is_not_reported_as_nothing_changed": {
+  "faults": [
+   "f.write_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_partial_restore_is_not_reported_as_nothing_changed.json"
+  ]
+ },
+ "test_ops.py::test_pedal_origin_needs_matching_record": {
+  "scenarios": [
+   "test_ops.py_test_pedal_origin_needs_matching_record.json"
+  ]
+ },
+ "test_ops.py::test_pre_write_read_failure_aborts_without_writing": {
+  "scenarios": [
+   "test_ops.py_test_pre_write_read_failure_aborts_without_writing.json"
+  ]
+ },
+ "test_ops.py::test_prepare_write_plan_matches_cli_checks": {
+  "scenarios": [
+   "test_ops.py_test_prepare_write_plan_matches_cli_checks.json"
+  ]
+ },
+ "test_ops.py::test_rename_refuses_if_slot_changed_since_read": {
+  "scenarios": [
+   "test_ops.py_test_rename_refuses_if_slot_changed_since_read.json"
+  ]
+ },
+ "test_ops.py::test_restore_any_failure_after_progress_is_partial": {
+  "faults": [
+   "ops._durable_write"
+  ],
+  "scenarios": [
+   "test_ops.py_test_restore_any_failure_after_progress_is_partial.json"
+  ]
+ },
+ "test_ops.py::test_restore_failing_slot_gets_settle_reread": {
+  "scenarios": [
+   "test_ops.py_test_restore_failing_slot_gets_settle_reread.json"
+  ]
+ },
+ "test_ops.py::test_restore_of_own_backup_writes_back_odd_pedal_bytes": {
+  "scenarios": [
+   "test_ops.py_test_restore_of_own_backup_writes_back_odd_pedal_bytes.json"
+  ]
+ },
+ "test_ops.py::test_restore_of_untrusted_backup_checks_every_slot_first": {
+  "scenarios": [
+   "test_ops.py_test_restore_of_untrusted_backup_checks_every_slot_first.json"
+  ]
+ },
+ "test_ops.py::test_restore_partial_code_does_not_depend_on_patch_names": {
+  "faults": [
+   "f.write_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_restore_partial_code_does_not_depend_on_patch_names.json"
+  ]
+ },
+ "test_ops.py::test_restore_playing_warning_only_for_written_slots": {
+  "faults": [
+   "f.write_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_restore_playing_warning_only_for_written_slots.json"
+  ]
+ },
+ "test_ops.py::test_restore_preread_failure_after_progress_is_partial": {
+  "faults": [
+   "f.read_slot"
+  ],
+  "scenarios": [
+   "test_ops.py_test_restore_preread_failure_after_progress_is_partial.json"
+  ]
+ },
+ "test_ops.py::test_restore_preview_includes_backup_contents": {
+  "scenarios": [
+   "test_ops.py_test_restore_preview_includes_backup_contents.json"
+  ]
+ },
+ "test_ops.py::test_restore_refuses_bad_backup": {
+  "scenarios": [
+   "test_ops.py_test_restore_refuses_bad_backup_bad_json_.json",
+   "test_ops.py_test_restore_refuses_bad_backup_bad_sha_.json",
+   "test_ops.py_test_restore_refuses_bad_backup_no_manifest_.json",
+   "test_ops.py_test_restore_refuses_bad_backup_other_model_.json"
+  ]
+ },
+ "test_ops.py::test_restore_refuses_when_the_plan_changed_since_the_preview": {
+  "scenarios": [
+   "test_ops.py_test_restore_refuses_when_the_plan_changed_since_the_preview.json"
+  ]
+ },
+ "test_ops.py::test_restore_settle_recheck_catches_late_change": {
+  "scenarios": [
+   "test_ops.py_test_restore_settle_recheck_catches_late_change.json"
+  ]
+ },
+ "test_ops.py::test_restore_skips_the_selected_slot_and_says_how_to_finish": {
+  "scenarios": [
+   "test_ops.py_test_restore_skips_the_selected_slot_and_says_how_to_finish.json"
+  ]
+ },
+ "test_ops.py::test_restore_skips_unchanged_and_restores_changed": {
+  "scenarios": [
+   "test_ops.py_test_restore_skips_unchanged_and_restores_changed.json"
+  ]
+ },
+ "test_ops.py::test_restore_stops_at_first_failure": {
+  "scenarios": [
+   "test_ops.py_test_restore_stops_at_first_failure.json"
+  ]
+ },
+ "test_ops.py::test_restore_warning_printed_once_not_per_slot": {
+  "scenarios": [
+   "test_ops.py_test_restore_warning_printed_once_not_per_slot.json"
+  ]
+ },
+ "test_ops.py::test_restore_warns_once_when_playing_patch_matches_a_restored_slot": {
+  "scenarios": [
+   "test_ops.py_test_restore_warns_once_when_playing_patch_matches_a_restored_slot.json"
+  ]
+ },
+ "test_ops.py::test_run_plan_refuses_a_slot_changed_since_the_preview": {
+  "scenarios": [
+   "test_ops.py_test_run_plan_refuses_a_slot_changed_since_the_preview.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_mismatch_exit5_prints_restore": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_mismatch_exit5_prints_restore.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_no_ack_but_verified": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_no_ack_but_verified.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_not_written": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_not_written.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_ok": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_ok.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_readback_fails_exit5": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_readback_fails_exit5.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_refuses_other_model": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_refuses_other_model.json"
+  ]
+ },
+ "test_ops.py::test_safe_write_refuses_untested_firmware_unless_allowed": {
+  "scenarios": [
+   "test_ops.py_test_safe_write_refuses_untested_firmware_unless_allowed.json"
+  ]
+ },
+ "test_ops.py::test_stale_tail_difference_still_verifies": {
+  "scenarios": [
+   "test_ops.py_test_stale_tail_difference_still_verifies.json"
+  ]
+ },
+ "test_ops.py::test_tested_firmwares_write_without_override": {
+  "scenarios": [
+   "test_ops.py_test_tested_firmwares_write_without_override_1.10_.json",
+   "test_ops.py_test_tested_firmwares_write_without_override_1.40_.json"
+  ]
+ },
+ "test_ops.py::test_trusted_unknown_ids_do_not_bypass_structural_checks": {
+  "scenarios": [
+   "test_ops.py_test_trusted_unknown_ids_do_not_bypass_structural_checks.json"
+  ]
+ },
+ "test_ops.py::test_trusted_unknown_ids_pass_the_gate_only_for_those_ids": {
+  "scenarios": [
+   "test_ops.py_test_trusted_unknown_ids_pass_the_gate_only_for_those_ids.json"
+  ]
+ },
+ "test_web_editor.py::test_abuse_cases_are_refused": {
+  "scenarios": [
+   "test_web_editor.py_test_abuse_cases_are_refused_effects0-up_to_6_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects1-isn_t_an_MS-50G_effect_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects10-repeats_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects11-One_amp_per_patch_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects2-empty_list_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects3-must_be_0_u2013100_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects4-whole_number_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects5-whole_number_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects6-true_or_false_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects7-needs_4_values_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects8-either_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_effects9-whole_number_.json",
+   "test_web_editor.py_test_abuse_cases_are_refused_not_a_list-up_to_6_.json"
+  ]
+ },
+ "test_web_editor.py::test_abuse_cases_other_commands": {
+  "scenarios": [
+   "test_web_editor.py_test_abuse_cases_other_commands.json"
+  ]
+ },
+ "test_web_editor.py::test_copy_exact_bytes_and_copy_of_the_playing_patch_takes_the_buffer": {
+  "scenarios": [
+   "test_web_editor.py_test_copy_exact_bytes_and_copy_of_the_playing_patch_takes_the_buffer.json"
+  ]
+ },
+ "test_web_editor.py::test_delete_all_saves_the_empty_form_keeping_the_name": {
+  "scenarios": [
+   "test_web_editor.py_test_delete_all_saves_the_empty_form_keeping_the_name.json"
+  ]
+ },
+ "test_web_editor.py::test_editor_save_plan_run_and_rebase": {
+  "scenarios": [
+   "test_web_editor.py_test_editor_save_plan_run_and_rebase.json"
+  ]
+ },
+ "test_web_editor.py::test_erase_a_corrupt_slot_backs_it_up_verbatim": {
+  "scenarios": [
+   "test_web_editor.py_test_erase_a_corrupt_slot_backs_it_up_verbatim.json"
+  ]
+ },
+ "test_web_editor.py::test_erase_writes_the_factory_empty_and_can_be_restored": {
+  "scenarios": [
+   "test_web_editor.py_test_erase_writes_the_factory_empty_and_can_be_restored.json"
+  ]
+ },
+ "test_web_editor.py::test_mm_choice": {
+  "scenarios": [
+   "test_web_editor.py_test_mm_choice.json"
+  ]
+ },
+ "test_web_editor.py::test_new_patch_on_the_playing_empty_slot_never_picks_itself": {
+  "scenarios": [
+   "test_web_editor.py_test_new_patch_on_the_playing_empty_slot_never_picks_itself.json"
+  ]
+ },
+ "test_web_editor.py::test_new_patch_saved_to_an_empty_slot_that_is_not_playing": {
+  "scenarios": [
+   "test_web_editor.py_test_new_patch_saved_to_an_empty_slot_that_is_not_playing.json"
+  ]
+ },
+ "test_web_editor.py::test_new_requires_an_empty_slot_and_a_valid_name": {
+  "scenarios": [
+   "test_web_editor.py_test_new_requires_an_empty_slot_and_a_valid_name.json"
+  ]
+ },
+ "test_web_editor.py::test_open_refusals": {
+  "scenarios": [
+   "test_web_editor.py_test_open_refusals.json"
+  ]
+ },
+ "test_web_editor.py::test_open_returns_draft_snapshot_and_catalog": {
+  "scenarios": [
+   "test_web_editor.py_test_open_returns_draft_snapshot_and_catalog.json"
+  ]
+ },
+ "test_web_editor.py::test_open_the_playing_patch_uses_the_edit_buffer": {
+  "scenarios": [
+   "test_web_editor.py_test_open_the_playing_patch_uses_the_edit_buffer.json"
+  ]
+ },
+ "test_web_editor.py::test_out_of_range_refused_open_and_copy_but_erase_and_rename_allowed": {
+  "scenarios": [
+   "test_web_editor.py_test_out_of_range_refused_open_and_copy_but_erase_and_rename_allowed.json"
+  ]
+ },
+ "test_web_editor.py::test_restore_of_a_normal_write_refused_when_its_slot_is_playing": {
+  "scenarios": [
+   "test_web_editor.py_test_restore_of_a_normal_write_refused_when_its_slot_is_playing.json"
+  ]
+ },
+ "test_web_editor.py::test_save_as_refuses_selected_and_unreadable_and_names_the_replaced_patch": {
+  "scenarios": [
+   "test_web_editor.py_test_save_as_refuses_selected_and_unreadable_and_names_the_replaced_patch.json"
+  ]
+ },
+ "test_web_editor.py::test_save_refused_when_the_source_changed_on_the_pedal": {
+  "scenarios": [
+   "test_web_editor.py_test_save_refused_when_the_source_changed_on_the_pedal.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_disk_error_after_switching_says_what_is_playing": {
+  "faults": [
+   "ops.save_pedal_copy"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_disk_error_after_switching_says_what_is_playing.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_failed_post_check_read_keeps_the_record": {
+  "faults": [
+   "h.pedal.read_slot"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_failed_post_check_read_keeps_the_record.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_failure_message_names_the_real_playing_patch": {
+  "faults": [
+   "h.pedal.write_slot"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_failure_message_names_the_real_playing_patch.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_other_refusals_after_switching": {
+  "faults": [
+   "ops.prepare_write"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_other_refusals_after_switching_patch_.json",
+   "test_web_editor.py_test_switch_other_refusals_after_switching_usage_.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_pedal_timeout_before_the_upload_is_not_written": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_pedal_timeout_before_the_upload_is_not_written.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_refusal_after_switching_says_mm_is_playing": {
+  "faults": [
+   "h.pedal.read_slot"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_refusal_after_switching_says_mm_is_playing.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_restore_after_switch_write": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_restore_after_switch_write.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_restore_of_a_patch_with_an_unknown_effect": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_restore_of_a_patch_with_an_unknown_effect.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_autosave_during_the_write_check_stays_on_mm": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_autosave_during_the_write_check_stays_on_mm.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_late_autosave_is_caught_by_the_post_check": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_late_autosave_is_caught_by_the_post_check.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_refused_before_switching": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_refused_before_switching.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_refuses_if_autosave_stored_something_else": {
+  "faults": [
+   "h.pedal.select"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_refuses_if_autosave_stored_something_else.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_safety_copy_failure_changes_nothing": {
+  "faults": [
+   "ops.save_pedal_copy"
+  ],
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_safety_copy_failure_changes_nothing.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_select_back_fails_is_still_verified": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_select_back_fails_is_still_verified.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_success_switches_back_and_rebases": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_success_switches_back_and_rebases.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_when_the_pedal_did_not_switch": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_when_the_pedal_did_not_switch.json"
+  ]
+ },
+ "test_web_editor.py::test_switch_write_with_autosave_storing_the_snapshot": {
+  "scenarios": [
+   "test_web_editor.py_test_switch_write_with_autosave_storing_the_snapshot.json"
+  ]
+ },
+ "test_web_editor.py::test_tempo_change_during_a_switch_away_write_waits_for_it": {
+  "scenarios": [
+   "test_web_editor.py_test_tempo_change_during_a_switch_away_write_waits_for_it.json"
+  ]
+ },
+ "test_web_editor.py::test_unchanged_save_is_a_noop": {
+  "scenarios": [
+   "test_web_editor.py_test_unchanged_save_is_a_noop.json"
+  ]
+ },
+ "test_web_editor.py::test_unstored_live_tweaks_can_be_saved_unchanged": {
+  "scenarios": [
+   "test_web_editor.py_test_unstored_live_tweaks_can_be_saved_unchanged.json"
+  ]
+ },
+ "test_web_settings.py::test_ack_with_high_bytes_makes_unknown": {
+  "scenarios": [
+   "test_web_settings.py_test_ack_with_high_bytes_makes_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_auto_save_always_sent_and_stays_as_set": {
+  "scenarios": [
+   "test_web_settings.py_test_auto_save_always_sent_and_stays_as_set.json"
+  ]
+ },
+ "test_web_settings.py::test_late_ack_from_earlier_send_ends_on_the_truth": {
+  "scenarios": [
+   "test_web_settings.py_test_late_ack_from_earlier_send_ends_on_the_truth.json"
+  ]
+ },
+ "test_web_settings.py::test_malformed_ack_after_a_notice_stays_unknown": {
+  "scenarios": [
+   "test_web_settings.py_test_malformed_ack_after_a_notice_stays_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_non_sendable_setting_is_refused": {
+  "faults": [
+   "ps.BY_KEY",
+   "ps.SETTINGS"
+  ],
+  "scenarios": [
+   "test_web_settings.py_test_non_sendable_setting_is_refused.json"
+  ]
+ },
+ "test_web_settings.py::test_oserror_after_send_makes_unknown": {
+  "faults": [
+   "s.pedal.set_setting"
+  ],
+  "scenarios": [
+   "test_web_settings.py_test_oserror_after_send_makes_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_other_model_cannot_set_settings": {
+  "scenarios": [
+   "test_web_settings.py_test_other_model_cannot_set_settings.json"
+  ]
+ },
+ "test_web_settings.py::test_out_of_range_or_malformed_notice_makes_setting_unknown": {
+  "scenarios": [
+   "test_web_settings.py_test_out_of_range_or_malformed_notice_makes_setting_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_same_value_check_sees_pending_notices": {
+  "scenarios": [
+   "test_web_settings.py_test_same_value_check_sees_pending_notices.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_mismatch_shows_pedal_value": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_mismatch_shows_pedal_value.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_out_of_range_mismatch_uses_timeout_wording": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_out_of_range_mismatch_uses_timeout_wording.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_same_value_sends_nothing_for_announced_settings": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_same_value_sends_nothing_for_announced_settings.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_timeout_makes_unknown": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_timeout_makes_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_validation": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_validation.json"
+  ]
+ },
+ "test_web_settings.py::test_set_setting_waits_for_ack_and_records_it": {
+  "scenarios": [
+   "test_web_settings.py_test_set_setting_waits_for_ack_and_records_it.json"
+  ]
+ },
+ "test_web_settings.py::test_settings_apply_in_arrival_order": {
+  "scenarios": [
+   "test_web_settings.py_test_settings_apply_in_arrival_order.json"
+  ]
+ },
+ "test_web_settings.py::test_settings_follow_pedal_notices_without_rereading_the_patch": {
+  "scenarios": [
+   "test_web_settings.py_test_settings_follow_pedal_notices_without_rereading_the_patch.json"
+  ]
+ },
+ "test_web_settings.py::test_settings_read_only_off_140": {
+  "scenarios": [
+   "test_web_settings.py_test_settings_read_only_off_140_1.10_.json",
+   "test_web_settings.py_test_settings_read_only_off_140_1.30_.json"
+  ]
+ },
+ "test_web_settings.py::test_settings_reset_on_reconnect": {
+  "scenarios": [
+   "test_web_settings.py_test_settings_reset_on_reconnect.json"
+  ]
+ },
+ "test_web_settings.py::test_settings_unknown_after_connect": {
+  "scenarios": [
+   "test_web_settings.py_test_settings_unknown_after_connect.json"
+  ]
+ },
+ "test_web_settings.py::test_timeout_after_an_older_notice_stays_unknown": {
+  "scenarios": [
+   "test_web_settings.py_test_timeout_after_an_older_notice_stays_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_unexpected_error_after_send_makes_unknown": {
+  "faults": [
+   "s.pedal.set_setting"
+  ],
+  "scenarios": [
+   "test_web_settings.py_test_unexpected_error_after_send_makes_unknown.json"
+  ]
+ },
+ "test_web_settings.py::test_unplug_mid_send_is_a_lost_connection": {
+  "scenarios": [
+   "test_web_settings.py_test_unplug_mid_send_is_a_lost_connection.json"
+  ]
+ },
+ "test_web_worker.py::test_a_change_made_on_another_patch_is_refused": {
+  "scenarios": [
+   "test_web_worker.py_test_a_change_made_on_another_patch_is_refused_knob_.json",
+   "test_web_worker.py_test_a_change_made_on_another_patch_is_refused_tempo_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_change_that_reaches_another_patch_is_put_back": {
+  "scenarios": [
+   "test_web_worker.py_test_a_change_that_reaches_another_patch_is_put_back_knob_.json",
+   "test_web_worker.py_test_a_change_that_reaches_another_patch_is_put_back_tempo_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_missed_answer_after_a_footswitch_press_is_asked_again": {
+  "scenarios": [
+   "test_web_worker.py_test_a_missed_answer_after_a_footswitch_press_is_asked_again_location_.json",
+   "test_web_worker.py_test_a_missed_answer_after_a_footswitch_press_is_asked_again_patch-twice_.json",
+   "test_web_worker.py_test_a_missed_answer_after_a_footswitch_press_is_asked_again_patch_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_patch_change_after_the_change_arrived_leaves_the_new_patch_alone": {
+  "scenarios": [
+   "test_web_worker.py_test_a_patch_change_after_the_change_arrived_leaves_the_new_patch_alone_knob_.json",
+   "test_web_worker.py_test_a_patch_change_after_the_change_arrived_leaves_the_new_patch_alone_tempo_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_patch_change_between_the_two_reads_never_mixes_two_patches": {
+  "scenarios": [
+   "test_web_worker.py_test_a_patch_change_between_the_two_reads_never_mixes_two_patches.json"
+  ]
+ },
+ "test_web_worker.py::test_a_patch_change_during_the_checks_stops_the_change": {
+  "scenarios": [
+   "test_web_worker.py_test_a_patch_change_during_the_checks_stops_the_change_knob_.json",
+   "test_web_worker.py_test_a_patch_change_during_the_checks_stops_the_change_tempo_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_patch_change_during_the_put_back_names_both_patches": {
+  "scenarios": [
+   "test_web_worker.py_test_a_patch_change_during_the_put_back_names_both_patches_2_.json",
+   "test_web_worker.py_test_a_patch_change_during_the_put_back_names_both_patches_3_.json"
+  ]
+ },
+ "test_web_worker.py::test_a_stray_change_when_the_pedal_moves_on_names_both_patches": {
+  "scenarios": [
+   "test_web_worker.py_test_a_stray_change_when_the_pedal_moves_on_names_both_patches.json"
+  ]
+ },
+ "test_web_worker.py::test_a_stray_change_whose_patch_cannot_be_read_names_it": {
+  "scenarios": [
+   "test_web_worker.py_test_a_stray_change_whose_patch_cannot_be_read_names_it.json"
+  ]
+ },
+ "test_web_worker.py::test_a_stray_value_the_pedal_capped_is_put_back": {
+  "scenarios": [
+   "test_web_worker.py_test_a_stray_value_the_pedal_capped_is_put_back.json"
+  ]
+ },
+ "test_web_worker.py::test_backup_ids_are_stable_and_confined": {
+  "scenarios": [
+   "test_web_worker.py_test_backup_ids_are_stable_and_confined.json"
+  ]
+ },
+ "test_web_worker.py::test_connect_reads_library_and_patch": {
+  "scenarios": [
+   "test_web_worker.py_test_connect_reads_library_and_patch.json"
+  ]
+ },
+ "test_web_worker.py::test_files_with_an_unknown_effect_or_an_out_of_range_value_are_refused": {
+  "scenarios": [
+   "test_web_worker.py_test_files_with_an_unknown_effect_or_an_out_of_range_value_are_refused.json"
+  ]
+ },
+ "test_web_worker.py::test_full_restore_of_several_slots": {
+  "scenarios": [
+   "test_web_worker.py_test_full_restore_of_several_slots.json"
+  ]
+ },
+ "test_web_worker.py::test_full_restore_partial_after_progress": {
+  "faults": [
+   "h.pedal.write_slot"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_full_restore_partial_after_progress.json"
+  ]
+ },
+ "test_web_worker.py::test_full_restore_settle_recheck_catches_a_late_change": {
+  "scenarios": [
+   "test_web_worker.py_test_full_restore_settle_recheck_catches_a_late_change.json"
+  ]
+ },
+ "test_web_worker.py::test_full_restore_skips_the_selected_slot": {
+  "scenarios": [
+   "test_web_worker.py_test_full_restore_skips_the_selected_slot.json"
+  ]
+ },
+ "test_web_worker.py::test_full_restore_stops_at_the_first_failing_slot": {
+  "scenarios": [
+   "test_web_worker.py_test_full_restore_stops_at_the_first_failing_slot.json"
+  ]
+ },
+ "test_web_worker.py::test_knob_turn_during_a_write_waits_for_the_write": {
+  "scenarios": [
+   "test_web_worker.py_test_knob_turn_during_a_write_waits_for_the_write.json"
+  ]
+ },
+ "test_web_worker.py::test_late_autosave_inside_the_settle_window_is_caught": {
+  "scenarios": [
+   "test_web_worker.py_test_late_autosave_inside_the_settle_window_is_caught.json"
+  ]
+ },
+ "test_web_worker.py::test_list_backups_skips_a_file_removed_mid_scan": {
+  "na": "file-system-only",
+  "why": "a file removed during a folder scan"
+ },
+ "test_web_worker.py::test_list_backups_survives_a_manifest_that_is_not_an_object": {
+  "scenarios": [
+   "test_web_worker.py_test_list_backups_survives_a_manifest_that_is_not_an_object.json"
+  ]
+ },
+ "test_web_worker.py::test_listing_never_creates_the_key": {
+  "scenarios": [
+   "test_web_worker.py_test_listing_never_creates_the_key.json"
+  ]
+ },
+ "test_web_worker.py::test_live_param_validated_against_a_fresh_read": {
+  "scenarios": [
+   "test_web_worker.py_test_live_param_validated_against_a_fresh_read.json"
+  ]
+ },
+ "test_web_worker.py::test_load_from_backups_trusted_slot_of_a_full_backup": {
+  "scenarios": [
+   "test_web_worker.py_test_load_from_backups_trusted_slot_of_a_full_backup.json"
+  ]
+ },
+ "test_web_worker.py::test_load_from_backups_untrusted_file_is_validated": {
+  "scenarios": [
+   "test_web_worker.py_test_load_from_backups_untrusted_file_is_validated.json"
+  ]
+ },
+ "test_web_worker.py::test_local_file_errors_are_not_reported_as_a_lost_pedal": {
+  "na": "file-system-only",
+  "why": "an unreadable backup folder (chmod)"
+ },
+ "test_web_worker.py::test_lost_read_back_after_a_write": {
+  "scenarios": [
+   "test_web_worker.py_test_lost_read_back_after_a_write.json"
+  ]
+ },
+ "test_web_worker.py::test_not_found_then_retry": {
+  "scenarios": [
+   "test_web_worker.py_test_not_found_then_retry.json"
+  ]
+ },
+ "test_web_worker.py::test_other_model_is_view_only": {
+  "scenarios": [
+   "test_web_worker.py_test_other_model_is_view_only.json"
+  ]
+ },
+ "test_web_worker.py::test_other_model_refuses_live_control_tempo_and_writes": {
+  "scenarios": [
+   "test_web_worker.py_test_other_model_refuses_live_control_tempo_and_writes.json"
+  ]
+ },
+ "test_web_worker.py::test_pedal_events_trigger_a_state_push": {
+  "scenarios": [
+   "test_web_worker.py_test_pedal_events_trigger_a_state_push.json"
+  ]
+ },
+ "test_web_worker.py::test_protocol_error_with_port_gone_means_not_found": {
+  "faults": [
+   "h.pedal.select"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_protocol_error_with_port_gone_means_not_found.json"
+  ]
+ },
+ "test_web_worker.py::test_rename_plan_run_and_single_use": {
+  "scenarios": [
+   "test_web_worker.py_test_rename_plan_run_and_single_use.json"
+  ]
+ },
+ "test_web_worker.py::test_restore_plan_and_run": {
+  "scenarios": [
+   "test_web_worker.py_test_restore_plan_and_run.json"
+  ]
+ },
+ "test_web_worker.py::test_restore_previous_of_a_corrupt_slot_erase_is_refused": {
+  "scenarios": [
+   "test_web_worker.py_test_restore_previous_of_a_corrupt_slot_erase_is_refused.json"
+  ]
+ },
+ "test_web_worker.py::test_restore_previous_works_with_thousands_of_backup_files": {
+  "na": "file-system-only",
+  "why": "listing thousands of files in a backup folder"
+ },
+ "test_web_worker.py::test_restore_refused_if_plan_changed": {
+  "scenarios": [
+   "test_web_worker.py_test_restore_refused_if_plan_changed.json"
+  ]
+ },
+ "test_web_worker.py::test_select_and_a_notice_during_a_restore_wait_for_the_restore": {
+  "scenarios": [
+   "test_web_worker.py_test_select_and_a_notice_during_a_restore_wait_for_the_restore.json"
+  ]
+ },
+ "test_web_worker.py::test_select_and_live_param": {
+  "scenarios": [
+   "test_web_worker.py_test_select_and_live_param.json"
+  ]
+ },
+ "test_web_worker.py::test_select_echoes_cause_one_debounced_reread": {
+  "scenarios": [
+   "test_web_worker.py_test_select_echoes_cause_one_debounced_reread.json"
+  ]
+ },
+ "test_web_worker.py::test_selected_slot_refused_at_plan_time": {
+  "scenarios": [
+   "test_web_worker.py_test_selected_slot_refused_at_plan_time.json"
+  ]
+ },
+ "test_web_worker.py::test_tempo_change": {
+  "scenarios": [
+   "test_web_worker.py_test_tempo_change.json"
+  ]
+ },
+ "test_web_worker.py::test_tuner_on_and_off": {
+  "scenarios": [
+   "test_web_worker.py_test_tuner_on_and_off.json"
+  ]
+ },
+ "test_web_worker.py::test_two_backups_in_one_second": {
+  "scenarios": [
+   "test_web_worker.py_test_two_backups_in_one_second.json"
+  ]
+ },
+ "test_web_worker.py::test_unexpected_exception_keeps_the_worker_alive": {
+  "faults": [
+   "h.pedal.tuner"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_unexpected_exception_keeps_the_worker_alive.json"
+  ]
+ },
+ "test_web_worker.py::test_unplug_detected_by_heartbeat": {
+  "faults": [
+   "wmod.HEARTBEAT_S"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_unplug_detected_by_heartbeat.json"
+  ]
+ },
+ "test_web_worker.py::test_unplug_mid_write_is_a_lost_connection": {
+  "faults": [
+   "wmod.HEARTBEAT_S",
+   "x.pedal.read_slot"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_unplug_mid_write_is_a_lost_connection.json"
+  ]
+ },
+ "test_web_worker.py::test_unreadable_slot_does_not_break_the_library": {
+  "scenarios": [
+   "test_web_worker.py_test_unreadable_slot_does_not_break_the_library.json"
+  ]
+ },
+ "test_web_worker.py::test_untrusted_full_restore_that_fails_validation_writes_nothing": {
+  "scenarios": [
+   "test_web_worker.py_test_untrusted_full_restore_that_fails_validation_writes_nothing.json"
+  ]
+ },
+ "test_web_worker.py::test_upload_is_fully_validated_and_pinned": {
+  "scenarios": [
+   "test_web_worker.py_test_upload_is_fully_validated_and_pinned.json"
+  ]
+ },
+ "test_web_worker.py::test_write_refused_if_slot_changed_since_preview": {
+  "scenarios": [
+   "test_web_worker.py_test_write_refused_if_slot_changed_since_preview.json"
+  ]
+ },
+ "test_web_worker.py::test_write_refused_on_untested_firmware": {
+  "scenarios": [
+   "test_web_worker.py_test_write_refused_on_untested_firmware.json"
+  ]
+ },
+ "test_web_worker.py::test_write_whose_backup_cannot_be_stored_changes_nothing": {
+  "faults": [
+   "ops.save_pedal_copy"
+  ],
+  "scenarios": [
+   "test_web_worker.py_test_write_whose_backup_cannot_be_stored_changes_nothing.json"
+  ]
+ },
+ "test_write_integration.py::test_acked_write_rereads_before_saying_nothing_changed": {
+  "scenarios": [
+   "test_write_integration.py_test_acked_write_rereads_before_saying_nothing_changed.json"
+  ]
+ },
+ "test_write_integration.py::test_backup_with_corrupt_slot_is_clean_error": {
+  "scenarios": [
+   "test_write_integration.py_test_backup_with_corrupt_slot_is_clean_error.json"
+  ]
+ },
+ "test_write_integration.py::test_corrupt_readback_maps_to_exit5_not_traceback": {
+  "scenarios": [
+   "test_write_integration.py_test_corrupt_readback_maps_to_exit5_not_traceback.json"
+  ]
+ },
+ "test_write_integration.py::test_dry_runs_check_model_and_firmware": {
+  "scenarios": [
+   "test_write_integration.py_test_dry_runs_check_model_and_firmware.json"
+  ]
+ },
+ "test_write_integration.py::test_os_error_during_upload_exits_5_with_hint": {
+  "scenarios": [
+   "test_write_integration.py_test_os_error_during_upload_exits_5_with_hint.json"
+  ]
+ },
+ "test_write_integration.py::test_overwrite_unreadable_failed_write_is_5_not_traceback": {
+  "scenarios": [
+   "test_write_integration.py_test_overwrite_unreadable_failed_write_is_5_not_traceback_None_.json",
+   "test_write_integration.py_test_overwrite_unreadable_failed_write_is_5_not_traceback_xf0R_x00n_x00_n_xf7_.json",
+   "test_write_integration.py_test_overwrite_unreadable_failed_write_is_5_not_traceback_xf0R_x00n_x00_x00_xf7_.json"
+  ]
+ },
+ "test_write_integration.py::test_probe_refuses_uploads": {
+  "na": "cli-only",
+  "why": "tools/probe.py, a developer command-line tool"
+ },
+ "test_write_integration.py::test_recovery_write_over_corrupt_slot": {
+  "faults": [
+   "'sweetspot.ops.time.sleep'"
+  ],
+  "scenarios": [
+   "test_write_integration.py_test_recovery_write_over_corrupt_slot.json"
+  ]
+ },
+ "test_write_integration.py::test_switch_onto_slot_during_write_with_stale_live_copy_is_5": {
+  "faults": [
+   "'sweetspot.ops.time.sleep'"
+  ],
+  "scenarios": [
+   "test_write_integration.py_test_switch_onto_slot_during_write_with_stale_live_copy_is_5.json"
+  ]
+ },
+ "test_write_integration.py::test_truncated_readback_exits_5": {
+  "scenarios": [
+   "test_write_integration.py_test_truncated_readback_exits_5.json"
+  ]
+ },
+ "test_write_integration.py::test_unplugged_mid_write_no_ack_no_readback_exits_5": {
+  "scenarios": [
+   "test_write_integration.py_test_unplugged_mid_write_no_ack_no_readback_exits_5_False_.json",
+   "test_write_integration.py_test_unplugged_mid_write_no_ack_no_readback_exits_5_True_.json"
+  ]
+ },
+ "test_write_integration.py::test_unreadable_slot_needs_explicit_flag": {
+  "faults": [
+   "'sweetspot.ops.time.sleep'"
+  ],
+  "scenarios": [
+   "test_write_integration.py_test_unreadable_slot_needs_explicit_flag.json"
+  ]
+ },
+ "test_write_integration.py::test_write_through_real_pedal": {
+  "scenarios": [
+   "test_write_integration.py_test_write_through_real_pedal_None-False-99-4_.json",
+   "test_write_integration.py_test_write_through_real_pedal_None-True-99-0_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_n_xf7-False-99-4_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_x00_xf7-False-99-5_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_x00_xf7-True-0-5_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_x00_xf7-True-1-5_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_x00_xf7-True-2-0_.json",
+   "test_write_integration.py_test_write_through_real_pedal_xf0R_x00n_x00_x00_xf7-True-99-0_.json"
+  ]
+ },
+ "test_write_integration.py::test_write_to_empty_slot_while_another_empty_slot_plays_succeeds_with_warning": {
+  "scenarios": [
+   "test_write_integration.py_test_write_to_empty_slot_while_another_empty_slot_plays_succeeds_with_warning.json"
+  ]
+ },
+ "test_write_integration.py::test_writing_the_selected_patch_is_refused": {
+  "faults": [
+   "'sweetspot.ops.time.sleep'"
+  ],
+  "scenarios": [
+   "test_write_integration.py_test_writing_the_selected_patch_is_refused.json"
+  ]
+ }
+}

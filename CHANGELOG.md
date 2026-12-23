@@ -1,0 +1,11 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). There are no numbered releases yet.
+
+## Unreleased
+
+First public version.
+
+- **Zoom MS-50G+** (firmware 1.10 and 1.40): play, edit, create, copy, rename and erase patches, change the pedal's settings, back up and restore.
+- **Line 6 HX One** (firmware 3.83): browse, edit, copy, swap, back up and restore presets, change models, Expression and FLUX, and read and write `.hx1b` files.
+- A website that talks to the pedal from the browser, a command line, and a local app for the MS-50G+.

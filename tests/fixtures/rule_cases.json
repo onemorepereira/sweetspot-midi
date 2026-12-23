@@ -1,0 +1,195 @@
+[
+ {
+  "case": "empty chain is fine",
+  "name": "New Patch",
+  "effects": [],
+  "problems": []
+ },
+ {
+  "case": "three effects",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 50331696
+   },
+   {
+    "id": 67108897
+   },
+   {
+    "id": 150995040
+   }
+  ],
+  "problems": []
+ },
+ {
+  "case": "replacing the only amp with another amp is fine",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 67108897
+   }
+  ],
+  "problems": []
+ },
+ {
+  "case": "two amps",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 67109137
+   },
+   {
+    "id": 67108897
+   }
+  ],
+  "problems": [
+   "One amp per patch: KRAMPUS and MS 1959 are both in the chain."
+  ]
+ },
+ {
+  "case": "two line selectors",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 117444352
+   },
+   {
+    "id": 117444352
+   }
+  ],
+  "problems": [
+   "One LINE SELECTOR per patch: LineSel and LineSel are both in the chain."
+  ]
+ },
+ {
+  "case": "two BPM modules",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 117444592
+   },
+   {
+    "id": 117444592
+   }
+  ],
+  "problems": [
+   "One BPM module per patch: BPM and BPM are both in the chain."
+  ]
+ },
+ {
+  "case": "seven effects",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   },
+   {
+    "id": 50331696
+   }
+  ],
+  "problems": [
+   "A patch holds up to 6 effects."
+  ]
+ },
+ {
+  "case": "blank name",
+  "name": "   ",
+  "effects": [],
+  "problems": [
+   "The name must be 1–28 characters, not all spaces, from A–Z a–z 0–9 space ! % & ' + , - . = _."
+  ]
+ },
+ {
+  "case": "bad character",
+  "name": "Lead/Rhythm",
+  "effects": [],
+  "problems": [
+   "The name must be 1–28 characters, not all spaces, from A–Z a–z 0–9 space ! % & ' + , - . = _ (not allowed: '/')."
+  ]
+ },
+ {
+  "case": "id not in the map",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 1234
+   }
+  ],
+  "problems": [
+   "Effect 1: 0x000004D2 isn't an MS-50G+ effect."
+  ]
+ },
+ {
+  "case": "id 0",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 0
+   }
+  ],
+  "problems": [
+   "Effect 1: 0x00000000 isn't an MS-50G+ effect."
+  ]
+ },
+ {
+  "case": "value above max",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 50331696,
+    "values": [
+     101,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "problems": [
+   "Effect 1 (TS Drive): Gain must be 0–100, not 101."
+  ]
+ },
+ {
+  "case": "wrong value count",
+  "name": "Lead",
+  "effects": [
+   {
+    "id": 50331696,
+    "values": [
+     1,
+     2
+    ]
+   }
+  ],
+  "problems": [
+   "Effect 1 (TS Drive) needs 4 values, got 2."
+  ]
+ },
+ {
+  "case": "keep out of range on an empty source",
+  "name": "Lead",
+  "effects": [
+   {
+    "keep": 0
+   }
+  ],
+  "problems": [
+   "Effect 1 refers to an effect the patch doesn't have."
+  ]
+ }
+]
