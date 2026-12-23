@@ -42,7 +42,6 @@ export const TEXT = {
   updated: "Sweetspot was updated in another tab. Reload this page.",
   waiting: "Waiting for the other Sweetspot tab to finish",
   empty: "No backups in this browser yet. Exported backups can be imported.",
-  only_here: "Backups live only in this browser. Export the ones you want to keep.",
   reimport: "Re-imports are trusted only while this browser keeps its backups.",
   in_use: "This backup is in use by the running job.",
   not_backup: "This zip isn't a Sweetspot backup.",
@@ -52,7 +51,7 @@ export const TEXT = {
   interrupted: (slots) => `A write to patch(es) ${slots} was interrupted when the page closed; its outcome is uncertain.`,
   lose_restore: (nn) => `Restore previous contents for patch ${nn}`,
   lose_rerun: "Run the restore again",
-  hxone_import: "HX One backups are imported as .hx1b files.",
+  bad_settings: "The favourites, set lists and learned models in it can't be read.",
 };
 
 // A failed store operation, handled where Python handles OSError (design "Failure modes"). The IndexedDB
@@ -410,6 +409,7 @@ function metaTaken(files) {
 export const takenOf = (id, files, stored_at) => deviceOf(id) === "hxone" ? (metaTaken(files) ?? stored_at)
   : (manifestCreated(files) ?? folderTime(id) ?? stored_at);
 
+export const sizeOf = (files) => files.reduce((s, [, b]) => s + b.length, 0);
 // A newer version's extra fields on a stored record are kept (spec AC10: left untouched).
 export function backupRecord(id, files, { prior = null, created_in_this_browser = true, now = Date.now() } = {}) {
   const stored_at = prior?.stored_at ?? now;
@@ -417,7 +417,7 @@ export function backupRecord(id, files, { prior = null, created_in_this_browser 
   return {
     ...extra, id, device: deviceOf(id), kind: kindOf(id, files, prior?.kind ?? null), taken: takenOf(id, files, stored_at),
     created_in_this_browser: prior ? prior.created_in_this_browser : created_in_this_browser,
-    stored_at, files, size: files.reduce((s, [, b]) => s + b.length, 0),
+    stored_at, files, size: sizeOf(files),
   };
 }
 // a stored record from before R0 has no `device`: the folder name decides (design ADR-H6)

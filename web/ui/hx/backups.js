@@ -1,18 +1,23 @@
 // The HX One Backups drawer (docs/hxone design §Experience, ADR-H6; spec AC7, AC8, AC10):
-//   HX One · 2026-12-20 11:13 · 128 presets + settings · from this pedal (fw 3.83)   [Export .hx1b] [Restore…] [Delete]
-//   HX One · before saving 015 · 2026-12-20 12:40                                     [Restore…] [Export .zip] [Delete]
-//   [Take a full backup] [Import .hx1b…]
+//   [Take a full backup] [Import…]                      Import… takes an .hx1b file, or a zip from any Sweetspot drawer
+//   Last downloaded 3 days ago. 5 backups are newer.   [Download everything]                             (archive.js)
+//   HX One · 2026-12-20 11:13 · 128 presets + settings · from this pedal (fw 3.83)    [Restore…] [Export] [Delete]
+//   HX One · before saving 015 · 2026-12-20 12:40                                     [Restore…] [Export] [Delete]
 // Restore… picker: All 128 / Choose presets…, neither picked beforehand (docs/hxone-ui spec U14), and Settings
 // (globals) as a separate checkbox; then a confirmation that names what is written: "Restore 127 Spin Cycle to HX One?",
 // "Restore 127 of the 128 presets (all but 005 Vital Dist) to HX One?": a count never reads like a preset number
-import { $, el, button, toast, openDialog, closeDialog, actions, download, pickFile, n3, span, busyWith } from "./dom.js";
+import { $, el, button, toast, openDialog, closeDialog, actions, pickFile, n3, span, busyWith } from "./dom.js";
 import { placeDrawer } from "./app.js";
 import { writeZip, exportFolders } from "../../engine/zip.js";
+import * as archive from "../archive.js";
+import { ensurePersist, persistNote, persistWarning } from "../backups.js";
+import { download } from "../download.js";
 
 let ctx = null;
 let isOpen = false;
 let rows = null;     // the last list, newest first
-let notice = null;   // the import result shown at the top
+let kept = null;     // archive.js's status(): what was sent to the owner's downloads
+let notice = null;   // {text, bad}: the import result shown at the top
 
 export function initBackups(c) { ctx = c; }
 export const backupsOpen = () => isOpen;
@@ -20,6 +25,7 @@ export const backupsOpen = () => isOpen;
 export function openBackups() {
   isOpen = true;
   $("btn-backups").setAttribute("aria-expanded", "true");
+  ensurePersist().finally(() => refresh());
   refresh();
 }
 export function closeBackups(returnFocus = true) {
@@ -31,7 +37,7 @@ export function closeBackups(returnFocus = true) {
 }
 
 async function refresh() {
-  try { rows = await ctx.call("backups_list"); } catch (e) { rows = []; toast(ctx.errText(e), true); }
+  try { [rows, kept] = await Promise.all([ctx.call("backups_list"), archive.status()]); } catch (e) { rows = []; toast(ctx.errText(e), true); }
   renderBackups(ctx.getState());
 }
 
@@ -41,7 +47,7 @@ function rowText(b) {
   if (b.kind === "damaged") return `HX One · ${b.id} · can't be read: ${b.error}`;
   if (b.kind === "safety") {
     const what = b.slots.length === 1 && !b.globals ? `before saving ${n3(b.slots[0])}` : `before writing ${span([...b.slots, ...(b.globals ? ["globals"] : [])])}`;
-    return `HX One · ${what} · ${when(b.taken)}`;
+    return `HX One · ${what} · ${when(b.taken)}${b.trusted ? "" : " · from a file"}`;
   }
   const what = `${b.slots.length} presets${b.globals ? " + settings" : ""}`;
   const from = b.kind === "file" || !b.trusted ? "from a file" : `from this pedal (fw ${b.display})`;
@@ -66,16 +72,20 @@ export function renderBackups(st) {
   const take = button("Take a full backup", "btn primary", () => takeBackup());
   take.dataset.key = "take";
   take.disabled = st.status !== "connected" || Boolean(busyWith(st));
-  const imp = button("Import .hx1b…", "btn", () => importHx1b());
+  const imp = button("Import…", "btn", () => importFile());
   imp.dataset.key = "import";
   top.append(take, imp);
-  const parts = [head, top];
+  const parts = [head, top, archive.everything({ el, button, toast, errText: ctx.errText }, kept, "hxone", refresh)];
+  const warn = persistWarning(el);
+  if (warn) parts.push(warn);
   if (notice) {
-    const n = el("div", "bk-warn");
-    n.append(el("span", "t", notice), button("Dismiss", "btn small", () => { notice = null; renderBackups(ctx.getState()); }));
+    const n = el("div", "banner" + (notice.bad ? " bad" : ""));
+    n.setAttribute("role", "status");
+    const gone = button("Dismiss", "btn small", () => { notice = null; renderBackups(ctx.getState()); });
+    gone.dataset.key = "dismiss";  // the focus then goes to ✕, not out of the drawer
+    n.append(el("span", "t", notice.text), gone);
     parts.push(n);
   }
-  parts.push(el("p", null, "Backups live only in this browser. Export the ones you want to keep."));
   if (rows === null) parts.push(el("p", "sub", "Loading…"));
   else if (!rows.length) parts.push(el("p", "sub", "No HX One backups in this browser yet."));
   for (const b of rows ?? []) {
@@ -87,12 +97,9 @@ export function renderBackups(st) {
     const btns = el("div", "bk-btns");
     const busy = st.status !== "connected" || Boolean(busyWith(st));
     const mk = (text, key, fn, disabled = false) => { const bb = button(text, "btn small", fn); bb.dataset.key = `${key}:${b.id}`; bb.disabled = disabled; btns.append(bb); return bb; };
-    if (b.kind === "safety") {
+    if (b.kind !== "damaged") {
       mk("Restore…", "restore", () => restoreDialog(b), busy);
-      mk("Export .zip", "export", () => exportBackup(b));
-    } else if (b.kind !== "damaged") {
-      mk("Export .hx1b", "export", () => exportBackup(b));
-      mk("Restore…", "restore", () => restoreDialog(b), busy);
+      mk("Export", "export", () => exportBackup(b.id).catch((e) => toast(ctx.errText(e), true)));
     }
     mk("Delete", "delete", () => deleteDialog(b), st.busy_with === "restore");
     r.append(btns);
@@ -102,40 +109,55 @@ export function renderBackups(st) {
   placeDrawer(box);
   if (old && old.isEqualNode(box)) return;  // nothing changed: replacing a button between press and release would lose the click
   if (old) old.replaceWith(box); else $("body").append(box);
-  if (keep) box.querySelector(`[data-key="${CSS.escape(keep)}"]`)?.focus();
+  if (keep) {  // on the same control, or on ✕ if that is gone or off now: outside the drawer, Escape wouldn't close it
+    const again = box.querySelector(`[data-key="${CSS.escape(keep)}"]`);
+    (again && !again.disabled ? again : x).focus();
+  }
 }
 
 async function takeBackup() {
   try {
     const ref = await ctx.job(() => ctx.call("backup"));
-    toast(`Backed up 128 presets + settings${Object.keys(ref.invalid).length ? ` (${Object.keys(ref.invalid).length} didn't pass the checks)` : ""}`);
+    const done = `Backed up 128 presets + settings${Object.keys(ref.invalid).length ? ` (${Object.keys(ref.invalid).length} didn't pass the checks)` : ""}`;
+    try {
+      toast(`${done}. Sent ${await exportBackup(ref.id)} to your browser's downloads. Not there? Use Export in Backups.`, false, 8000);
+    } catch (e) {  // it is stored all the same
+      toast(done);
+      toast(`Couldn't make the file: ${ctx.errText(e)} The backup is in this browser.`, true);
+    }
   } catch (e) {
     toast(ctx.errText(e), true);
   }
   refresh();
 }
 
-async function importHx1b() {
-  const f = await pickFile(".hx1b");
+async function importFile() {
+  const f = await pickFile(".hx1b,.zip,application/zip");
   if (!f) return;
+  if (f.bytes[0] === 0x50 && f.bytes[1] === 0x4b) {  // "PK": a zip, whatever it is called
+    try { notice = await archive.importZip(f.bytes, f.name); } catch (e) { notice = { text: ctx.errText(e), bad: true }; }
+    return refresh();
+  }
   try {
     const ref = await ctx.call("import", { data: f.bytes });
     const bad = Object.keys(ref.invalid);
-    notice = `Imported ${f.name} (128 presets + settings)${bad.length ? `; ${bad.length} didn't pass the checks and can't be restored` : ""}.`;
+    await archive.notedStored(ref.id);
+    notice = { text: `Imported ${f.name} (128 presets + settings)${bad.length ? `; ${bad.length} didn't pass the checks and can't be restored` : ""}.`, bad: false };
   } catch (e) {
-    notice = `${f.name} isn't an HX One backup: ${ctx.errText(e)}`;
+    notice = { text: `${f.name} isn't an HX One backup: ${ctx.errText(e)}`, bad: true };
   }
-  refresh();
+  return refresh();
 }
 
-async function exportBackup(b) {
-  try {
-    const ex = await ctx.call("backup_export", { id: b.id });
-    if (ex.kind === "hx1b") download(ex.name, ex.bytes);
-    else download(ex.name, writeZip(exportFolders([{ folder: ex.folder, files: ex.files }])), "application/zip");
-  } catch (e) {
-    toast(ctx.errText(e), true);
-  }
+// one backup to the owner's downloads -> its file's name: a full backup or an import as its .hx1b, a pre-save one as a zip
+async function exportBackup(id) {
+  const ex = await ctx.call("backup_export", { id });
+  const blob = ex.kind === "hx1b" ? new Blob([ex.bytes], { type: "application/octet-stream" })
+    : new Blob([writeZip(exportFolders([{ folder: ex.folder, files: ex.files }]))], { type: "application/zip" });
+  download({ filename: ex.name, blob });
+  await archive.notedStored(id);
+  if (isOpen) refresh();
+  return ex.name;
 }
 
 function deleteDialog(b) {
@@ -224,6 +246,7 @@ function confirmRestore(b, slots, globals, to, left) {
   }
   if (left.length) parts.push(el("p", null, `Not restored, as they didn't pass the checks: ${left.map(label).join(", ")}.`));
   if (globals) parts.push(el("p", null, "Writing settings: the pedal pauses for about 17 s."));
+  parts.push(persistNote(null));
   openDialog(...parts, actions(button("Cancel", "btn", closeDialog), button(`Restore ${what}`, "btn primary", () => {
     closeDialog();
     const written = to !== null ? [to] : [...slots, ...(globals ? ["globals"] : [])];

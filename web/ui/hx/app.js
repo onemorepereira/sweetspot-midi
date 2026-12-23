@@ -18,6 +18,8 @@ import { createPanel } from "../panel.js";
 import { choices } from "../choices.js";
 import { createHover } from "../hover.js";
 import { openPrefs } from "../prefs.js";
+import { useModels, usePrefs } from "../archive.js";
+import { ensurePersist } from "../backups.js";
 import { createStage, editSets } from "../stage.js";
 import { explain, startingPoints } from "../explain.js";
 import { INT } from "../../hxone/record.js";
@@ -70,6 +72,8 @@ export async function mountHx({ app, models_data }) {
   log.addEventListener("click", () => (logOpen ? closeLog() : (closeSettings(false), closeBackups(false), openLog())));
   prefs = await openPrefs(app.prefs, "ui:hxone", 128, { onchange: rerender, onfail: () => toast("This browser can't store favourites and set lists: they last until you close the page.", true) });
   hx = await app.startHx({ models_data, push: onMessage });
+  usePrefs("ui:hxone", prefs);
+  useModels(hx);
   live = createLiveControls(sendCc, rerender);
   tuner.addEventListener("click", () => live.show(live.view === TUNER ? HOME : TUNER));
   bar = createBar();
@@ -339,6 +343,7 @@ const PROGRESS = { backup: (s) => `Backing up ${s === "globals" ? "the settings"
 async function runWrite(op, args, { slots = [], onOk = null, label = null, origin = null } = {}) {
   const opts = { ...(args.opts ?? {}) };
   const names = S.names;  // the presets as they were called before the job
+  ensurePersist();  // asked once; not waited for: the backup is stored whatever the answer
   for (;;) {
     let res;
     try {

@@ -146,7 +146,7 @@ test("AC12: a second tab says so, offers Reload and Backups (list and export onl
   await button(box, "Backups").click();
   const drawer = second.locator("#backups-drawer");
   await expect(drawer).toContainText("Import and delete work in the tab that has the pedal.");
-  await expect(button(drawer, "Import .zip")).toHaveCount(0);
+  await expect(button(drawer, "Import…")).toHaveCount(0);
   await expect(button(drawer, "Delete")).toHaveCount(0);
   expect(await second.evaluate(() => window.__midi === undefined)).toBe(true);  // MIDI never even asked for
 });

@@ -44,7 +44,7 @@ For the MS-50G+ it does what the local app does (below), with effects grouped by
 - copy, swap, back up and restore presets, and export or import `.hx1b` files (the Librarian's format);
 - use the live controls: ON, bypass, FLUX, expression, tuner and tap tempo.
 
-**Backups live in that browser**, on that computer. Export the ones you want to keep. Use one program per pedal at a time.
+**Backups, favourites and set lists live in that browser**, on that computer, and a browser can clear its data. A full backup also goes to your downloads as a file. **Download everything**, in Backups, puts all of it in a zip, for both pedals, and Import… reads it back in any browser. Use one program per pedal at a time.
 
 ## Install the command line and the local app
 

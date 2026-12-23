@@ -43,17 +43,6 @@ export function lockDialog(on) { locked = on; }
 export function closeDialog() { if (!locked) $("dlg").close(); }
 $("dlg").addEventListener("cancel", (e) => { if (locked) e.preventDefault(); });
 
-// a file to the owner's downloads
-export function download(name, bytes, type = "application/octet-stream") {
-  const url = URL.createObjectURL(new Blob([bytes], { type }));
-  const a = el("a");
-  a.href = url; a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
-
 // a file the owner picks (an <input type=file>); resolves with {name, bytes} or null
 export function pickFile(accept) {
   return new Promise((resolve) => {

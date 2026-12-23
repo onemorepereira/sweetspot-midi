@@ -42,7 +42,8 @@ With AUTO SAVE on, the pedal keeps a live copy of the playing patch and stores i
 - Plain JavaScript modules: no framework, no build step, no dependencies at run time. `tools/build_web.sh` only copies three data files into `web/data/`.
 - `index.html` loads `ui/app.js`. `web/ui/zoom` and `web/ui/hx` hold each pedal's screens; the rest of `web/ui` is shared.
 - The page works under a strict Content-Security-Policy (`deploy/nginx.conf`): scripts and styles only from the site itself, none inline, and connections only to itself. Names from a pedal or a file are always set as text, never as HTML.
-- Backups, favourites, set lists, learned models and the signing key live in the browser's IndexedDB. They never leave the computer unless the user exports them.
+- Backups, favourites, set lists, learned models and the signing key live in the browser's IndexedDB. They never leave the computer unless the user exports them. The key can't be exported at all.
+- "Download everything" (`web/ui/archive.js`) is a zip with one folder per backup, as stored, and `sweetspot-settings/settings.json` (v1: favourites, set lists, learned models). People keep these files, so later versions must go on reading them. `web/engine/zip.js` treats every zip as untrusted: names, sizes and checksums are checked before anything is stored, an import only adds, and a backup counts as this browser's own only if its signature verifies.
 - Web MIDI needs a secure page: `https://`, or `localhost`.
 
 ## Data

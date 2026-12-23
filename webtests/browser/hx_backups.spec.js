@@ -51,20 +51,23 @@ test("AC7, AC8, AC10: full backup, import and export of .hx1b, and a restore wit
   await connected(page);
   await page.getByRole("button", { name: "Backups" }).click();
   await expect(drawer(page)).toContainText("No HX One backups in this browser yet.");
-  await drawer(page).getByRole("button", { name: "Take a full backup" }).click();
+  const [auto] = await Promise.all([page.waitForEvent("download"), drawer(page).getByRole("button", { name: "Take a full backup" }).click()]);  // a file comes with it
+  expect(auto.suggestedFilename()).toMatch(/^hxone-\d{8}-\d{6}\.hx1b$/);
+  await expect(page.locator(".toast").last()).toHaveText(`Backed up 128 presets + settings. Sent ${auto.suggestedFilename()} to your browser's downloads. Not there? Use Export in Backups.`);
   await expect(drawer(page).locator(".bk-row .bk-line").first()).toHaveText(/^HX One · \d{4}-\d\d-\d\d \d\d:\d\d · 128 presets \+ settings · from this pedal \(fw 3\.83\)$/, { timeout: 10000 });
+  await expect(drawer(page).getByRole("button", { name: "Close the backups" })).toBeFocused();  // the button was off meanwhile: the focus stays in the drawer
   // the .hx1b export is the owner's Librarian file, byte for byte (spec AC7)
-  const [dl] = await Promise.all([page.waitForEvent("download"), drawer(page).getByRole("button", { name: "Export .hx1b" }).click()]);
+  const [dl] = await Promise.all([page.waitForEvent("download"), drawer(page).getByRole("button", { name: "Export", exact: true }).click()]);
   expect(createHash("sha256").update(readFileSync(await dl.path())).digest("hex")).toBe(createHash("sha256").update(readFileSync("tests/fixtures/hxone/HX One.hx1b")).digest("hex"));
   // an import is "from a file"
-  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import .hx1b…" }).click()]);
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import…" }).click()]);
   await chooser.setFiles("tests/fixtures/hxone/HX One.hx1b");
-  await expect(drawer(page).locator(".bk-warn .t")).toHaveText("Imported HX One.hx1b (128 presets + settings).");
+  await expect(drawer(page).locator(".banner .t")).toHaveText("Imported HX One.hx1b (128 presets + settings).");
   await expect(drawer(page).locator(".bk-row .bk-line", { hasText: "from a file" })).toHaveCount(1);
   // a crafted file is refused
-  const [c2] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import .hx1b…" }).click()]);
+  const [c2] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import…" }).click()]);
   await c2.setFiles({ name: "bad.hx1b", mimeType: "application/octet-stream", buffer: Buffer.alloc(1000) });
-  await expect(drawer(page).locator(".bk-warn .t")).toHaveText("bad.hx1b isn't an HX One backup: an .hx1b file is 187,313 bytes; this one is 1,000");
+  await expect(drawer(page).locator(".banner .t")).toHaveText("bad.hx1b isn't an HX One backup: an .hx1b file is 187,313 bytes; this one is 1,000");
   // restore everything from the full backup, the settings included
   const full = drawer(page).locator(".bk-row", { hasText: "from this pedal" });
   await full.getByRole("button", { name: "Restore…" }).click();
@@ -238,4 +241,72 @@ test("R39: a restore that fails partway offers to put back every preset it wrote
   await dlg(page).getByRole("button", { name: "Restore previous contents" }).click();
   await expect(page.locator(".toast").last()).toHaveText("Restored 020–024, checked", { timeout: 15000 });
   expect(await names(page, [20, 21, 22, 23, 24])).toEqual(mine);
+});
+
+test("a pre-save backup goes out as a zip and comes back from it, trusted; Download everything works here too", async ({ page }, info) => {
+  await connected(page);
+  await more(page, "Copy to…");
+  await dlg(page).getByLabel("Copy to slot").selectOption("20");
+  await dlg(page).getByRole("button", { name: "Copy", exact: true }).click();
+  await expect(page.locator(".toast").last()).toHaveText("Wrote 020, checked.", { timeout: 10000 });
+  await page.getByRole("button", { name: "Backups" }).click();
+  const rows = drawer(page).locator(".bk-row"), line = drawer(page).locator(".bk-status");
+  await expect(line).toHaveText("1 backup is only in this browser.");
+  const text = await rows.locator(".bk-line").first().textContent();
+  expect(text).toMatch(/^HX One · before saving 020 · \d{4}-\d\d-\d\d \d\d:\d\d$/);
+  const [dl] = await Promise.all([page.waitForEvent("download"), rows.getByRole("button", { name: "Export", exact: true }).click()]);
+  expect(dl.suggestedFilename()).toMatch(/^hxone-safety-\d{8}-\d{6}\.zip$/);
+  const zip = info.outputPath(dl.suggestedFilename());
+  await dl.saveAs(zip);
+  await expect(line).toHaveText("Every backup here was sent to your downloads or came from a file.");
+  await rows.getByRole("button", { name: "Delete" }).click();
+  await dlg(page).getByRole("button", { name: "Delete" }).click();
+  await expect(rows).toHaveCount(0);
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import…" }).click()]);
+  await chooser.setFiles(zip);
+  await expect(drawer(page).locator(".banner .t")).toHaveText(/^Imported \d{4}-\d\d-\d\d \d\d:\d\d \(HX One, 1 preset\)\.$/);
+  await expect(rows.locator(".bk-line").first()).toHaveText(text);  // no "from a file": this browser's key verifies it
+  await rows.getByRole("button", { name: "Restore…" }).click();
+  await dlg(page).getByRole("button", { name: "Restore…" }).click();
+  await dlg(page).getByRole("button", { name: /^Restore 020/ }).click();
+  await expect(page.locator(".toast").last()).toHaveText("Restored 020, checked", { timeout: 15000 });
+  expect(await names(page, [20])).toEqual(["Arbitrator Fuzz"]);
+  const [everything] = await Promise.all([page.waitForEvent("download"), drawer(page).getByRole("button", { name: "Download everything" }).click()]);
+  expect(everything.suggestedFilename()).toMatch(/^sweetspot-everything-\d{8}-\d{6}\.zip$/);
+  await expect(line).toHaveText("Last downloaded today. No backups are newer.");
+  // and it is read back in this drawer
+  const both = info.outputPath(everything.suggestedFilename());
+  await everything.saveAs(both);
+  await expect(rows).toHaveCount(2);  // the copy's, and the restore's own
+  await rows.first().getByRole("button", { name: "Delete" }).click();
+  await dlg(page).getByRole("button", { name: "Delete" }).click();
+  await expect(rows).toHaveCount(1);
+  const [c2] = await Promise.all([page.waitForEvent("filechooser"), drawer(page).getByRole("button", { name: "Import…" }).click()]);
+  await c2.setFiles(both);
+  await expect(drawer(page).locator(".banner .t")).toHaveText("Imported 1 backup, 1 was already stored.");
+  await expect(rows).toHaveCount(2);
+  await drawer(page).getByRole("button", { name: "Dismiss" }).press("Enter");
+  await expect(drawer(page).getByRole("button", { name: "Close the backups" })).toBeFocused();
+});
+
+test.describe("persist() refused", () => {
+  test.use({ midi: { names: [], hx: { name: "HX One MIDI 1" }, persist: false } });
+  test("the drawer and the dialogs before a write warn, as on the MS-50G+'s page", async ({ page }) => {
+    await connected(page);
+    await page.getByRole("button", { name: "Backups" }).click();
+    await expect(drawer(page).locator(".bk-warn")).toContainText("This browser may clear stored backups.");
+    await drawer(page).getByRole("button", { name: "Close the backups" }).click();
+    await more(page, "Copy to…");
+    await expect(dlg(page)).toContainText("This browser may clear stored backups.");
+  });
+  test("the first write asks the browser too, without the drawer: the next dialog knows the answer", async ({ page }) => {
+    await connected(page);
+    await more(page, "Copy to…");
+    await expect(dlg(page)).not.toContainText("This browser may clear stored backups.");
+    await dlg(page).getByLabel("Copy to slot").selectOption("20");
+    await dlg(page).getByRole("button", { name: "Copy", exact: true }).click();
+    await expect(page.locator(".toast").last()).toHaveText("Wrote 020, checked.", { timeout: 10000 });
+    await more(page, "Copy to…");
+    await expect(dlg(page)).toContainText("This browser may clear stored backups.");
+  });
 });
