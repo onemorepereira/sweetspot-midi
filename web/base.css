@@ -43,7 +43,7 @@ select { height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var
 .dev-now, .dev button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--soft); font-weight: 500; font-size: 13.5px; white-space: nowrap; }
 .dev-now { background: var(--raised); color: var(--text); }
 .dev button:hover { color: var(--text); }
-.status { margin-left: 6px; color: var(--soft); font-size: 13px; white-space: nowrap; }
+.status { min-width: 0; margin-left: 6px; overflow: hidden; text-overflow: ellipsis; color: var(--soft); font-size: 13px; white-space: nowrap; }
 .tempo { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 8px; color: var(--soft); font-size: 13.5px; user-select: none; touch-action: pan-y; cursor: ns-resize; }
 .tempo .v { min-width: 40px; text-align: right; font: 700 21px var(--head); color: var(--text); }
 .tempo.changed .v { color: var(--amber); }
@@ -57,6 +57,9 @@ select { height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var
 .btn.primary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--amber-hi); }
 .btn.danger { border-color: var(--danger); background: var(--danger); color: #17130E; font-weight: 600; }
 .btn.danger:hover:not(:disabled, [aria-disabled="true"]) { background: #FF8A7C; }
+@media (max-width: 1150px) { .top .btn { padding: 0 8px; } #status-short .conn { display: none; } }  /* the light says it too */
+a.btn { text-decoration: none; }
+a.btn:hover { color: var(--text); }
 .btn.small { height: 32px; padding: 0 10px; font-size: 13px; }
 .btn[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: #17130E; }
 .btn[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) { background: #FFFFFF; }
@@ -80,9 +83,9 @@ select { height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var
 .switch-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--amber-line); background: transparent; color: var(--amber-ink); font-size: 13px; }
 .switch-btn[aria-checked="true"] { border-color: var(--amber); }
 /* over the gap in the top bar, where it covers no control; a row of its own where the window has no such gap */
-#notice .notice { position: fixed; left: 300px; top: 8px; z-index: 24; display: flex; align-items: center; gap: 8px; font-size: 13px; width: max-content; max-width: calc(100vw - 32px); padding: 4px 5px 4px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--raised); color: var(--text-2); box-shadow: 0 10px 30px #0009; }
+#notice .notice { position: fixed; left: 400px; top: 8px; z-index: 24; display: flex; align-items: center; gap: 8px; font-size: 13px; width: max-content; max-width: calc(100vw - 32px); padding: 4px 5px 4px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--raised); color: var(--text-2); box-shadow: 0 10px 30px #0009; }
 
-@media (max-width: 1290px) { #notice .notice { position: static; width: auto; max-width: none; margin: 8px 12px 0; justify-content: space-between; box-shadow: none; } }
+@media (max-width: 1560px) { #notice .notice { position: static; width: auto; max-width: none; margin: 8px 12px 0; justify-content: space-between; box-shadow: none; } }
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
 .solo .body { grid-template-columns: minmax(0, 1fr); }
 .solo .rail, .solo .bar { display: none; }
@@ -426,7 +429,7 @@ dialog::backdrop { background: #000A; }
   .top { position: sticky; top: 0; z-index: 20; min-height: 56px; padding: 6px 10px; gap: 6px; }
   .top .btn { padding: 0 12px; }
   #btn-list, #btn-menu { display: inline-flex; }
-  #btn-tuner, #btn-stage, #btn-backups, #btn-settings, #btn-log, #btn-device { display: none; }
+  #btn-tuner, #btn-stage, #btn-backups, #btn-settings, #btn-log, #btn-help, #btn-device { display: none; }
   .status { margin: 0; }
   .dev { background: none; padding: 0; }
   .dev-now { background: none; padding: 0 4px; }

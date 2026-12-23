@@ -61,14 +61,29 @@ test("docs/hxone-ui: no inline style or handler attribute set from JS (the CSP b
   assert.deepEqual(hits(/setAttribute\(\s*["'`](style|on[a-z]+)["'`]/).map(([n, l]) => `${n}:${l}`), []);
 });
 
-test("AC2: index.html works under the production CSP: no inline script, style or handler; same-origin only", () => {
-  const html = readFileSync(join(WEB, "index.html"), "utf8");
+const PAGES = ["index.html", "help.html"].map((name) => ({ name, html: readFileSync(join(WEB, name), "utf8") }));
+const REPO = "https://github.com/onemorepereira/sweetspot-midi";
+for (const { name, html } of PAGES) test(`AC2: ${name} works under the production CSP: no inline script, style or handler; same-origin only`, () => {
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     assert.match(m[1], /\bsrc="[^":]+"/, "scripts are files from this origin");
     assert.equal(m[2].trim(), "", "no inline script");
   }
   assert.doesNotMatch(html, /<style\b|\sstyle=|\son[a-z]+=|javascript:/i);
-  assert.doesNotMatch(html, /(src|href)="(https?:)?\/\//i, "nothing from another origin");
+  // a link the visitor follows may lead to the repository, in a new tab; nothing else is from another origin
+  const links = [...html.matchAll(/<a\b[^>]*\bhref="(?:https?:)?\/\/[^>]*>/gi)].map((m) => m[0]);
+  for (const a of links) { assert.ok(a.includes(`href="${REPO}`), a); assert.match(a, /target="_blank" rel="noopener"/, a); }
+  assert.doesNotMatch(links.reduce((s, a) => s.replace(a, ""), html), /(src|href)="(https?:)?\/\//i, "nothing from another origin");
+});
+
+test("help: every link to a part of a page leads somewhere, and no id is used twice", () => {
+  const ids = Object.fromEntries(PAGES.map(({ name, html }) => [name, [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])]));
+  for (const [name, all] of Object.entries(ids)) assert.deepEqual(all.filter((x, i) => all.indexOf(x) !== i), [], name);
+  for (const { name, html } of PAGES) {
+    for (const [, page, id] of html.matchAll(/href="([^"#:]*)#([^"]+)"/g)) assert.ok(ids[page || name].includes(id), `${name}: ${page}#${id}`);
+  }
+  const used = JS.flatMap(({ text }) => [...text.matchAll(/\bhelp(?:Link\(|: (?:kind === "busy" \? )?)"([a-z-]+)"(?: : "([a-z-]+)")?/g)].flatMap((m) => [m[1], m[2]].filter(Boolean)));
+  assert.deepEqual([...new Set(used)].sort(), ["browsers", "in-use", "not-found", "refused", "second-tab", "stopped"]);
+  for (const id of used) assert.ok(ids["help.html"].includes(id), id);
 });
 
 test("AC2: the app's JS fetches only its own data files", () => {

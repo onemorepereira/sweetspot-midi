@@ -37,6 +37,8 @@ and open http://localhost:8000. (Opening `index.html` as a file doesn't work.) T
 2. Open the page and allow MIDI access. Firefox asks you to install a small permission add-on for the site.
 3. With both pedals connected, pick one. **Switch to …** at the top changes pedal.
 
+**Help** at the top of the page has a guide for each pedal and what to do when something goes wrong.
+
 For the MS-50G+ it does what the local app does (below), with effects grouped by kind. For the HX One you can:
 
 - browse the 128 presets by kind or number, search them, and load one on the pedal (loading drops unsaved changes made on the pedal, without asking);

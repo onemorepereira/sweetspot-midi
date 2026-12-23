@@ -9,7 +9,7 @@
 //   bar      ../bar.js: Undo, Redo, Compare, the tip, Explain, Revert, Save. No A/B: edits are heard after saving
 // The mount loads hx.css in place of app.css, on top of base.css (R10: neither pedal's own styles reach the other's screens).
 // Every name is text (textContent), with anything outside 0x20-0x7E shown as "?" (docs/hxone spec AC5).
-import { $, el, button, toast, openDialog, closeDialog, actions, n3, span, busyWith } from "./dom.js";
+import { $, el, button, toast, openDialog, closeDialog, actions, n3, span, busyWith, connectedShort, helpLink } from "./dom.js";
 import { displayName } from "../../hxone/record.js";
 import { TEXT, NO_SELECT_DURING } from "../../hxone/engine.js";
 import { closeMenu, openMenu } from "../menu.js";
@@ -61,7 +61,6 @@ async function swapStyles() {
 
 export async function mountHx({ app, models_data }) {
   app.setDevice("hxone");
-  document.title = "Sweetspot MIDI · HX One";
   await swapStyles();
   // the shell's header buttons, without the MS-50G+ UI's listeners: cloned, then wired here
   const fresh = (id) => { const b = $(id); const c = b.cloneNode(true); b.replaceWith(c); return c; };
@@ -212,8 +211,9 @@ function setStatus(kind, text) {
   $("status-led").className = "led" + (kind === "ok" ? " ok" : kind === "wait" ? " pulse" : " bad");
   $("status-text").replaceChildren(...[text].flat());
   $("status").title = $("status-text").textContent;
+  if (kind === "ok") $("status").dataset.firmware = S.display; else delete $("status").dataset.firmware;
   const scan = S?.scan ?? null;
-  $("status-short").textContent = kind !== "ok" ? $("status-text").textContent : scan === null ? "Connected" : `Reading presets… ${scan + 1}/128`;
+  $("status-short").replaceChildren(...(kind !== "ok" ? [$("status-text").textContent] : scan === null ? connectedShort(S.display) : [`Reading presets… ${scan + 1}/128`]));
 }
 
 // "Connected, firmware 3.83. The pedal is on 010 Adriatic Delay", with the preset scan's progress while it runs
@@ -225,7 +225,7 @@ function connectedText(st) {
   return parts;
 }
 
-function stateScreen({ title, text, actions: btns = [], extra = [], stay = false }) {
+function stateScreen({ title, text, actions: btns = [], extra = [], stay = false, help = null }) {
   setStatus("bad", title);
   for (const id of ["rail", "btn-settings", "btn-list", "btn-tuner", "btn-stage"]) $(id).classList.add("hidden");
   document.body.classList.add("solo");
@@ -241,7 +241,7 @@ function stateScreen({ title, text, actions: btns = [], extra = [], stay = false
   const box = el("div", "state-screen");
   box.append(el("h2", null, title));
   if (text) box.append(el("p", null, text));
-  box.append(...extra, ...btns);
+  box.append(...extra, ...btns, ...(help ? [helpLink(help)] : []));
   $("main").replaceChildren(box);
   const first = box.querySelector("button, input");
   if (first && !box.contains(document.activeElement)) first.focus({ preventScroll: true });
@@ -250,10 +250,10 @@ function stateScreen({ title, text, actions: btns = [], extra = [], stay = false
 const reconnect = () => button("Reconnect", "btn primary", () => call("connect").catch(() => {}));
 const SCREENS = {
   not_hxone: () => ({ title: "Not an HX One", text: TEXT.not_hxone }),
-  not_answering: () => ({ title: "HX One stopped answering", text: TEXT.not_answering, stay: true, actions: [reconnect()] }),
-  lost: () => ({ title: "HX One disconnected", text: TEXT.lost, stay: true, actions: [reconnect()] }),
-  not_found: () => ({ title: "HX One not found", text: TEXT.not_found, stay: true, actions: [button("Retry", "btn primary", () => call("connect").catch(() => {}))] }),
-  busy: () => ({ title: "The HX One is in use", text: TEXT.busy, actions: [button("Retry", "btn primary", () => call("connect").catch(() => {}))] }),
+  not_answering: () => ({ title: "HX One stopped answering", text: TEXT.not_answering, stay: true, help: "stopped", actions: [reconnect()] }),
+  lost: () => ({ title: "HX One disconnected", text: TEXT.lost, stay: true, help: "stopped", actions: [reconnect()] }),
+  not_found: () => ({ title: "HX One not found", text: TEXT.not_found, stay: true, help: "not-found", actions: [button("Retry", "btn primary", () => call("connect").catch(() => {}))] }),
+  busy: () => ({ title: "The HX One is in use", text: TEXT.busy, help: "in-use", actions: [button("Retry", "btn primary", () => call("connect").catch(() => {}))] }),
   error: (st) => ({ title: "HX One error", text: st.message, actions: [reconnect()] }),
 };
 

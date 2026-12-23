@@ -1,0 +1,57 @@
+/* The pages to read: the first page (index.html's template) and help.html. base.css has the fonts, colours and buttons. */
+.page { flex: none; width: 100%; max-width: 1080px; margin: 0 auto; padding: 42px 4px 26px; }
+.page h1 { font: 700 40px/1.12 var(--head); text-wrap: balance; }
+.page h2 { margin-bottom: 16px; font: 700 24px var(--head); }
+.page h3 { margin-bottom: 6px; font: 600 16px var(--body); }
+.page p, .page li { color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.page ul, .page ol { margin: 0; padding-left: 20px; }
+.page li + li { margin-top: 6px; }
+.page p + p, .page p + ul, .page p + ol, .page ul + p, .page ol + p { margin-top: 10px; }
+.page section { margin-top: 56px; }
+.page figure { margin: 0; }
+.page img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 12px; }
+.page figcaption { margin-top: 8px; color: var(--soft); font-size: 13px; }
+.page .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; }
+.page .hero p { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+.page .hero .small { margin-top: 12px; color: var(--soft); font-size: 13px; }
+.page .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.page .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.page .cta .btn { height: 44px; padding: 0 20px; font-size: 15px; }
+.page .risk { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-bg); color: var(--amber-ink); }
+.page .no-midi { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-bg); }
+.page .no-midi h2 { margin: 0; font-size: 18px; }
+.page .no-midi p { margin-top: 6px; color: var(--amber-ink); font-size: 15px; }
+.page .foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; line-height: 1.6; }
+.page .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
+
+/* the top bar while the first page shows: the site's name, Help and Backups */
+.welcome .dev, .welcome .dev-now, .help .dev { padding: 0; background: none; }
+.welcome #dev-name, .help .brand { font: 700 17px var(--head); color: var(--text); text-decoration: none; }
+.welcome #btn-log, .welcome #btn-menu { display: none; }
+.welcome #btn-help, .welcome #btn-backups { display: inline-flex; }
+
+/* help.html: the contents beside the text */
+.help .app { height: auto; min-height: 100dvh; }
+.help .top { position: sticky; top: 0; z-index: 2; }
+.help .page { padding: 42px 24px 26px; }
+.help .cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; margin-top: 28px; }
+.help .toc { position: sticky; top: 84px; align-self: start; }
+.help .toc ul { padding: 0; list-style: none; }
+.help .toc a { display: block; padding: 4px 0; color: var(--soft); font-size: 14px; text-decoration: none; }
+.help .toc a:hover { color: var(--text); text-decoration: underline; }
+.help section { max-width: 68ch; scroll-margin-top: 76px; }
+.help section:first-child { margin-top: 0; }
+.help h3 { margin-top: 24px; scroll-margin-top: 76px; }
+.help h2 + h3 { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .page { padding: 20px 4px 24px; }
+  .page h1 { font-size: 30px; }
+  .page .hero, .page .two, .help .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .page .cta .btn { flex: 1 1 100%; }
+  .page section { margin-top: 40px; }
+  .page .foot a, .help .toc a { padding: 10px 0; }
+  .help .page { padding: 20px 16px 24px; }
+  .help .toc { position: static; }
+  .help .toc ul { columns: 2; column-gap: 20px; }
+}

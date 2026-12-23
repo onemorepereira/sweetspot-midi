@@ -12,6 +12,7 @@ import { initArchive, usePrefs } from "./archive.js";
 import { startEngine } from "../engine/browser.js";
 import { effect_catalog } from "../engine/state.js";
 import { takeLock, DEVICE_LABELS } from "../engine/midi.js";
+import { connectedShort, helpLink } from "./hx/dom.js";
 import { mountHx, confirmLeave, leave } from "./hx/app.js";
 import { closeMenu, closeMenuIn, openMenu } from "./menu.js";
 import { controlName, effectName, valueText } from "./names.js";
@@ -119,12 +120,14 @@ const errText = (e) => (e && e.error) || String(e);
 // ---------------------------------------------------------------- whole-page states
 const SCREENS = {
   not_found: ["Pedal not found", "Plug in the MS-50G+ by USB. It appears as a MIDI device named like ZOOM MS Plus.", null],
+  no_pedal: ["Pedal not found", "Plug in your pedal by USB. The MS-50G+ shows up as ZOOM MS Plus, the HX One as HX One.", null],  // before one was seen
   busy: ["The pedal is in use", "The pedal is in use by another program. Close Sweetspot, Zoom's software or other MIDI apps, then press Retry.", "Retry"],
 };
 // a whole-page state screen: {title, text, actions: [button], extra: [nodes]}
 // stay: the pedal may come back by itself, so the stage view waits for it (ADR-X7)
-function stateScreen({ title, text, actions: btns = [], extra = [], stay = false }) {
-  setStatus("bad", title);
+// help: the anchor of its answer in help.html. kind: the light
+function stateScreen({ title, text, actions: btns = [], extra = [], stay = false, help = null, kind = "bad" }) {
+  setStatus(kind, title);
   for (const id of ["rail", "tempo", "btn-tap", "btn-tuner", "btn-stage", "btn-list"]) $(id).classList.add("hidden");
   document.body.classList.add("solo");
   showTuner(false);
@@ -140,7 +143,7 @@ function stateScreen({ title, text, actions: btns = [], extra = [], stay = false
   const box = el("div", "state-screen");
   box.append(el("h2", null, title));
   if (text) box.append(el("p", null, text));
-  box.append(...extra, ...btns);
+  box.append(...extra, ...btns, ...(help ? [helpLink(help)] : []));
   if (editorOpen()) {  // the editor stays on screen with its own notice; this state goes above it
     connectionLost();
     drawn = null;  // drawn again with a way on once the pedal is back
@@ -153,26 +156,29 @@ function stateScreen({ title, text, actions: btns = [], extra = [], stay = false
   if (first && !box.contains(document.activeElement)) first.focus({ preventScroll: true });
 }
 function screen(kind) {
-  const [title, text, action] = SCREENS[kind];
+  const [title, text, action] = SCREENS[kind === "not_found" && !zoomName ? "no_pedal" : kind];
   const extra = [];
   if (kind === "not_found" && S && S.ports_seen && S.ports_seen.length) {
     extra.push(el("p", null, "MIDI ports this browser lists:"));
     for (const p of S.ports_seen) extra.push(el("code", null, p));
   }
   if (kind === "not_found") extra.push(el("p", "sub", "Sweetspot connects by itself when the pedal appears."));
-  stateScreen({ title, text, extra, stay: kind === "not_found", actions: action ? [button(action, "btn primary", () => { call("connect").catch(() => {}); })] : [] });
+  stateScreen({ title, text, extra, stay: kind === "not_found", help: kind === "busy" ? "in-use" : "not-found", actions: action ? [button(action, "btn primary", () => { call("connect").catch(() => {}); })] : [] });
 }
+// kind: ok, wait, bad, or idle (the first page: nothing to report)
 function setStatus(kind, text) {
-  $("status-led").className = "led" + (kind === "ok" ? " ok" : kind === "wait" ? " pulse" : " bad");
+  $("status-led").className = "led" + (kind === "idle" ? " hidden" : kind === "ok" ? " ok" : kind === "wait" ? " pulse" : " bad");
   $("status-text").textContent = text;
-  $("status-short").textContent = kind === "ok" ? "Connected" : text;
+  $("status-short").replaceChildren(...(kind === "ok" ? connectedShort(S.firmware) : [text]));
   $("status").title = text;
+  if (kind === "ok") $("status").dataset.firmware = S.firmware; else delete $("status").dataset.firmware;
 }
 
 // ---------------------------------------------------------------- render
 const storeOk = () => S && S.store && S.store.status === "ok" && !S.store.waiting;
 const writesAllowed = () => S && S.model_supported && (S.firmware_tested || S.allow_untested_firmware) && storeOk();
 let wasConnected = false;
+let zoomName = null;  // what the top bar calls the Zoom, once one is known: plugged in, in use or connected
 let zoomSeen = false;  // an MS-50G+ was connected on this page: unplugging it never hands the page to the HX One
 
 function render(st) {
@@ -181,6 +187,7 @@ function render(st) {
   renderBackups(st);
   renderLog(st);
   if (connectRender(st)) { wasConnected = false; closeMenu(); return; }  // connect.js shows its own state
+  if (["connected", "busy", "choose"].includes(st.status)) nameZoom(st.status === "connected" && !st.model_supported ? "Zoom pedal" : "MS-50G+");
   if (st.status !== "connected") {
     wasConnected = false;
     closeMenu();
@@ -979,21 +986,24 @@ async function useDevice(d, remember = false) {
   if (remember) await app.rememberDevice(d);
   if (d === "hxone") {
     mounted = "hxone";
+    deviceSwitch();
     renderSettings(null);
     $("notice").replaceChildren();
     bar.hide();
     await mountHx({ app, models_data: hxModels });
-  }
-  deviceSwitch();
+  } else if (app.midi.devices().includes("ms50g")) nameZoom("MS-50G+");
   return d;
 }
-// the other pedal is present: the header offers it (the pick is remembered; the page reloads to switch)
+function nameZoom(name) { if (name !== zoomName) { zoomName = name; deviceSwitch(); } }
+// the pedal's name in the top bar and the title, or the site's until one is known. The other pedal is present: the header offers it (the pick is remembered; the page reloads to switch)
 function deviceSwitch() {
   const present = app ? app.midi.devices() : [];
   let b = $("btn-device");
   const other = mounted === "hxone" ? "ms50g" : "hxone";
-  $("dev-name").textContent = mounted === "hxone" ? "HX One" : "MS-50G+";
-  if (!present.includes(other)) { if (b) b.remove(); return; }
+  const name = mounted === "hxone" ? "HX One" : zoomName;
+  $("dev-name").textContent = name ?? "Sweetspot MIDI";
+  document.title = name ? `Sweetspot MIDI · ${name}` : "Sweetspot MIDI";
+  if (!name || !present.includes(other)) { if (b) b.remove(); return; }
   if (!b) {
     b = button("", null, async () => {
       if (!(await (mounted === "hxone" ? confirmLeave() : confirmDiscard()))) return;

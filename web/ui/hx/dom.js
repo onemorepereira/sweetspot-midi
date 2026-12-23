@@ -58,6 +58,16 @@ export function pickFile(accept) {
   });
 }
 
+// what the top bar shows of a connected pedal: "Connected · firmware 3.83"
+export const connectedShort = (firmware) => [el("span", "conn", "Connected · "), `firmware ${firmware}`];
+
+// a whole-page state's way to its answer in help.html, in a new tab so the pedal and any edits stay as they are
+export function helpLink(anchor) {
+  const a = el("a", "help-link", "Help with this");
+  a.href = `help.html#${anchor}`; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 // the job the owner waits on: the preset scan (docs/hxone-ui design R28) runs in the background and yields
 // to every other job, and so does the reading again after a failed write (R42); a session that recovers (R41) is short: no control waits
 const BACKGROUND = ["scan", "reread", "recover"];
