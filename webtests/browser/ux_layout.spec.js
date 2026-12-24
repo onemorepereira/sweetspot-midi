@@ -206,3 +206,29 @@ test.describe("both pedals", () => {
     expect(x).toBeLessThan(40);
   });
 });
+
+// a patch may hold any of them, up to six at once, and on a phone they are one above the other
+for (const [width, height] of [[320, 640], [390, 844], [844, 390], [760, 1000]]) test(`every effect keeps its controls inside its card, and apart, at ${width} by ${height}`, async ({ page }) => {
+  await connected(page);
+  await page.setViewportSize({ width, height });
+  const { seen, wrong } = await page.evaluate(async () => {
+    const [{ buildBoard }, { effect_catalog }, table] = await Promise.all([import("/ui/zoom/board.js"), import("/engine/state.js"), fetch("/data/effects_ms50gp.json").then((r) => r.json())]);
+    const all = effect_catalog(table), box = (n) => n.getBoundingClientRect(), wrong = [];
+    let seen = 0;
+    for (let at = 0; at < all.length; at += 6) {
+      const { node } = buildBoard(all.slice(at, at + 6).map((d, index) => ({ index, id: d.id, name: d.name, category: d.category, on: true, known: true,
+        params: d.params.map((p, k) => ({ ...p, no: k + 2, value: p.default })).filter((p) => !p.hidden) })), {});
+      document.querySelector("#main .board").replaceWith(node);
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      for (const ped of node.querySelectorAll(".ped")) {
+        const name = ped.getAttribute("aria-label"), card = box(ped), top = box(ped.querySelector(".ped-head")).bottom, ctls = [...ped.querySelectorAll(".ctl")].map(box);
+        seen++;
+        if (ctls.some((c) => c.bottom > card.bottom + 1 || c.right > card.right + 1 || c.left < card.left - 1)) wrong.push(`${name}: outside its card`);
+        if (ctls.some((c, i) => c.top < top - 1 || ctls.slice(i + 1).some((o) => Math.min(c.right, o.right) - Math.max(c.left, o.left) > 1 && Math.min(c.bottom, o.bottom) - Math.max(c.top, o.top) > 1))) wrong.push(`${name}: over something else`);
+      }
+    }
+    return { seen, wrong };
+  });
+  expect(seen).toBeGreaterThan(100);
+  expect(wrong).toEqual([]);
+});
