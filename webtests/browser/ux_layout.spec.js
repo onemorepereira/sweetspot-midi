@@ -207,8 +207,8 @@ test.describe("both pedals", () => {
   });
 });
 
-// a patch may hold any of them, up to six at once, and on a phone they are one above the other
-for (const [width, height] of [[320, 640], [390, 844], [844, 390], [760, 1000]]) test(`every effect keeps its controls inside its card, and apart, at ${width} by ${height}`, async ({ page }) => {
+// a patch may hold any of them, up to six at once; on a phone they are one above the other, in a small window two rows
+for (const [width, height] of [[320, 640], [390, 844], [844, 390], [760, 1000], [901, 700], [1000, 700], [1181, 700], [1280, 720], [1366, 768]]) test(`every effect keeps its controls inside its card, and apart, at ${width} by ${height}`, async ({ page }) => {
   await connected(page);
   await page.setViewportSize({ width, height });
   const { seen, wrong } = await page.evaluate(async () => {
@@ -221,10 +221,11 @@ for (const [width, height] of [[320, 640], [390, 844], [844, 390], [760, 1000]])
       document.querySelector("#main .board").replaceWith(node);
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       for (const ped of node.querySelectorAll(".ped")) {
-        const name = ped.getAttribute("aria-label"), card = box(ped), top = box(ped.querySelector(".ped-head")).bottom, ctls = [...ped.querySelectorAll(".ctl")].map(box);
+        const name = ped.getAttribute("aria-label"), card = box(ped), top = box(ped.querySelector(".ped-head")).bottom, ctls = [...ped.querySelectorAll(".ctl")].map((c) => [...c.children].filter((x) => x.checkVisibility() && !x.matches(".ctl-error")).map(box));  // a switch can be wider than its column
         seen++;
-        if (ctls.some((c) => c.bottom > card.bottom + 1 || c.right > card.right + 1 || c.left < card.left - 1)) wrong.push(`${name}: outside its card`);
-        if (ctls.some((c, i) => c.top < top - 1 || ctls.slice(i + 1).some((o) => Math.min(c.right, o.right) - Math.max(c.left, o.left) > 1 && Math.min(c.bottom, o.bottom) - Math.max(c.top, o.top) > 1))) wrong.push(`${name}: over something else`);
+        if (ctls.flat().some((c) => c.bottom > card.bottom + 1 || c.right > card.right + 1 || c.left < card.left - 1)) wrong.push(`${name}: outside its card`);
+        const over = (c, o) => Math.min(c.right, o.right) - Math.max(c.left, o.left) > 0.5 && Math.min(c.bottom, o.bottom) - Math.max(c.top, o.top) > 1;
+        if (ctls.some((c, i) => c.some((x) => x.top < top - 1 || ctls.slice(i + 1).flat().some((o) => over(x, o))))) wrong.push(`${name}: over something else`);
       }
     }
     return { seen, wrong };

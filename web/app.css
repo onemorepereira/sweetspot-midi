@@ -2,9 +2,13 @@
 .cat-amp { --paint: #C9A27A; --plate-hi: #D6B592; --plate-lo: #C9A27A; --ink: #17130E; --plate-track: #17130E40; --well: #FFFFFF2E; --well-2: #FFFFFF1F; --tint: #332A21; --paint-text: #C9A27A; }
 .cat-sfx { --paint: #A8C95A; --plate-hi: #B9D577; --plate-lo: #A8C95A; --ink: #17130E; --plate-track: #17130E40; --well: #FFFFFF2E; --well-2: #FFFFFF1F; --tint: #2C3320; --paint-text: #A8C95A; }
 
-.board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(236px, 1fr)); gap: 14px; max-height: 1000px; }
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(min-content, 1fr)); gap: 14px; max-height: 1000px; }
+.ped, .add { min-height: 236px; }
+/* three stacked choices need more than half a small card: its row grows (:where: a phone's taller rows win) */
+.ctls:where(:has(.seg.stack > :nth-child(3))) { min-height: calc(var(--r) * 110px); }
+.ped .seg.stack button { min-width: 36px; padding: 0 min(9px, 1.3cqw); }  /* "Ping-pong" fits its column in a narrow card */
 .editor { flex: 1; min-height: 0; width: 100%; max-width: 1800px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
-.ped { position: relative; min-width: 0; min-height: 0; padding: 10px 12px 8px; display: flex; flex-direction: column; border-radius: 14px; background: linear-gradient(175deg, var(--plate-hi), var(--plate-lo)); color: var(--ink); box-shadow: inset 0 1px 0 #FFFFFF55, inset 0 -3px 0 #00000030, 0 8px 18px #0007; }
+.ped { position: relative; min-width: 0; padding: 10px 12px 8px; display: flex; flex-direction: column; border-radius: 14px; background: linear-gradient(175deg, var(--plate-hi), var(--plate-lo)); color: var(--ink); box-shadow: inset 0 1px 0 #FFFFFF55, inset 0 -3px 0 #00000030, 0 8px 18px #0007; }
 .ped :focus-visible { outline-color: var(--ink); }
 .ped.off { background: var(--tint); --ink: var(--text); --plate-track: #FFFFFF2B; color: var(--text); box-shadow: inset 0 0 0 2px var(--paint); }
 .ped-head { flex: none; display: flex; align-items: flex-start; gap: 8px; touch-action: pan-y; cursor: grab; }
@@ -53,7 +57,7 @@
 @media (scripting: none) { #btn-log, #btn-menu, #status, #status-led { display: none; } }
 
 @media (max-width: 1180px) {
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(236px, 1fr); }
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(min-content, 1fr); }
 }
 @media (max-width: 900px), (max-height: 500px) { .board { flex: none; max-height: none; } }  /* the page scrolls: a card is as tall as its controls need */
 @media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; } }
@@ -88,5 +92,5 @@
   .ped .ctl-label, .ped .readout { font-size: 15px; }
 }
 @media (min-width: 1181px) and (min-height: 1200px) and (max-aspect-ratio: 5/4) {
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(236px, 1fr)); max-height: 1500px; }
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(min-content, 1fr)); max-height: 1500px; }
 }
