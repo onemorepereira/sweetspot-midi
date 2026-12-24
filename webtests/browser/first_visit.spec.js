@@ -19,7 +19,7 @@ test.describe("never been here", () => {
     await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");
     for (const text of ["Zoom MS-50G+, firmware 1.10 or 1.40", "Line 6 HX One, firmware 3.83", "Chrome on an Android phone", "Use it at your own risk", "Take a full backup", "stay in this browser", "not made or approved by Zoom, Line 6 or Yamaha"]) await expect(page.locator("#main")).toContainText(text);
     await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");
-    await expect(page).toHaveTitle("Sweetspot MIDI");
+    await expect(page).toHaveTitle("Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser");
     await expect(page.locator("#status-led")).toBeHidden();
     await expect(page.locator("#btn-log")).toBeHidden();
     await expect(page.locator("#btn-help")).toBeVisible();
@@ -52,6 +52,25 @@ test.describe("never been here", () => {
     await expect(page.locator("#btn-help")).toBeVisible();
     await page.goto("/help.html");
     expect(await fits(page)).toEqual([0, 0]);
+  });
+});
+
+test("the page's own copy of the first page doesn't flash up before the app has decided what to show", async ({ page }) => {
+  await page.route("**/ui/app.js", (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator("#welcome")).toBeAttached();
+  await expect(page.locator("#welcome")).toBeHidden();
+});
+
+test.describe("without JavaScript, as some search engines read it", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the first page is there, says why it can't connect, and has no dead buttons", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");
+    await expect(page.locator("#main h1")).toBeVisible();
+    await expect(page.locator("#main .no-midi")).toContainText("JavaScript is off");
+    for (const b of await page.locator("button").all()) await expect(b).toBeHidden();
+    await expect(page.locator("#btn-help")).toBeVisible();
   });
 });
 

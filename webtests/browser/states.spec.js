@@ -62,7 +62,7 @@ test.describe("no pedal", () => {
     await page.goto("/");
     await expect(screenText(page)).toContainText("Plug in your pedal by USB. The MS-50G+ shows up as ZOOM MS Plus, the HX One as HX One.");
     await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");
-    await expect(page).toHaveTitle("Sweetspot MIDI");
+    await expect(page).toHaveTitle(/^Sweetspot MIDI: edit your /);
     await expect(screenText(page).locator("code")).toHaveText(["Midi Through Port-0 14:0"]);
     await inPage(page, () => window.__midi.addPedal("ZOOM MS Plus Series MIDI 1 32:0"));
     await expect(page.locator("#status-text")).toHaveText(STATUS, { timeout: 5000 });
