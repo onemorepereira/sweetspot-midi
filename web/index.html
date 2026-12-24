@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Sweetspot MIDI</title>
+<title>Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser</title>
 <meta name="description" content="Edit, back up and control a Zoom MS-50G+ or a Line 6 HX One from your browser, over USB. Free and open source.">
+<link rel="canonical" href="https://sweetspotmidi.com/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sweetspot MIDI">
+<meta property="og:title" content="Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser">
+<meta property="og:description" content="Edit, back up and control a Zoom MS-50G+ or a Line 6 HX One from your browser, over USB. Free and open source.">
+<meta property="og:url" content="https://sweetspotmidi.com/">
+<meta property="og:image" content="https://sweetspotmidi.com/img/welcome/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A patch on the Zoom MS-50G+ open in Sweetspot MIDI">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="hx-paints.css">
 <link rel="stylesheet" href="pages.css">
@@ -37,21 +49,18 @@
       <div class="list-tabs" id="list-tabs" role="radiogroup" aria-label="Show"></div>
       <div class="rgroups" id="rows" role="group" aria-label="Patches"></div>
     </nav>
-    <main class="main" id="main"><noscript><div class="state-screen"><h2>JavaScript is off</h2><p>Sweetspot needs it to talk to your pedal. Turn it on for this site and reload.</p><a href="help.html">Help</a></div></noscript></main>
-  </div>
-  <footer class="bar hidden" id="bar" aria-label="Changes to this patch"></footer>
-</div>
-<!-- the first page, for a visitor who hasn't allowed MIDI yet: ui/connect.js puts a copy in #main -->
-<template id="welcome">
-<div class="page">
+    <main class="main" id="main">
+<!-- the first page. In the page itself, for search engines and visitors without JavaScript; pages.css hides it until ui/connect.js shows a copy -->
+<div class="page" id="welcome">
   <div class="hero">
     <div>
       <h1>Edit your guitar pedal from your browser</h1>
       <p>Plug in a Zoom MS-50G+ or a Line 6 HX One by USB. Then change its sounds on a big screen, organise them and back them up.</p>
+      <noscript><div class="no-midi"><h2>JavaScript is off</h2><p>Sweetspot needs it to talk to your pedal. Turn it on for this site and reload.</p></div></noscript>
       <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="#fit">Will it work for me?</a></div>
       <p class="small">Free and open source, no account. Your browser will ask to allow MIDI, which is how the page talks to the pedal.</p>
     </div>
-    <figure><img src="img/welcome/zoom.webp" width="1200" height="706" alt="A patch on the MS-50G+ open in Sweetspot: six effects with their knobs"><figcaption>A patch from the MS-50G+. Turn a knob here and you hear it on the pedal.</figcaption></figure>
+    <figure><img src="img/welcome/zoom.webp" width="1200" height="706" loading="lazy" alt="A patch on the MS-50G+ open in Sweetspot: six effects with their knobs"><figcaption>A patch from the MS-50G+. Turn a knob here and you hear it on the pedal.</figcaption></figure>
   </div>
   <section id="fit">
     <h2>Will it work for me?</h2>
@@ -72,13 +81,16 @@
     <h2>What happens next</h2>
     <div class="two">
       <ol data-do="steps"><li>Plug the pedal into your computer and close other programs that use it.</li><li>Press <b>Connect my pedal</b> and allow MIDI. Firefox asks you to add a small permission add-on.</li><li>Take a full backup and keep the file it downloads.</li><li>Pick a sound and start turning knobs.</li></ol>
-      <figure><img src="img/welcome/hxone.webp" width="1200" height="706" alt="A preset on the HX One open in Sweetspot: one effect with its controls"><figcaption>The HX One gets its own page. You hear its edits after you save.</figcaption></figure>
+      <figure><img src="img/welcome/hxone.webp" width="1200" height="706" loading="lazy" alt="A preset on the HX One open in Sweetspot: one effect with its controls"><figcaption>The HX One gets its own page. You hear its edits after you save.</figcaption></figure>
     </div>
     <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="help.html" target="_blank" rel="noopener">Read the guide</a></div>
   </section>
   <footer class="foot"><nav aria-label="More about Sweetspot"><a href="help.html" target="_blank" rel="noopener">Help and common questions</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
 </div>
-</template>
+</main>
+  </div>
+  <footer class="bar hidden" id="bar" aria-label="Changes to this patch"></footer>
+</div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
 </body>

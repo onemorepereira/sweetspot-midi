@@ -18,6 +18,8 @@ First public version.
 - **Website:** a first page that says what Sweetspot does, what you need and what the risks are, before the browser asks for anything, and a [help page](web/help.html) with guides, common questions and an answer for every screen where you can get stuck.
 - **Website:** the pedal's firmware version is in the top bar, and in the Menu on a phone.
 
+- **Website:** it is public at [sweetspotmidi.com](https://sweetspotmidi.com), with an icon, titles that name the pedals, a picture for shared links and a sitemap. The first page can be read without JavaScript.
+
 ### Changed
 
 - **Website:** no pedal is named until one is found.

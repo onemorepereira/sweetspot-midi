@@ -5,6 +5,7 @@
 import { helpLink } from "./hx/dom.js";
 
 let ctx = null;
+let firstPage = null;  // index.html's own copy, taken before anything replaces it
 let phase = "start";   // start | second_tab | no_midi | ask | asking | refused | device | engine
 let requested = false;
 let shown = null;      // the phase on screen, so a state push doesn't redraw it (and move focus)
@@ -25,6 +26,7 @@ export const TEXT = {
 
 export function initConnect(c) {
   ctx = c;
+  firstPage = document.getElementById("welcome");
   if (!c.holder) { phase = "second_tab"; return show(); }
   if (!c.app.midi.supported) { phase = "no_midi"; return show(); }
   c.app.permission().then((p) => {
@@ -61,9 +63,10 @@ async function go(device, remember = false) {
   ctx.call("connect").catch(() => {});  // its outcome arrives as state
 }
 
-// the first page (index.html's template): what this is, for someone who hasn't allowed MIDI, or refused it, or whose browser can't
+// the first page (index.html has it): what this is, for someone who hasn't allowed MIDI, or refused it, or whose browser can't
 function welcome() {
-  const { el, button } = ctx, refused = phase === "refused", page = document.getElementById("welcome").content.cloneNode(true), buttons = page.querySelectorAll('[data-do="connect"]');
+  const { el, button } = ctx, refused = phase === "refused", page = firstPage.cloneNode(true), buttons = page.querySelectorAll('[data-do="connect"]');
+  page.removeAttribute("id");  // pages.css hides the original
   if (phase === "ask") for (const b of buttons) b.addEventListener("click", () => request());
   else {
     const box = el("div", "no-midi");

@@ -1,4 +1,4 @@
-/* The pages to read: the first page (index.html's template) and help.html. base.css has the fonts, colours and buttons. */
+/* The pages to read: the first page (in index.html) and help.html. base.css has the fonts, colours and buttons. */
 .page { flex: none; width: 100%; max-width: 1080px; margin: 0 auto; padding: 42px 4px 26px; }
 .page h1 { font: 700 40px/1.12 var(--head); text-wrap: balance; }
 .page h2 { margin-bottom: 16px; font: 700 24px var(--head); }
@@ -24,6 +24,10 @@
 .page .no-midi p { margin-top: 6px; color: var(--amber-ink); font-size: 15px; }
 .page .foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; line-height: 1.6; }
 .page .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
+
+/* the first page waits for ui/connect.js, which shows a copy without the id; without JavaScript it is simply there */
+@media (scripting: enabled) { #welcome { display: none; } }
+@media (scripting: none) { #welcome [data-do="connect"], #btn-log, #btn-menu, #status, #status-led { display: none; } }
 
 /* the top bar while the first page shows: the site's name, Help and Backups */
 .welcome .dev, .welcome .dev-now, .help .dev { padding: 0; background: none; }

@@ -72,7 +72,26 @@ for (const { name, html } of PAGES) test(`AC2: ${name} works under the productio
   // a link the visitor follows may lead to the repository, in a new tab; nothing else is from another origin
   const links = [...html.matchAll(/<a\b[^>]*\bhref="(?:https?:)?\/\/[^>]*>/gi)].map((m) => m[0]);
   for (const a of links) { assert.ok(a.includes(`href="${REPO}`), a); assert.match(a, /target="_blank" rel="noopener"/, a); }
-  assert.doesNotMatch(links.reduce((s, a) => s.replace(a, ""), html), /(src|href)="(https?:)?\/\//i, "nothing from another origin");
+  // the canonical address is a name for search engines: the browser doesn't fetch it
+  assert.doesNotMatch(links.reduce((s, a) => s.replace(a, ""), html).replace(/<link rel="canonical"[^>]*>/, ""), /(src|href)="(https?:)?\/\//i, "nothing from another origin");
+});
+
+test("search engines and shared links: every page names itself, and what it points to exists", () => {
+  const SITE = "https://sweetspotmidi.com/";
+  const sitemap = [...readFileSync(join(WEB, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(sitemap, PAGES.map(({ name }) => SITE + (name === "index.html" ? "" : name)));
+  assert.match(readFileSync(join(WEB, "robots.txt"), "utf8"), /^Sitemap: https:\/\/sweetspotmidi\.com\/sitemap\.xml$/m);
+  PAGES.forEach(({ name, html }, i) => {
+    const get = (re) => re.exec(html)?.[1];
+    const og = (p) => get(new RegExp(`<meta property="og:${p}" content="([^"]+)">`));
+    assert.equal(get(/<link rel="canonical" href="([^"]+)">/), sitemap[i], name);
+    assert.equal(og("url"), sitemap[i], name);
+    assert.equal(og("title"), get(/<title>([^<]+)<\/title>/), name);
+    assert.equal(og("description"), get(/<meta name="description" content="([^"]+)">/), name);
+    for (const pedal of ["MS-50G+", "HX One"]) assert.ok(og("title").includes(pedal), `${name}: ${pedal}`);
+    const files = [og("image").replace(SITE, ""), get(/<link rel="icon" href="([^"]+)"/)];
+    for (const f of files) assert.ok(statSync(join(WEB, f)).isFile(), f);
+  });
 });
 
 test("help: every link to a part of a page leads somewhere, and no id is used twice", () => {

@@ -1,5 +1,7 @@
 # Sweetspot MIDI
 
+**Use it now: [sweetspotmidi.com](https://sweetspotmidi.com).** Nothing to install, no account.
+
 Edit, back up and control the sounds of your guitar pedals over USB, without their makers' software: on a website that talks to the pedal from your browser, or from the command line.
 
 | Pedal | Tested with firmware | What you can do |
@@ -24,7 +26,7 @@ Licence: [GPL-3.0-or-later](LICENSE). Want to help? [CONTRIBUTING.md](CONTRIBUTI
 
 ## Website
 
-Start it on your own computer, with nothing to install but Python 3:
+Open [sweetspotmidi.com](https://sweetspotmidi.com), or start it on your own computer, with nothing to install but Python 3:
 
 ```sh
 tools/build_web.sh --no-check
@@ -34,7 +36,7 @@ python3 -m http.server --directory web --bind 127.0.0.1 8000
 and open http://localhost:8000. (Opening `index.html` as a file doesn't work.) To put it on a server, see [Hosting the website](docs/architecture.md#hosting-the-website); other devices need `https://`.
 
 1. Connect the pedal by USB. Close other programs that use it.
-2. Open the page and allow MIDI access. Firefox asks you to install a small permission add-on for the site.
+2. Open the page, press **Connect my pedal** and allow MIDI access. Firefox asks you to install a small permission add-on for the site.
 3. With both pedals connected, pick one. **Switch to …** at the top changes pedal.
 
 **Help** at the top of the page has a guide for each pedal and what to do when something goes wrong.
