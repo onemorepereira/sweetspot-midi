@@ -30,7 +30,7 @@ async function holdEnter(page) {
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await status(page, "011");
   await expect(name(page)).toHaveValue("Transistor Tape");
 }
@@ -182,7 +182,7 @@ test("U15: while the presets are still being read, Enter in the search opens the
     hx.go = () => { const n = hx.waiting; hx.waiting = null; read(n); };
   }));
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect.poll(() => inPage(page, () => window.__hx?.waiting), { timeout: 10000 }).toBe(25);
   await freeze(page);  // the read doesn't time out
   await page.keyboard.press("/");
@@ -252,7 +252,7 @@ async function nineWhileScanning(page) {
     hx.go = () => { const n = hx.waiting; hx.waiting = null; read(n); };
   }));
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect.poll(() => inPage(page, () => window.__hx?.waiting), { timeout: 10000 }).toBe(25);
   await freeze(page);  // the held reads don't time out
   await byNumber(page);

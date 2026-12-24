@@ -12,7 +12,7 @@ const dlg = (page) => page.locator("#dlg");
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 10000 });
   await byNumber(page);
 }

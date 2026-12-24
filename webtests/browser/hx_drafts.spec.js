@@ -20,7 +20,7 @@ const rename = (page, n, to) => inPage(page, ([k, t]) => { const b = window.__hx
 
 async function connected(page, status = hxStatus("010")) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(status, { timeout: 10000 });
   await byNumber(page);
 }
@@ -86,7 +86,7 @@ test("edits made while a save runs stay, on top of what was saved, and undo stop
 });
 
 test("a double click on Save while the presets are being read saves once and asks nothing", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/app.html");
   await page.waitForFunction(() => window.__hx);
   // a pedal slow enough that the scan is still running at the click: the save queues behind a read
   await inPage(page, () => { const hx = window.__hx, send = hx.onreply; hx.onreply = (d, t = 0) => send(d, t + 30); });
@@ -419,7 +419,7 @@ test.describe("both pedals connected", () => {
 
   test("R40: the header's switch asks while there are unsaved edits; Cancel stays on this pedal, also for the next load", async ({ page }) => {
     await page.clock.install();
-    await page.goto("/");
+    await page.goto("/app.html");
     await page.locator(".state-screen").getByRole("button", { name: "HX One", exact: true }).click();
     await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 10000 });
     await byNumber(page);
@@ -443,7 +443,7 @@ test.describe("both pedals connected", () => {
 
   test("R40: staying after all, when the browser asks about a save in progress, keeps the question for the next reload", async ({ page }) => {
     await page.clock.install();
-    await page.goto("/");
+    await page.goto("/app.html");
     await page.locator(".state-screen").getByRole("button", { name: "HX One", exact: true }).click();
     await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 10000 });
     await byNumber(page);

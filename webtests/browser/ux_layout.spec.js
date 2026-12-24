@@ -4,7 +4,7 @@ import { test, expect, connected, hxStatus, inPage, press } from "./walk.js";
 
 const HX = { names: [], hx: { name: "HX One MIDI 1 24:0", current: 10 } };
 const LAPTOP = { width: 1366, height: 768 };
-const hxConnected = async (page) => { await page.goto("/"); await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 }); await expect(page.locator(".plate .ctl").first()).toBeVisible(); };
+const hxConnected = async (page) => { await page.goto("/app.html"); await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 }); await expect(page.locator(".plate .ctl").first()).toBeVisible(); };
 
 // runs in the page: what is wrong with what it shows. fits: nothing may scroll in the main area
 function faults({ fits, inner }) {
@@ -195,7 +195,7 @@ test("AC26: a message from the pedal is drawn in under 16 ms with six effects on
 test.describe("both pedals", () => {
   test.use({ midi: { names: ["ZOOM MS Plus Series MIDI 1 32:0"], hx: HX.hx } });
   test("AC1: the pedal switch is at the top left on both pages, in the same order", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await page.locator(".state-screen").getByRole("button", { name: "HX One", exact: true }).click();
     await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 });
     const at = async () => [await page.locator("#dev").innerText(), (await page.locator("#dev").boundingBox()).x];

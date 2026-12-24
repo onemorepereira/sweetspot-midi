@@ -9,7 +9,7 @@ const ccs = (page) => inPage(page, () => window.__hx.ccs.map((c) => c.join(","))
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(pill(page)).toHaveText(hxStatus("000"), { timeout: 10000 });
   await byNumber(page);
 }

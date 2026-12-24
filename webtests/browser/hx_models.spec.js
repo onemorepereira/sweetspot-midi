@@ -9,7 +9,7 @@ const row = (page, n) => page.locator(`#rows .row[data-slot="${n}"] .play`);
 
 async function connected(page) {
   await unseeded(page);  // presets 060, 066 and 126 with their pairs unknown, as before they were seeded
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 10000 });
   await byNumber(page);
 }

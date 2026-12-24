@@ -9,7 +9,7 @@ test.use({ midi: HX });
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("127"), { timeout: 10000 });
   await byNumber(page);
 }

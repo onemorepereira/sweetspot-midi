@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sweetspot MIDI editor</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="hx-paints.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="ui/app.js"></script>
+</head>
+<body class="solo">
+<div class="app">
+  <header class="top">
+    <button class="btn hidden" id="btn-list" type="button" aria-expanded="false" aria-controls="rail">List</button>
+    <div class="dev" id="dev"><span class="dev-now" id="dev-now"><span class="led pulse" id="status-led"></span><span id="dev-name">Sweetspot MIDI</span></span></div>
+    <div class="status" id="status" role="status"><span class="sr-only" id="status-text">Starting…</span><span id="status-short" aria-hidden="true">Starting…</span></div>
+    <div class="spacer"></div>
+    <div class="tempo hidden" id="tempo" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="40" aria-valuemax="250">Tempo <span class="v" id="tempo-v">—</span></div>
+    <button class="btn hidden" id="btn-tap" type="button">Tap</button>
+    <button class="btn hidden" id="btn-tuner" type="button" aria-pressed="false">Tuner</button>
+    <button class="btn hidden" id="btn-stage" type="button">Stage view</button>
+    <button class="btn ghost hidden" id="btn-backups" type="button" aria-expanded="false" aria-controls="backups-drawer">Backups</button>
+    <button class="btn ghost hidden" id="btn-settings" type="button" aria-expanded="false" aria-controls="settings-drawer">Settings</button>
+    <button class="btn" id="btn-menu" type="button" aria-haspopup="menu" aria-expanded="false">Menu</button>
+    <button class="btn ghost" id="btn-log" type="button" aria-expanded="false" aria-controls="log-drawer">Log</button>
+    <a class="btn ghost" id="btn-about" href="./" target="_blank" rel="noopener">About</a>
+    <a class="btn ghost" id="btn-help" href="help.html" target="_blank" rel="noopener">Help</a>
+  </header>
+  <div id="notice"></div>
+  <div id="banners"></div>
+  <div class="body" id="body">
+    <nav class="rail hidden" id="rail" aria-label="Patches">
+      <label class="search" id="rail-find"><input id="rail-search" type="text" placeholder="Patch or effect" autocomplete="off" aria-label="Search patches and effects"><kbd>/</kbd></label>
+      <div class="list-tabs" id="list-tabs" role="radiogroup" aria-label="Show"></div>
+      <div class="rgroups" id="rows" role="group" aria-label="Patches"></div>
+    </nav>
+    <main class="main" id="main">
+<noscript><div class="state-screen"><h2>JavaScript is off</h2><p>The editor needs it to talk to your pedal. Turn it on for this site and reload.</p><a href="./">What is Sweetspot?</a></div></noscript>
+</main>
+  </div>
+  <footer class="bar hidden" id="bar" aria-label="Changes to this patch"></footer>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
+</body>
+</html>

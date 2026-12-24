@@ -212,12 +212,12 @@ test.describe("untested firmware", () => {
     await expect(page.locator(".switch-btn")).toBeFocused();
   });
 });
-const connected0 = async (page) => { await page.goto("/"); await expect(page.locator("#status-text")).toContainText("Connected"); };
+const connected0 = async (page) => { await page.goto("/app.html"); await expect(page.locator("#status-text")).toContainText("Connected"); };
 
 test.describe("with an HX One plugged in too", () => {
   test.use({ midi: { names: ["ZOOM MS Plus Series MIDI 1 32:0"], hx: { name: "HX One MIDI 1 24:0" } } });
   const zoom = async (page) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await page.locator(".state-screen").getByRole("button", { name: "ZOOM MS-50G+" }).click();
     await expect(page.locator("#status-text")).toHaveText(STATUS, { timeout: 5000 });
   };

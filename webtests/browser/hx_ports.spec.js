@@ -10,7 +10,7 @@ test.describe("both pedals connected", () => {
   test.use({ midi: BOTH });
 
   test("AC2: the owner picks one; the pick is remembered; the header switches to the other", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     const screen = page.locator(".state-screen");
     await expect(screen.locator("h2")).toHaveText("Choose a pedal");
     await expect(screen.locator("p")).toHaveText("Two pedals are connected. Which one?");
@@ -37,7 +37,7 @@ test.describe("both pedals connected", () => {
   });
 
   test("AC2: picking the MS-50G+ drives the MS-50G+ UI as before", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await page.locator(".state-screen").getByRole("button", { name: "ZOOM MS-50G+" }).click();
     await expect(page.locator("#status-text")).toHaveText(STATUS, { timeout: 5000 });
     await expect(page.locator("#rows .row")).toHaveCount(100);
@@ -49,7 +49,7 @@ test.describe("the HX One alone", () => {
   test.use({ midi: { names: [], hx: { name: "HX One MIDI 1" } } });
 
   test("AC2: it connects at once, with no choice and no switch", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(HX_PILL, { timeout: 10000 });
     await expect(page.locator("#btn-device")).toHaveCount(0);
     await expect(page.locator("#btn-tempo, #tempo")).toBeHidden();
@@ -61,7 +61,7 @@ test.describe("the HX One alone", () => {
   });
 
   test("AC6: the stored refusal count shows in the Log button and drawer, HX One's included", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(HX_PILL, { timeout: 10000 });
     await page.evaluate(() => new Promise((resolve, reject) => {
       const r = indexedDB.open("sweetspot");

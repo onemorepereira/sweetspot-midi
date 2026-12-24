@@ -9,7 +9,7 @@ import { PHONE, buzz, byThumb, canBuzz, isFinger, isPhone, wantBuzz } from "./to
 const shown = (b) => b && !b.classList.contains("hidden");
 // the bar has no room for it here: "HX One · firmware 3.83"
 const firmware = () => { const v = $("status").dataset.firmware; return v ? [{ hint: `${$("dev-name").textContent} · firmware ${v}` }] : []; };
-$("btn-menu").addEventListener("click", () => openMenu(() => $("btn-menu"), () => [...firmware(), ...["btn-stage", "btn-tuner", "btn-backups", "btn-settings", "btn-log", "btn-help", "btn-device"].map($).filter(shown)
+$("btn-menu").addEventListener("click", () => openMenu(() => $("btn-menu"), () => [...firmware(), ...["btn-stage", "btn-tuner", "btn-backups", "btn-settings", "btn-log", "btn-about", "btn-help", "btn-device"].map($).filter(shown)
   .map((b) => ({ text: b.id === "btn-device" ? `Switch to ${b.textContent}` : b.textContent, disabled: b.disabled, run: () => $(b.id)?.click(),
     ...(b.id === "btn-tuner" ? { checked: b.getAttribute("aria-pressed") === "true" } : {}) }))]));
 

@@ -14,7 +14,7 @@ const reads = (page) => inPage(page, () => window.__hx.received.filter((h) => /^
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 10000 });
   await expect(name(page)).toHaveValue("Adriatic Delay");
 }

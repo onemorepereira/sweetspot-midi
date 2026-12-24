@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser</title>
-<meta name="description" content="Edit, back up and control a Zoom MS-50G+ or a Line 6 HX One from your browser, over USB. Free and open source.">
+<title>Sweetspot MIDI: free Zoom MS-50G+ and Line 6 HX One editor</title>
+<meta name="description" content="A free patch and preset editor for the Zoom MS-50G+ and Line 6 HX One. It runs in your browser, on a computer or an Android phone. Nothing to install.">
 <link rel="canonical" href="https://sweetspotmidi.com/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sweetspot MIDI">
-<meta property="og:title" content="Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser">
-<meta property="og:description" content="Edit, back up and control a Zoom MS-50G+ or a Line 6 HX One from your browser, over USB. Free and open source.">
+<meta property="og:title" content="Sweetspot MIDI: free Zoom MS-50G+ and Line 6 HX One editor">
+<meta property="og:description" content="A free patch and preset editor for the Zoom MS-50G+ and Line 6 HX One. It runs in your browser, on a computer or an Android phone. Nothing to install.">
 <meta property="og:url" content="https://sweetspotmidi.com/">
 <meta property="og:image" content="https://sweetspotmidi.com/img/welcome/share.png">
 <meta property="og:image:width" content="1200">
@@ -19,79 +19,109 @@
 <meta property="og:image:alt" content="A patch on the Zoom MS-50G+ open in Sweetspot MIDI">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="hx-paints.css">
 <link rel="stylesheet" href="pages.css">
-<link rel="stylesheet" href="app.css">
-<script type="module" src="ui/app.js"></script>
 </head>
-<body class="solo">
+<body class="site-page">
 <div class="app">
-  <header class="top">
-    <button class="btn hidden" id="btn-list" type="button" aria-expanded="false" aria-controls="rail">List</button>
-    <div class="dev" id="dev"><span class="dev-now" id="dev-now"><span class="led pulse" id="status-led"></span><span id="dev-name">Sweetspot MIDI</span></span></div>
-    <div class="status" id="status" role="status"><span class="sr-only" id="status-text">Starting…</span><span id="status-short" aria-hidden="true">Starting…</span></div>
-    <div class="spacer"></div>
-    <div class="tempo hidden" id="tempo" tabindex="0" role="slider" aria-label="Tempo" aria-valuemin="40" aria-valuemax="250">Tempo <span class="v" id="tempo-v">—</span></div>
-    <button class="btn hidden" id="btn-tap" type="button">Tap</button>
-    <button class="btn hidden" id="btn-tuner" type="button" aria-pressed="false">Tuner</button>
-    <button class="btn hidden" id="btn-stage" type="button">Stage view</button>
-    <button class="btn ghost hidden" id="btn-backups" type="button" aria-expanded="false" aria-controls="backups-drawer">Backups</button>
-    <button class="btn ghost hidden" id="btn-settings" type="button" aria-expanded="false" aria-controls="settings-drawer">Settings</button>
-    <button class="btn" id="btn-menu" type="button" aria-haspopup="menu" aria-expanded="false">Menu</button>
-    <button class="btn ghost" id="btn-log" type="button" aria-expanded="false" aria-controls="log-drawer">Log</button>
-    <a class="btn ghost" id="btn-help" href="help.html" target="_blank" rel="noopener">Help</a>
-  </header>
-  <div id="notice"></div>
-  <div id="banners"></div>
-  <div class="body" id="body">
-    <nav class="rail hidden" id="rail" aria-label="Patches">
-      <label class="search" id="rail-find"><input id="rail-search" type="text" placeholder="Patch or effect" autocomplete="off" aria-label="Search patches and effects"><kbd>/</kbd></label>
-      <div class="list-tabs" id="list-tabs" role="radiogroup" aria-label="Show"></div>
-      <div class="rgroups" id="rows" role="group" aria-label="Patches"></div>
-    </nav>
-    <main class="main" id="main">
-<!-- the first page. In the page itself, for search engines and visitors without JavaScript; pages.css hides it until ui/connect.js shows a copy -->
-<div class="page" id="welcome">
-  <div class="hero">
-    <div>
-      <h1>Edit your guitar pedal from your browser</h1>
-      <p>Plug in a Zoom MS-50G+ or a Line 6 HX One by USB. Then change its sounds on a big screen, organise them and back them up.</p>
-      <noscript><div class="no-midi"><h2>JavaScript is off</h2><p>Sweetspot needs it to talk to your pedal. Turn it on for this site and reload.</p></div></noscript>
-      <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="#fit">Will it work for me?</a></div>
-      <p class="small">Free and open source, no account. Your browser will ask to allow MIDI, which is how the page talks to the pedal.</p>
+  <header class="top site"><a class="brand" href="./">Sweetspot MIDI</a><nav aria-label="Site"><a href="zoom-ms-50g-plus.html">Zoom MS-50G+</a><a href="line-6-hx-one.html">Line 6 HX One</a><a href="help.html">Help</a></nav><a class="btn primary" href="app.html">Open the editor</a></header>
+  <main class="page">
+    <div class="hero">
+      <div>
+        <h1>A free editor for the Zoom MS-50G+ and Line 6 HX One</h1>
+        <p>Building sounds on a tiny pedal screen is a chore. Plug the pedal in by USB and do it in your browser, with every control in front of you.</p>
+        <div class="cta"><a class="btn primary" href="app.html">Connect my pedal</a><a class="btn" href="#fit">Is it for me?</a></div>
+        <p class="small">Nothing to install, no account, open source.</p>
+      </div>
+      <figure><picture><source media="(max-width: 760px)" srcset="img/welcome/zoom-phone.webp" width="780" height="920"><img src="img/welcome/zoom.webp" width="1200" height="761" alt="Effects of an MS-50G+ patch in Sweetspot, each a coloured block with its knobs"></picture><figcaption>A patch on the MS-50G+. Turn a knob here and you hear it on the pedal.</figcaption></figure>
     </div>
-    <figure><img src="img/welcome/zoom.webp" width="1200" height="706" loading="lazy" alt="A patch on the MS-50G+ open in Sweetspot: six effects with their knobs"><figcaption>A patch from the MS-50G+. Turn a knob here and you hear it on the pedal.</figcaption></figure>
-  </div>
-  <section id="fit">
-    <h2>Will it work for me?</h2>
-    <div class="two">
-      <div><h3>Your pedal</h3><ul><li><b>Zoom MS-50G+</b>, firmware 1.10 or 1.40</li><li><b>Line 6 HX One</b>, firmware 3.83</li></ul><p>Other pedals can't be edited yet, not even close relatives.</p></div>
-      <div><h3>Your browser</h3><ul><li>Firefox or Chrome on a computer</li><li>Chrome on an Android phone</li></ul><p>Safari can't do this, and neither can the usual browsers on an iPhone or iPad. You also need a USB cable that carries data, not only power.</p></div>
-    </div>
-  </section>
-  <section>
-    <h2>Is it safe for my pedal?</h2>
-    <div class="two">
-      <div><h3>What protects your sounds</h3><p>Before Sweetspot saves over a sound, it backs up the old one. Then it reads the pedal again to check the result. It never touches firmware.</p></div>
-      <div><h3>Where your data goes</h3><p>Nowhere. Your sounds and backups stay in this browser. A full backup also downloads as a file, so you have a copy if the browser's data is cleared.</p></div>
-    </div>
-    <p class="risk">Use it at your own risk. Zoom and Line 6 don't publish how these pedals talk, so this was worked out by testing one of each. On the MS-50G+, turning a knob can also change the stored patch by itself, because the pedal's AUTO SAVE is on by default. <a href="help.html#auto-save" target="_blank" rel="noopener">How to turn it off</a></p>
-  </section>
-  <section class="next">
-    <h2>What happens next</h2>
-    <div class="two">
-      <ol data-do="steps"><li>Plug the pedal into your computer and close other programs that use it.</li><li>Press <b>Connect my pedal</b> and allow MIDI. Firefox asks you to add a small permission add-on.</li><li>Take a full backup and keep the file it downloads.</li><li>Pick a sound and start turning knobs.</li></ol>
-      <figure><img src="img/welcome/hxone.webp" width="1200" height="706" loading="lazy" alt="A preset on the HX One open in Sweetspot: one effect with its controls"><figcaption>The HX One gets its own page. You hear its edits after you save.</figcaption></figure>
-    </div>
-    <div class="cta"><button class="btn primary" type="button" data-do="connect">Connect my pedal</button><a class="btn" href="help.html" target="_blank" rel="noopener">Read the guide</a></div>
-  </section>
-  <footer class="foot"><nav aria-label="More about Sweetspot"><a href="help.html" target="_blank" rel="noopener">Help and common questions</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
+    <section>
+      <h2>What you can do</h2>
+      <div class="two cards">
+        <div class="card zoom">
+        <h3>Zoom MS-50G+</h3>
+        <ul>
+        <li>Build a patch from up to six effects: add, swap, reorder, remove</li>
+        <li>Hear each knob as you turn it</li>
+        <li>Copy and rename patches, and put them in set lists</li>
+        <li>Back up all 100 patches to a file, and restore them</li>
+        </ul>
+        <p>Zoom's own editor is an app for iPhone and iPad. This one works on a computer or an Android phone.</p>
+        <p><a href="zoom-ms-50g-plus.html">More about the MS-50G+ editor</a></p>
+        </div>
+        <div class="card hx">
+        <h3>Line 6 HX One</h3>
+        <ul>
+        <li>Change the controls, the name and even the effect of all 128 presets</li>
+        <li>Set how far an expression pedal or FLUX moves a control</li>
+        <li>Copy and swap presets, and put them in set lists</li>
+        <li>Back up the whole pedal, in the file format Line 6 uses</li>
+        </ul>
+        <p>Line 6's Librarian is for organising and backing up presets. Here you can also change what is in them. You hear an edit when you save it.</p>
+        <p><a href="line-6-hx-one.html">More about the HX One editor</a></p>
+        </div>
+      </div>
+    </section>
+    <section id="fit">
+      <h2>Is it for you?</h2>
+      <div class="two">
+        <div><h3>Yes, if you</h3>
+        <ul class="yes">
+        <li>own one of these two pedals</li>
+        <li>would rather use a mouse or a touchscreen than small knobs and menus</li>
+        <li>want copies of your sounds in files you keep</li>
+        <li>have a USB cable that carries data, not only power</li>
+        </ul></div>
+        <div><h3>It doesn't</h3>
+        <ul class="no">
+        <li>edit other pedals, not even the older MS-50G, the MS-70CDR+ or the HX Stomp</li>
+        <li>update firmware or add new effects: the makers' own apps do that</li>
+        <li>record or process sound: it only changes what is stored in the pedal</li>
+        <li>follow the knobs you turn on the HX One itself</li>
+        </ul></div>
+      </div>
+    </section>
+    <section id="devices">
+      <h2>Where it works</h2>
+      <table>
+        <thead><tr><th scope="col">Device</th><th scope="col">Browser</th><th scope="col">Does it work?</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Linux computer</th><td>Firefox or Chrome</td><td>Yes, used with real pedals</td></tr>
+        <tr><th scope="row">Android phone</th><td>Chrome</td><td>Yes, used with a real pedal</td></tr>
+        <tr><th scope="row">Windows or Mac</th><td>Firefox or Chrome</td><td>It should, but it hasn't been tried yet. <a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Tell us how it went</a></td></tr>
+        <tr><th scope="row">iPhone, iPad, or Safari on a Mac</th><td>None</td><td>No, they can't talk to MIDI devices</td></tr>
+        </tbody>
+      </table>
+      <p>Tested with firmware 1.10 and 1.40 on the MS-50G+, and 3.83 on the HX One. With any other version, Sweetspot's own saving is off until you allow it.</p>
+    </section>
+    <section>
+      <h2>Is it safe for my pedal?</h2>
+      <div class="two">
+        <div><h3>What protects your sounds</h3><p>Before Sweetspot saves over a sound, it backs up the old one. Then it reads the pedal again to check the result. It never touches firmware.</p></div>
+        <div><h3>Where your data goes</h3><p>Nowhere. Your sounds and backups stay in your browser. A full backup also downloads as a file, so you have a copy if the browser's data is cleared.</p></div>
+      </div>
+      <p class="risk">Use it at your own risk. Zoom and Line 6 don't publish how these pedals talk, so this was worked out by testing one of each. On the MS-50G+, turning a knob can also change the stored patch by itself, because the pedal's AUTO SAVE is on by default. <a href="help.html#auto-save">How to turn it off</a></p>
+    </section>
+    <section>
+      <h2>How to start</h2>
+      <ol>
+        <li>Plug the pedal in by USB and close other programs that use it.</li>
+        <li>Press <b>Connect my pedal</b>, then <b>Allow MIDI and connect</b>. Firefox adds a small permission add-on.</li>
+        <li>Take a full backup and keep the file it downloads.</li>
+        <li>Pick a sound and start turning knobs.</li>
+      </ol>
+      <div class="cta"><a class="btn primary" href="app.html">Connect my pedal</a><a class="btn" href="help.html">Read the guide</a></div>
+    </section>
+    <section class="qa">
+      <h2>Common questions</h2>
+      <h3>Is it really free?</h3>
+      <p>Yes. It is open source, under the GPL licence, with no account, adverts or tracking.</p>
+      <h3>Do I still need the maker's app?</h3>
+      <p>For firmware updates and new effects, yes. For everyday editing and backups, no.</p>
+      <h3>Can I try it without a pedal?</h3>
+      <p>Not yet. Without one, the editor has nothing to show. The pages about the <a href="zoom-ms-50g-plus.html">MS-50G+</a> and the <a href="line-6-hx-one.html">HX One</a> have pictures.</p>
+    </section>
+    <footer class="foot"><nav aria-label="More about Sweetspot"><a href="./">Sweetspot MIDI</a><a href="zoom-ms-50g-plus.html">Zoom MS-50G+</a><a href="line-6-hx-one.html">Line 6 HX One</a><a href="help.html">Help and common questions</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
+  </main>
 </div>
-</main>
-  </div>
-  <footer class="bar hidden" id="bar" aria-label="Changes to this patch"></footer>
-</div>
-<div class="toasts" id="toasts" aria-live="polite"></div>
-<dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
 </body>
 </html>

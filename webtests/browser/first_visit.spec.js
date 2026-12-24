@@ -1,4 +1,4 @@
-// The first page, help.html, and the top bar: what someone sees who has never been here, and where every stuck screen leads.
+// The website, the way from it to the editor and back, and the top bar: what someone sees who has never been here, and where every stuck screen leads.
 import { test, expect, connected, button, inPage, ownOrigin, hxStatus, STATUS, CONNECT } from "./walk.js";
 
 const fits = (page) => page.evaluate(() => [document.documentElement, document.getElementById("main") ?? document.body].map((n) => n.scrollWidth - n.clientWidth));
@@ -11,27 +11,35 @@ async function opensHelp(page, link, anchor) {
   return help;
 }
 
+const SITE = ["/", "/zoom-ms-50g-plus.html", "/line-6-hx-one.html", "/help.html"];
+const TITLE = "A free editor for the Zoom MS-50G+ and Line 6 HX One";
+
 test.describe("never been here", () => {
   test.use({ midi: { permission: "prompt" } });
 
-  test("says what it is, names no pedal at the top, reports no trouble, and asks for nothing", async ({ page }) => {
+  test("the front page says what it is, who it is for and what it doesn't do, and asks for nothing", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");
-    for (const text of ["Zoom MS-50G+, firmware 1.10 or 1.40", "Line 6 HX One, firmware 3.83", "Chrome on an Android phone", "Use it at your own risk", "Take a full backup", "stay in this browser", "not made or approved by Zoom, Line 6 or Yamaha"]) await expect(page.locator("#main")).toContainText(text);
-    await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");
-    await expect(page).toHaveTitle("Sweetspot MIDI: edit your Zoom MS-50G+ or Line 6 HX One in the browser");
-    await expect(page.locator("#status-led")).toBeHidden();
-    await expect(page.locator("#btn-log")).toBeHidden();
-    await expect(page.locator("#btn-help")).toBeVisible();
-    await expect(page.locator("#btn-backups")).toBeVisible();
-    for (const img of await page.locator("#main img").all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0); }
-    expect(await inPage(page, () => window.__midi.requests)).toBe(0);
-    ownOrigin(page);
+    await expect(page.locator("h1")).toHaveText(TITLE);
+    for (const text of ["Nothing to install", "own one of these two pedals", "edit other pedals", "update firmware", "Windows or Mac", "hasn't been tried yet", "Use it at your own risk", "Take a full backup", "stay in your browser", "not made or approved by Zoom, Line 6 or Yamaha"]) await expect(page.locator("main")).toContainText(text);
+    for (const path of SITE) {
+      await page.goto(path);
+      for (const img of await page.locator("main img").all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0); }
+      ownOrigin(page);
+    }
+    expect(await inPage(page, () => window.__midi === undefined)).toBe(true);
   });
 
-  test("by keyboard alone: connect, and the top bar is the pedal's from then on", async ({ page }) => {
+  test("by keyboard alone: from the front page to a connected pedal", async ({ page }) => {
     await page.goto("/");
-    await button(page, "Connect my pedal").first().focus();
+    await page.getByRole("link", { name: "Connect my pedal" }).first().focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/app\.html$/);
+    await expect(page.locator("#main h2")).toHaveText("Connect your pedal");
+    await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");
+    await expect(page.locator("#status-led")).toBeHidden();
+    await expect(page.locator("#btn-log")).toBeHidden();
+    for (const id of ["#btn-backups", "#btn-about", "#btn-help"]) await expect(page.locator(id)).toBeVisible();
+    await expect(button(page, "Allow MIDI and connect")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("#status-text")).toHaveText(STATUS, CONNECT);
     await expect(page.locator("body")).not.toHaveClass(/welcome/);
@@ -43,32 +51,51 @@ test.describe("never been here", () => {
     await expect(page).toHaveTitle("Sweetspot MIDI · MS-50G+");
   });
 
-  for (const width of [390, 920, 1440]) test(`nothing is cut off at ${width} px`, async ({ page }) => {
+  for (const width of [320, 360, 390, 768, 920, 1440]) test(`nothing is cut off at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
-    await expect(page.locator("#main h1")).toBeVisible();
+    for (const path of SITE) {
+      await page.goto(path);
+      expect(await fits(page), path).toEqual([0, 0]);
+      expect(await barFits(page), path).toBe(0);
+      await expect(page.getByRole("link", { name: "Open the editor" })).toBeVisible();
+    }
+    await page.goto("/app.html");
+    await expect(button(page, "Allow MIDI and connect")).toBeVisible();
     expect(await fits(page)).toEqual([0, 0]);
     expect(await barFits(page)).toBe(0);
-    await expect(page.locator("#btn-help")).toBeVisible();
-    await page.goto("/help.html");
-    expect(await fits(page)).toEqual([0, 0]);
   });
 });
 
-test("the page's own copy of the first page doesn't flash up before the app has decided what to show", async ({ page }) => {
-  await page.route("**/ui/app.js", (route) => route.abort());
-  await page.goto("/");
-  await expect(page.locator("#welcome")).toBeAttached();
-  await expect(page.locator("#welcome")).toBeHidden();
+test("About, with a pedal connected: the website opens beside the editor, says what it always says, and nothing is lost", async ({ page, context }) => {
+  await connected(page);
+  await button(page, "Rename").click();
+  await page.getByLabel("Patch name").fill("My draft");
+  const [site] = await Promise.all([context.waitForEvent("page"), page.locator("#btn-about").click()]);
+  await expect(site.locator("h1")).toHaveText(TITLE);
+  await site.reload();
+  await expect(site.locator("h1")).toHaveText(TITLE);
+  await expect(page.getByLabel("Patch name")).toHaveValue("My draft");
+  await expect(page.locator("#status-text")).toHaveText(STATUS);
+});
+
+for (const [what, midi] of [["refused", { permission: "denied" }], ["no Web MIDI", { noMidi: true }]]) test.describe(`${what}, on a small phone`, () => {
+  test.use({ midi });
+  test("nothing is cut off", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 700 });
+    await page.goto("/app.html");
+    await expect(page.locator("#main .help-link")).toBeVisible();
+    expect(await fits(page)).toEqual([0, 0]);
+    expect(await barFits(page)).toBe(0);
+  });
 });
 
 test.describe("without JavaScript, as some search engines read it", () => {
   test.use({ javaScriptEnabled: false });
-  test("the first page is there, says why it can't connect, and has no dead buttons", async ({ page }) => {
+  test("the website is all there; the editor says why it can't start, and has no dead buttons", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#main h1")).toHaveText("Edit your guitar pedal from your browser");
-    await expect(page.locator("#main h1")).toBeVisible();
-    await expect(page.locator("#main .no-midi")).toContainText("JavaScript is off");
+    await expect(page.locator("h1")).toBeVisible();
+    await page.goto("/app.html");
+    await expect(page.locator("#main .state-screen")).toContainText("JavaScript is off");
     for (const b of await page.locator("button").all()) await expect(b).toBeHidden();
     await expect(page.locator("#btn-help")).toBeVisible();
   });
@@ -77,7 +104,7 @@ test.describe("without JavaScript, as some search engines read it", () => {
 test.describe("the HX One", () => {
   test.use({ midi: HX });
   test("unplugged: still named, and leads to its own answer", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 15000 });
     await inPage(page, () => {
       const { access } = window.__midi;
@@ -90,7 +117,7 @@ test.describe("the HX One", () => {
     await opensHelp(page, page.locator("#main .help-link"), "#stopped");
   });
   test("is named, with its firmware, in the bar and the title", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 15000 });
     await expect(page.locator("#status-short")).toHaveText("Connected · firmware 3.83");
     await expect(page.locator("#dev-name")).toHaveText("HX One");
@@ -98,19 +125,20 @@ test.describe("the HX One", () => {
   });
   test("on a phone the Menu has the firmware and Help", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(hxStatus("000"), { timeout: 15000 });
     await page.locator("#btn-menu").click();
     await expect(page.locator(".menu .hint").first()).toHaveText("HX One · firmware 3.83");
+    await expect(page.getByRole("menuitem", { name: "About" })).toBeVisible();
     await opensHelp(page, page.getByRole("menuitem", { name: "Help" }), "");
   });
 });
 
-for (const width of [920, 1100, 1280, 1440, 1570]) test.describe(`both pedals, ${width} px`, () => {
+for (const width of [905, 1005, 1100, 1280, 1440, 1645]) test.describe(`both pedals, ${width} px`, () => {
   test.use({ midi: { names: ["ZOOM MS Plus Series MIDI 1 32:0"], hx: { name: "HX One MIDI 1 24:0" } } });
   test("the top bar has room for everything", async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#dev-name")).toHaveText("Sweetspot MIDI");  // two pedals, none picked
     await expect(page.locator("#btn-device")).toHaveCount(0);
     await button(page.locator(".state-screen"), "ZOOM MS-50G+").click();
@@ -131,8 +159,8 @@ for (const width of [920, 1100, 1280, 1440, 1570]) test.describe(`both pedals, $
 
 test.describe("no pedal yet", () => {
   test.use({ midi: { permission: "prompt" } });
-  test("backups can be imported from the first page", async ({ page }) => {
-    await page.goto("/");
+  test("backups can be imported before any pedal is connected", async ({ page }) => {
+    await page.goto("/app.html");
     await page.locator("#btn-backups").click();
     await expect(button(page.locator("#backups-drawer"), "Import…")).toBeEnabled();
   });
@@ -154,7 +182,7 @@ for (const [what, midi, anchor] of [
   test.describe(what, () => {
     test.use({ midi });
     test("leads to its own answer", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/app.html");
       const help = await opensHelp(page, page.locator(`#main .help-link[href$="${anchor}"]`), anchor);
       await expect(help.locator(anchor)).toBeInViewport();
     });

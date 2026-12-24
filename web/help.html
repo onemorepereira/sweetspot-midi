@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="pages.css">
 </head>
-<body class="help">
+<body class="site-page help">
 <!-- The app links to these ids (helpLink in ui/hx/dom.js), and so may others: keep them. -->
 <div class="app">
-  <header class="top"><a class="brand" href="./">Sweetspot MIDI</a><div class="spacer"></div><a class="btn" href="./">Open Sweetspot</a></header>
+  <header class="top site"><a class="brand" href="./">Sweetspot MIDI</a><nav aria-label="Site"><a href="zoom-ms-50g-plus.html">Zoom MS-50G+</a><a href="line-6-hx-one.html">Line 6 HX One</a><a href="help.html" aria-current="page">Help</a></nav><a class="btn primary" href="app.html">Open the editor</a></header>
   <main class="page">
     <h1>Help</h1>
     <div class="cols">
@@ -35,7 +35,7 @@
         <ol>
         <li>Connect the pedal with a USB cable that carries data. Many charging cables only carry power, and then nothing shows up.</li>
         <li>Close other programs that use the pedal: the maker's own software, a recording program, another Sweetspot tab.</li>
-        <li>Open <a href="./">Sweetspot</a>, press <b>Connect my pedal</b> and allow MIDI. Firefox asks you to add a small permission add-on for this site. You only do this once.</li>
+        <li>Open <a href="app.html">the editor</a>, press <b>Allow MIDI and connect</b> and allow MIDI. Firefox asks you to add a small permission add-on for this site. You only do this once.</li>
         <li>With both pedals plugged in, pick one. The other pedal's name at the top switches to it later.</li>
         <li>Open <b>Backups</b> and press <b>Take a full backup</b>. It also lands in your downloads folder. Keep that file.</li>
         </ol>
@@ -113,7 +113,7 @@
         <h3 id="in-use">The pedal is in use</h3>
         <p>Only one program can use it at a time. Close the maker's software, recording programs and other MIDI apps, then press <b>Retry</b>.</p>
         <h3 id="second-tab">Sweetspot is open in another tab</h3>
-        <p>One tab has the pedal. Close it and reload the other. This help page doesn't count.</p>
+        <p>Only one tab can have the pedal. Go back to it, or close it and reload the other. Help and the other pages of this website don't count.</p>
         <h3 id="stopped">The HX One disconnected or stopped answering</h3>
         <p>Check the cable first: the plug at the pedal's end is easily knocked loose. Then press <b>Reconnect</b>. If that doesn't help, turn the pedal off and on.</p>
         <h3 id="failed">A save failed or was interrupted</h3>
@@ -138,7 +138,7 @@
       </section>
       </div>
     </div>
-    <footer class="foot"><nav aria-label="More about Sweetspot"><a href="./">Open Sweetspot</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
+    <footer class="foot"><nav aria-label="More about Sweetspot"><a href="./">Sweetspot MIDI</a><a href="zoom-ms-50g-plus.html">Zoom MS-50G+</a><a href="line-6-hx-one.html">Line 6 HX One</a><a href="help.html">Help and common questions</a><a href="https://github.com/onemorepereira/sweetspot-midi" target="_blank" rel="noopener">Source code</a><a href="https://github.com/onemorepereira/sweetspot-midi/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://github.com/onemorepereira/sweetspot-midi/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></nav>An independent project, not made or approved by Zoom, Line 6 or Yamaha.</footer>
   </main>
 </div>
 </body>

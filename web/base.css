@@ -58,6 +58,7 @@ select { height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var
 .btn.danger { border-color: var(--danger); background: var(--danger); color: #17130E; font-weight: 600; }
 .btn.danger:hover:not(:disabled, [aria-disabled="true"]) { background: #FF8A7C; }
 @media (max-width: 1150px) { .top .btn { padding: 0 8px; } #status-short .conn { display: none; } }  /* the light says it too */
+@media (max-width: 1000px) and (min-width: 901px) { .top { gap: 3px; padding: 0 10px; } .top .btn { padding: 0 6px; } .dev-now, .dev button { padding: 0 9px; } }
 a.btn { text-decoration: none; }
 a.btn:hover { color: var(--text); }
 .btn.small { height: 32px; padding: 0 10px; font-size: 13px; }
@@ -85,7 +86,7 @@ a.btn:hover { color: var(--text); }
 /* over the gap in the top bar, where it covers no control; a row of its own where the window has no such gap */
 #notice .notice { position: fixed; left: 400px; top: 8px; z-index: 24; display: flex; align-items: center; gap: 8px; font-size: 13px; width: max-content; max-width: calc(100vw - 32px); padding: 4px 5px 4px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--raised); color: var(--text-2); box-shadow: 0 10px 30px #0009; }
 
-@media (max-width: 1560px) { #notice .notice { position: static; width: auto; max-width: none; margin: 8px 12px 0; justify-content: space-between; box-shadow: none; } }
+@media (max-width: 1640px) { #notice .notice { position: static; width: auto; max-width: none; margin: 8px 12px 0; justify-content: space-between; box-shadow: none; } }
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
 .solo .body { grid-template-columns: minmax(0, 1fr); }
 .solo .rail, .solo .bar { display: none; }
@@ -429,7 +430,7 @@ dialog::backdrop { background: #000A; }
   .top { position: sticky; top: 0; z-index: 20; min-height: 56px; padding: 6px 10px; gap: 6px; }
   .top .btn { padding: 0 12px; }
   #btn-list, #btn-menu { display: inline-flex; }
-  #btn-tuner, #btn-stage, #btn-backups, #btn-settings, #btn-log, #btn-help, #btn-device { display: none; }
+  #btn-tuner, #btn-stage, #btn-backups, #btn-settings, #btn-log, #btn-about, #btn-help, #btn-device { display: none; }
   .status { margin: 0; }
   .dev { background: none; padding: 0; }
   .dev-now { background: none; padding: 0 4px; }
