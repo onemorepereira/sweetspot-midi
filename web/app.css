@@ -55,11 +55,11 @@
 @media (max-width: 1180px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(236px, 1fr); }
 }
-@media (max-width: 900px), (max-height: 500px) { .board { flex: none; } }
+@media (max-width: 900px), (max-height: 500px) { .board { flex: none; max-height: none; } }  /* the page scrolls: a card is as tall as its controls need */
 @media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; } }
 @media (max-width: 900px), (max-height: 500px) {
   .ped { min-height: 190px; }
-  .ped .ctls { min-height: calc(var(--r) * 116px); }
+  .ped .ctls { --kn: clamp(38px, min((100cqh / var(--r)) - 54px, (100cqw / var(--c)) - 16px), var(--kn-max, 92px)); min-height: calc(var(--r) * 144px); }  /* room for a finger-sized value, and for three stacked choices */
   .ped-faders { min-height: 190px; }
   .ped-head { -webkit-user-select: none; user-select: none; min-height: 44px; }
   .onoff, .ped-more { height: 40px; }

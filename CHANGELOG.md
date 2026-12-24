@@ -29,4 +29,5 @@ First public version.
 
 ### Fixed
 
+- **Website, on a phone:** an MS-50G+ effect with many controls, such as an amp or the Graphic EQ, no longer runs under the next one.
 - **Line 6 HX One:** in the Backups drawer, a click was lost when the pedal reported something at that moment.
