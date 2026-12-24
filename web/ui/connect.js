@@ -2,10 +2,9 @@
 // Firefox's add-on prompt, refused, a second tab, and the port picker. The pedal states the engine reports
 // (not found, busy, connected) are drawn by app.js. Text only through textContent.
 
-import { helpLink } from "./hx/dom.js";
+import { el, helpLink } from "./hx/dom.js";
 
 let ctx = null;
-let firstPage = null;  // index.html's own copy, taken before anything replaces it
 let phase = "start";   // start | second_tab | no_midi | ask | asking | refused | device | engine
 let requested = false;
 let shown = null;      // the phase on screen, so a state push doesn't redraw it (and move focus)
@@ -15,18 +14,19 @@ let shown = null;      // the phase on screen, so a state push doesn't redraw it
 const isFirefox = () => /\bFirefox\//.test(globalThis.navigator?.userAgent ?? "");
 
 export const TEXT = {
+  ask: "Plug the pedal in by USB and close other programs that use it. Your browser then asks if this site may use MIDI: that is how it talks to the pedal.",
+  ask_firefox: "Firefox does this with a small permission add-on. Accept it once.",
   no_midi: "This browser can't talk to MIDI devices. Use Firefox or Chrome on a computer, or Chrome on Android. Safari can't, and neither can the usual browsers on an iPhone or iPad.",
   refused_firefox: "Reload and accept Firefox's add-on prompt; if it doesn't appear, check Add-ons and Themes for this site's permission add-on.",
   refused_chrome: "Reload and allow MIDI devices for this site in Chrome's site settings (the icon left of the address).",
   addon_pending: "Firefox is asking to install a permission add-on for MIDI. Accept it to continue.",
-  second_tab: "Sweetspot is open in another tab. Close it, then reload this one.",
+  second_tab: "Sweetspot is open in another tab. Go back to that tab, or close it and reload this one.",
   choose: "More than one MIDI port looks like the MS-50G+. Pick the pedal's port; this browser remembers it.",
   device: "Two pedals are connected. Which one?",  // docs/hxone design §Experience
 };
 
 export function initConnect(c) {
   ctx = c;
-  firstPage = document.getElementById("welcome");
   if (!c.holder) { phase = "second_tab"; return show(); }
   if (!c.app.midi.supported) { phase = "no_midi"; return show(); }
   c.app.permission().then((p) => {
@@ -63,22 +63,20 @@ async function go(device, remember = false) {
   ctx.call("connect").catch(() => {});  // its outcome arrives as state
 }
 
-// the first page (index.html has it): what this is, for someone who hasn't allowed MIDI, or refused it, or whose browser can't
-function welcome() {
-  const { el, button } = ctx, refused = phase === "refused", page = firstPage.cloneNode(true), buttons = page.querySelectorAll('[data-do="connect"]');
-  page.removeAttribute("id");  // pages.css hides the original
-  if (phase === "ask") for (const b of buttons) b.addEventListener("click", () => request());
-  else {
-    const box = el("div", "no-midi");
-    if (refused) box.append(el("h2", null, "MIDI access was refused"), el("p", null, isFirefox() ? TEXT.refused_firefox : TEXT.refused_chrome), button("Reload", "btn primary", () => location.reload()), helpLink("refused"));
-    else box.append(el("h2", null, "No MIDI in this browser"), el("p", null, TEXT.no_midi), helpLink("browsers"));
-    page.querySelector(".hero .cta").before(box);
-    page.querySelector(".hero .small").remove();
-    for (const n of [...buttons, page.querySelector('[data-do="steps"]')]) n.remove();
-    page.querySelector(".next h2").textContent = "The HX One too";
-  }
-  ctx.setStatus("idle", "");
-  document.getElementById("main").replaceChildren(page);
+// the website's front page: what this is, for someone who landed here first. In a new tab, like Help
+function aboutLink() {
+  const a = el("a", null, "What is Sweetspot?");
+  a.href = "./"; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+// before any pedal: ask for the permission, or say why that can't work
+function before() {
+  const { button, stateScreen } = ctx, reload = () => button("Reload", "btn primary", () => location.reload());
+  if (phase === "no_midi") return stateScreen({ title: "No MIDI in this browser", text: TEXT.no_midi, extra: [aboutLink()], help: "browsers" });
+  if (phase === "refused") return stateScreen({ title: "MIDI access was refused", text: isFirefox() ? TEXT.refused_firefox : TEXT.refused_chrome, actions: [reload(), aboutLink()], help: "refused" });
+  stateScreen({ title: "Connect your pedal", text: TEXT.ask, extra: isFirefox() ? [el("p", null, TEXT.ask_firefox)] : [], actions: [button("Allow MIDI and connect", "btn primary", () => request()), aboutLink()], help: "start" });
+  return ctx.setStatus("idle", "");  // nothing is wrong
 }
 
 function show() {
@@ -86,11 +84,12 @@ function show() {
   shown = phase;
   const first = phase === "ask" || phase === "refused" || phase === "no_midi";
   document.body.classList.toggle("welcome", first);
-  if (first) return welcome();
+  if (first) return before();
   if (phase === "second_tab") {
     return stateScreen({ title: "Open in another tab", text: TEXT.second_tab, help: "second-tab", actions: [
       button("Reload", "btn primary", () => location.reload()),
       button("Backups", "btn", () => ctx.openBackups()),
+      aboutLink(),
     ] });
   }
   if (phase === "asking") {

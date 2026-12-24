@@ -996,7 +996,7 @@ async function useDevice(d, remember = false) {
 }
 function nameZoom(name) { if (name !== zoomName) { zoomName = name; deviceSwitch(); } }
 // the pedal's name in the top bar and the title, or the site's until one is known. The other pedal is present: the header offers it (the pick is remembered; the page reloads to switch)
-const SITE_TITLE = document.title;  // index.html's, for search results: it says which pedals
+const SITE_TITLE = document.title;  // app.html's
 function deviceSwitch() {
   const present = app ? app.midi.devices() : [];
   let b = $("btn-device");

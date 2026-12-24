@@ -2,7 +2,7 @@
 import { test, expect, connected, hxStatus, inPage, ctl, dlg, button } from "./walk.js";
 
 const HX = { names: [], hx: { name: "HX One MIDI 1 24:0", current: 10 } };
-const hxConnected = async (page) => { await page.goto("/"); await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 }); await expect(page.locator(".plate .ctl").first()).toBeVisible(); };
+const hxConnected = async (page) => { await page.goto("/app.html"); await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 }); await expect(page.locator(".plate .ctl").first()).toBeVisible(); };
 const slots = (page) => page.locator("#rows .row").evaluateAll((l) => l.map((r) => Number(r.dataset.slot)));
 
 test("AC16: the Zoom's list: a colour for each effect, search by name, effect, original and kind, and by kind", async ({ page }) => {
@@ -181,7 +181,7 @@ test("AC18: the mouse resting on a Zoom control says what it does; using it take
 test.describe("HX One", () => {
   test.use({ midi: { names: [], hx: { name: "HX One MIDI 1 24:0", current: 60 } } });
   test("AC18: every position of Barberpole's Mode is told, on the card and in the panel", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     const mode = page.locator(".plate .ctl").filter({ has: page.locator('.ctl-label[data-full="Mode"]') });
     await mode.hover({ timeout: 15000 });
     await expect(card(page).locator("dt")).toHaveText(["Up", "Down", "Stereo"]);

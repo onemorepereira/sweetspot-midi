@@ -43,6 +43,15 @@
 .fx[aria-selected="true"], .fx:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 .fx[aria-disabled="true"] { background: var(--tint); color: var(--text); cursor: not-allowed; }
 
+/* before any pedal (ui/connect.js): the top bar has the site's name, Backups, About and Help */
+.welcome .dev, .welcome .dev-now { padding: 0; background: none; }
+.welcome #dev-name { font: 700 17px var(--head); }
+.welcome #btn-log, .welcome #btn-menu { display: none; }
+.welcome :is(#btn-backups, #btn-about, #btn-help) { display: inline-flex; }
+@media (max-width: 400px) { .welcome .top { gap: 2px; } .welcome .dev-now { padding: 0 2px; } .welcome .top .btn { padding: 0 7px; } .welcome #status { display: none; } }
+@media (max-width: 340px) { .welcome #btn-about { display: none; } }  /* the screen itself links there */
+@media (scripting: none) { #btn-log, #btn-menu, #status, #status-led { display: none; } }
+
 @media (max-width: 1180px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(236px, 1fr); }
 }

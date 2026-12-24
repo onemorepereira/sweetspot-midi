@@ -194,7 +194,7 @@ for (const [w, h] of [[360, 640], [393, 760], [760, 360]]) {
 test.describe("HX One", () => {
   test.use({ midi: { names: [], hx: { name: "HX One MIDI 1 24:0", current: 10 } } });
   test("the arrows change presets; a tap opens the slider, also for a control without an explanation; the folded buttons are in More", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator(".plate .knob").first()).toBeVisible(CONNECT);
     await expect(page.locator("#status-text")).toHaveText(/The pedal is on 010 [^…]+$/, { timeout: 20_000 });
     await page.getByRole("button", { name: "Next", exact: true }).tap();

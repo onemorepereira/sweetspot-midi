@@ -23,7 +23,7 @@ const drop = (page, knob) => inPage(page, (k) => {
 
 async function connected(page) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("011"), { timeout: 10000 });
   await byNumber(page);
   await expect(name(page)).toHaveValue("Transistor Tape");

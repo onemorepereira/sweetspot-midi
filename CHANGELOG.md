@@ -19,11 +19,13 @@ First public version.
 - **Website:** the pedal's firmware version is in the top bar, and in the Menu on a phone.
 
 - **Website:** it is public at [sweetspotmidi.com](https://sweetspotmidi.com), with an icon, titles that name the pedals, a picture for shared links and a sitemap. The first page can be read without JavaScript.
+- **Website:** a page for each pedal, with what the editor can and can't do for it.
 
 ### Changed
 
 - **Website:** no pedal is named until one is found.
-- **Website:** someone who refused MIDI access still sees the first page, with how to allow it.
+- **Website:** the website and the editor have an address each. `/` always shows what Sweetspot is and never touches a pedal; the editor is `/app.html`, with an About link back. Backups, favourites and the MIDI permission stay as they were. A bookmark of `/` now needs one more click.
+- **Website:** the front page says who it is for, what it doesn't do and where it has been tried.
 
 ### Fixed
 

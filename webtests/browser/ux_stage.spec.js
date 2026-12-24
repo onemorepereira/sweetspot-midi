@@ -163,7 +163,7 @@ test("full screen and staying awake: asked for, given back, also when granted to
 test.describe("HX One", () => {
   test.use({ midi: HX });
   test("next preset selects it; the switches only send, and don't claim a state the pedal doesn't report", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 });
     await page.locator("#btn-stage").click();
     await expect(big(page)).toHaveText("Adriatic Delay");
@@ -179,7 +179,7 @@ test.describe("HX One", () => {
   });
 
   test("it stops answering on stage: the view says so", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/app.html");
     await expect(page.locator("#status-text")).toHaveText(hxStatus("010"), { timeout: 15000 });
     await page.locator("#btn-stage").click();
     await expect(big(page)).toHaveText("Adriatic Delay");

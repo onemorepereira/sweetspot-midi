@@ -10,7 +10,7 @@ const writes = (page) => inPage(page, () => window.__hx.writes);
 
 async function openRestore(page, before = async () => {}) {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/app.html");
   await expect(page.locator("#status-text")).toHaveText(hxStatus("114"), { timeout: 10000 });
   await byNumber(page);
   await before();

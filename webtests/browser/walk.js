@@ -56,7 +56,7 @@ export const inPage = (page, fn, arg = null) => page.evaluate(fn, arg);
 
 export const STATUS = /MS-50G\+ · firmware 1\.40 · Connected/;
 export const CONNECT = { timeout: process.env.CI ? 15_000 : 3000 };  // spec AC9: within 3 s; GitHub's machine is slower than a user's
-export async function connected(page, url = "/") {
+export async function connected(page, url = "/app.html") {
   await page.goto(url);
   await expect(page.locator("#status-text")).toHaveText(STATUS, CONNECT);
 }

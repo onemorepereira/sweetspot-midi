@@ -10,7 +10,7 @@ import { install } from "./walk.js";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const OUT = `${ROOT}docs/hxone-ui/shots-built/`;
-const PORT = 8766, URL_ = `http://127.0.0.1:${PORT}/`;
+const PORT = 8766, URL_ = `http://127.0.0.1:${PORT}/app.html`;
 mkdirSync(OUT, { recursive: true });
 
 const server = spawn(process.execPath, [`${ROOT}webtests/browser/server.js`, String(PORT)], { stdio: ["ignore", "pipe", "inherit"] });

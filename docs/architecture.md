@@ -40,8 +40,8 @@ With AUTO SAVE on, the pedal keeps a live copy of the playing patch and stores i
 ## The website
 
 - Plain JavaScript modules: no framework, no build step, no dependencies at run time. `tools/build_web.sh` only copies three data files into `web/data/`.
-- `index.html` loads `ui/app.js`. `web/ui/zoom` and `web/ui/hx` hold each pedal's screens; the rest of `web/ui` is shared.
-- `help.html` is plain HTML without scripts. The first page is in `index.html` itself, for search engines and visitors without JavaScript; `pages.css` hides it until `ui/connect.js` shows a copy, while the visitor hasn't allowed MIDI. The app links to the ids in `help.html`; keep them.
+- The editor is `app.html`, which loads `ui/app.js`. `web/ui/zoom` and `web/ui/hx` hold each pedal's screens; the rest of `web/ui` is shared.
+- The website is plain HTML without scripts: `index.html`, a page for each pedal (`zoom-ms-50g-plus.html`, `line-6-hx-one.html`) and `help.html`. They never touch a pedal, so they can stay open beside the editor. Header and footer are repeated in each: change them together. A new page needs a line in `sitemap.xml` and the same head tags; a test checks. The app links to the ids in `help.html`; keep them.
 - The page works under a strict Content-Security-Policy (`deploy/nginx.conf`): scripts and styles only from the site itself, none inline, and connections only to itself. Names from a pedal or a file are always set as text, never as HTML.
 - Backups, favourites, set lists, learned models and the signing key live in the browser's IndexedDB. They never leave the computer unless the user exports them. The key can't be exported at all.
 - "Download everything" (`web/ui/archive.js`) is a zip with one folder per backup, as stored, and `sweetspot-settings/settings.json` (v1: favourites, set lists, learned models). People keep these files, so later versions must go on reading them. `web/engine/zip.js` treats every zip as untrusted: names, sizes and checksums are checked before anything is stored, an import only adds, and a backup counts as this browser's own only if its signature verifies.
@@ -61,4 +61,4 @@ Tests fail when a generated file is out of date.
 
 ## Hosting the website
 
-Any static web server will do, as long as it sends the headers in `deploy/nginx.conf`. `tools/image.sh web` builds a small nginx container that has them. Serve it from a host name of its own: browsers give the MIDI permission to a whole site, and Firefox extends it to names below it. The public site is https://sweetspotmidi.com; `index.html`, `help.html`, `robots.txt` and `sitemap.xml` name it, so search engines treat other copies as copies of it.
+Any static web server will do, as long as it sends the headers in `deploy/nginx.conf`. `tools/image.sh web` builds a small nginx container that has them. Serve it from a host name of its own: browsers give the MIDI permission to a whole site, and Firefox extends it to names below it. The public site is https://sweetspotmidi.com; the website's pages, `robots.txt` and `sitemap.xml` name it, so search engines treat other copies as copies of it.

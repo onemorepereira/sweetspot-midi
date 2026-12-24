@@ -61,9 +61,11 @@ test("docs/hxone-ui: no inline style or handler attribute set from JS (the CSP b
   assert.deepEqual(hits(/setAttribute\(\s*["'`](style|on[a-z]+)["'`]/).map(([n, l]) => `${n}:${l}`), []);
 });
 
-const PAGES = ["index.html", "help.html"].map((name) => ({ name, html: readFileSync(join(WEB, name), "utf8") }));
+const read = (name) => ({ name, html: readFileSync(join(WEB, name), "utf8") });
+const PAGES = ["index.html", "zoom-ms-50g-plus.html", "line-6-hx-one.html", "help.html"].map(read);  // the website, in the sitemap's order
+const EDITOR = read("app.html"), ALL = [...PAGES, EDITOR];
 const REPO = "https://github.com/onemorepereira/sweetspot-midi";
-for (const { name, html } of PAGES) test(`AC2: ${name} works under the production CSP: no inline script, style or handler; same-origin only`, () => {
+for (const { name, html } of ALL) test(`AC2: ${name} works under the production CSP: no inline script, style or handler; same-origin only`, () => {
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     assert.match(m[1], /\bsrc="[^":]+"/, "scripts are files from this origin");
     assert.equal(m[2].trim(), "", "no inline script");
@@ -88,20 +90,36 @@ test("search engines and shared links: every page names itself, and what it poin
     assert.equal(og("url"), sitemap[i], name);
     assert.equal(og("title"), get(/<title>([^<]+)<\/title>/), name);
     assert.equal(og("description"), get(/<meta name="description" content="([^"]+)">/), name);
-    for (const pedal of ["MS-50G+", "HX One"]) assert.ok(og("title").includes(pedal), `${name}: ${pedal}`);
+    const pedals = { "zoom-ms-50g-plus.html": ["MS-50G+"], "line-6-hx-one.html": ["HX One"] }[name] ?? ["MS-50G+", "HX One"];
+    for (const pedal of pedals) assert.ok(og("title").includes(pedal), `${name}: ${pedal}`);
     const files = [og("image").replace(SITE, ""), get(/<link rel="icon" href="([^"]+)"/)];
     for (const f of files) assert.ok(statSync(join(WEB, f)).isFile(), f);
   });
 });
 
+test("the website never starts the editor: no script and no button; the editor stays out of search results", () => {
+  for (const { name, html } of PAGES) {
+    assert.doesNotMatch(html, /<script\b|<button\b/i, name);
+    assert.match(html, /href="app\.html"/, name);
+  }
+  assert.match(EDITOR.html, /<meta name="robots" content="noindex">/);
+  assert.match(EDITOR.html, /<a [^>]*id="btn-about" href="\.\/" target="_blank" rel="noopener">/);
+});
+
+test("every picture and page a page names exists", () => {
+  for (const { name, html } of ALL) {
+    for (const [, f] of html.matchAll(/\b(?:src|srcset|href)="([^":#]+)(?:#[^"]*)?"/g)) assert.ok(statSync(join(WEB, f === "./" ? "index.html" : f)).isFile(), `${name}: ${f}`);
+  }
+});
+
 test("help: every link to a part of a page leads somewhere, and no id is used twice", () => {
-  const ids = Object.fromEntries(PAGES.map(({ name, html }) => [name, [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])]));
+  const ids = Object.fromEntries(ALL.map(({ name, html }) => [name, [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])]));
   for (const [name, all] of Object.entries(ids)) assert.deepEqual(all.filter((x, i) => all.indexOf(x) !== i), [], name);
   for (const { name, html } of PAGES) {
-    for (const [, page, id] of html.matchAll(/href="([^"#:]*)#([^"]+)"/g)) assert.ok(ids[page || name].includes(id), `${name}: ${page}#${id}`);
+    for (const [, page, id] of html.matchAll(/href="([^"#:]*)#([^"]+)"/g)) assert.ok(ids[page === "./" ? "index.html" : page || name].includes(id), `${name}: ${page}#${id}`);
   }
   const used = JS.flatMap(({ text }) => [...text.matchAll(/\bhelp(?:Link\(|: (?:kind === "busy" \? )?)"([a-z-]+)"(?: : "([a-z-]+)")?/g)].flatMap((m) => [m[1], m[2]].filter(Boolean)));
-  assert.deepEqual([...new Set(used)].sort(), ["browsers", "in-use", "not-found", "refused", "second-tab", "stopped"]);
+  assert.deepEqual([...new Set(used)].sort(), ["browsers", "in-use", "not-found", "refused", "second-tab", "start", "stopped"]);
   for (const id of used) assert.ok(ids["help.html"].includes(id), id);
 });
 

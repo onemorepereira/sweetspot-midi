@@ -306,8 +306,9 @@ test("AC13: edits left on a patch are offered on the way back; Dismiss drops the
 test("AC13: a draft survives an unplug: Continue, then Save", async ({ page }) => {
   await connected(page);
   await play(page, 1);
+  const was = await effects(page), want = [was[1], was[0], ...was.slice(2)];
   await pedMenu(page, 1, "Move left");
-  const want = await effects(page);
+  await expect.poll(() => effects(page)).toEqual(want);  // the draft opens first
   await inPage(page, () => window.__midi.unplug());
   await expect(page.locator(".editor .banner")).toContainText("Your draft is kept on this page until it's back.");
   await page.keyboard.press("Control+z");  // off while the pedal is away
